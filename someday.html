@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#74001e">
+<title>Someday — Mikel</title>
+<link rel="stylesheet" href="collections.css">
+<link rel="stylesheet" href="transitions.css">
+<script defer src="site-return.js"></script>
+<style>
+body{position:relative;min-height:max(100svh,540px);isolation:isolate;background:radial-gradient(ellipse 92% 62% at 71% 90%,#ffb174,#d33d48 39%,transparent 87%),linear-gradient(#41031f,#940025 54%,#de4741)}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+main{position:absolute;inset:0}
+.intro{position:relative;width:min(50%,620px);margin:5vh 0 0 9%}
+#stars{position:absolute;inset:16% 7% 30% 57%}
+.star{position:absolute;transform:translate(-50%,-50%);width:48px;height:48px;display:grid;place-content:center}
+.star:before{content:"";position:absolute;inset:-22%;border-radius:50%;background:radial-gradient(#ffd18f88,transparent 66%);animation:glimmer 3s infinite alternate ease-in-out}
+.star:after{content:"";width:22px;height:32px;background:#fff3cd;clip-path:polygon(50% 0,59% 38%,100% 50%,59% 60%,50% 100%,41% 60%,0 50%,41% 38%);transition:scale .35s}
+.star:hover:after,.star.done:after{scale:1.5;background:white}
+.star.done:before{background:radial-gradient(#fff6c8,#ffb65477 40%,transparent 70%)}
+@keyframes glimmer{to{opacity:.53;scale:.8}}
+
+main{position:relative;padding-bottom:100px}
+h1{font-size:clamp(78px,min(11vw,15vh),150px)}
+.year{display:flex;align-items:center;gap:20px;margin:30px 0 12px 6px}
+.year b{font:italic 30px Georgia;color:#ffd8bd}
+#count{font-size:13px;color:#ffe2d5}
+#wishes{position:relative;max-height:44vh;overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff55 transparent}
+.wish{display:flex;align-items:center;gap:15px;font-size:clamp(16px,1.4vw,20px);line-height:1.65;letter-spacing:.04em;padding:9px 6px;border-radius:10px;text-shadow:0 2px 6px #57001f44;overflow-wrap:anywhere}
+.wish input{appearance:none;border:1.5px solid #ffead8;border-radius:6px;width:21px;height:21px;flex:none;margin:0;display:grid;place-content:center;opacity:1}
+.wish input:enabled{cursor:pointer}
+.wish input:checked{background:#ffedce}
+.wish input:checked:after{content:'✓';color:#790023;font-size:16px}
+.wish input:checked+*{text-decoration:line-through;opacity:.78}
+.wish button{text-align:left;padding:0}
+.wish button:hover{color:#ffdbb1}
+#add{padding:8px 14px}
+@media(max-width:700px){
+ .intro{width:88%;margin:2vh auto 0}
+ h1{font-size:17vw}
+ #stars{inset:0 0 auto auto;height:75px;width:25%;pointer-events:none;z-index:-1}
+ #stars .star{scale:.52}
+ .wish{font-size:16px;gap:12px;padding-block:11px}
+ .year{margin-top:24px;gap:12px}
+ #wishes{max-height:46svh}
+}
+.sky-motion{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+@media(prefers-reduced-motion:no-preference){
+ .sky-motion i{position:absolute;left:88%;top:9%;height:1.5px;width:clamp(70px,12vw,175px);background:linear-gradient(90deg,#fff3cd,transparent);rotate:-27deg;opacity:0;animation:shoot 9s 1s infinite}
+ .sky-motion i:before{content:"";position:absolute;left:0;top:50%;translate:-50% -50%;height:4px;width:4px;background:#fff6d7;border-radius:50%;box-shadow:0 0 12px 2px #ffdeb0}
+ .sky-motion i+i{left:76%;top:27%;scale:.65;animation-delay:5.4s;animation-duration:13s}
+ @keyframes shoot{0%{opacity:0;transform:translateX(0) scaleX(.25)}3%{opacity:.85}12%,100%{opacity:0;transform:translateX(-32vw) scaleX(1)}}
+ .star{animation:drift 5s ease-in-out infinite alternate}
+ .star:nth-child(even){animation-delay:-3.4s;animation-duration:4s}
+ .star:nth-child(3n){animation-delay:-2s;animation-duration:6s}
+ .star:nth-child(even):before{animation-delay:-2s}
+ @keyframes drift{from{translate:0 -4px}to{translate:2px 5px}}
+ .star.celebrate:after{animation:light-up .85s ease-out}
+ @keyframes light-up{0%{scale:.7;rotate:-26deg}45%{scale:2.4}100%{scale:1.5;rotate:0deg}}
+ .sky-motion:after{content:"";position:absolute;width:40%;height:25%;left:49%;top:64%;background:radial-gradient(ellipse,#ffcd7644,transparent 69%);animation:sunset 6s ease-in-out infinite alternate}
+ @keyframes sunset{from{opacity:.2;scale:.85}to{opacity:.95;scale:1.2}}
+}
+</style>
+</head>
+<body class="info-shell">
+<header><a href="index.html"><span aria-hidden="true">←</span> Back home</a><a href="index.html">✳ Mikel</a></header>
+<canvas aria-hidden="true"></canvas><div class="sky-motion" aria-hidden="true"><i></i><i></i></div>
+<main>
+<div class="intro"><h1>Someday<span>.</span></h1>
+<div class="year"><b>2027</b><span id="count"></span><button class="glass" hidden id="add">＋ 心愿</button></div>
+<div id="wishes"></div></div>
+<div id="stars" aria-label="心愿星空"></div>
+</main>
+<script>
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
+function landscape(){
+ const w=canvas.width=canvas.clientWidth*Math.min(2,devicePixelRatio)
+ const h=canvas.height=canvas.clientHeight*Math.min(2,devicePixelRatio)
+ let seed=136
+ const random=()=> (seed=seed*16807%2147483647)/2147483647
+ for(let i=0;i<520;i++){
+   ctx.fillStyle='rgba(255,234,209,'+(.1+.66*random())+')'
+   ctx.beginPath();ctx.arc(random()*w,random()*h*.78,(random()**5*1.6+.45)*w/canvas.clientWidth,0,Math.PI*2);ctx.fill()
+ }
+ const x=w*.69,y=h*.81,r=Math.min(w,h)*.084
+ const glow=ctx.createRadialGradient(x,y,0,x,y,r*3)
+ glow.addColorStop(0,'#fff0a9');glow.addColorStop(1,'#ffbd7200')
+ ctx.fillStyle=glow;ctx.fillRect(0,0,w,h)
+ ctx.fillStyle='#ffe6ae';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()
+ const colors=['#b32841','#95112f','#750826','#54041e','#38031a']
+ colors.forEach((color,k)=>{
+   ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(0,h)
+   let walk=0
+   for(let i=0;i<=w;i++){
+     const t=i/w
+     walk=walk*.988+(random()-.5)*h*.0021
+     const ridge=.745+.047*k+.066*Math.sin(6*t-2.7+k*.84)+.018*Math.sin(19*t+k*4)+.007*Math.cos(42*t+2*k)+.004*Math.sin(135*t+k)
+     ctx.lineTo(i,h*ridge+walk)
+   }
+   ctx.lineTo(w,h);ctx.fill()
+ })
+}
+new ResizeObserver(landscape).observe(canvas)
+</script>
+<script src="collection-data.js"></script><script src="collections.js"></script><script src="someday.js"></script></body></html>

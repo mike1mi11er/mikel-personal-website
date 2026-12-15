@@ -3,8 +3,8 @@ const siteConfig = {
   nav: [{label:'About',action:'information'},{label:'Works',action:'works'},{label:'Notes',action:'diary'},{label:'Contact',action:'contact'}],
   contactLabel: 'Get in touch', email: 'mikelmiller113@gmail.com', emailLabel: 'Email me at mikelmiller113@gmail.com', copied: 'Email copied', copyFailed:'Copy failed — please select the email',
   welcome: {title:'Hello, nice to meet you.', text:'What would you like to know?'},
-  buttons: [{label:'information',action:'information'},{label:'works',action:'works'},{label:'diary',action:'diary'},{label:'message board',action:'board'},{label:'Email me at mikelmiller113@gmail.com',action:'copyEmail'}],
-  dialogs: {information:{title:'A little about me.',text:'Information coming soon.'},works:{title:'Selected works.',text:'Works coming soon.'},diary:{title:'Notes and moments.',text:'Diary coming soon.'},board:{title:'Leave a message.',text:'Message board coming soon.'}},
+  buttons: [{label:'information',action:'information'},{label:'works',action:'works'},{label:'chapters',action:'experience'},{label:'diary',action:'diary'},{label:'someday',action:'someday'},{label:'fragments',action:'fragments'},{label:'Email me at mikelmiller113@gmail.com',action:'copyEmail'}],
+  dialogs: {information:{title:'A little about me.',text:'Information coming soon.'},works:{title:'Selected works.',text:'Works coming soon.'},diary:{title:'Notes and moments.',text:'Diary coming soon.'}},
   portraitAlt:'A handmade wool character wearing round glasses and a green cardigan'
 };
 

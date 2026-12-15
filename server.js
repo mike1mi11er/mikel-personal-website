@@ -7,9 +7,10 @@ const board=require('./board-service')(dataDir);
 const file=path.join(path.resolve(dataDir),'entries.json'),port=Number(process.env.PORT||3000);
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.txt':'text/plain; charset=utf-8','.md':'text/markdown; charset=utf-8'};
 const json=(res,status,value)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(value))};
+const collections=require('./collections-service.cjs')(dataDir,auth,json);
 async function readEntries(){try{const data=JSON.parse(await fs.readFile(file,'utf8'));if(!Array.isArray(data))throw Error('Invalid diary data');return data}catch(e){if(e.code==='ENOENT')return [];throw e}}
 let queue=Promise.resolve(); const attempts=new Map();
-const server=http.createServer(async(req,res)=>{try{const url=new URL(req.url,'http://localhost');if(url.pathname==='/api/board')return await board(req,res);if(url.pathname==='/api/diary'){
+const server=http.createServer(async(req,res)=>{try{const url=new URL(req.url,'http://localhost');if(url.pathname.startsWith('/api/collections'))return await collections(req,res,url);if(url.pathname==='/api/board')return await board(req,res);if(url.pathname==='/api/diary'){
  if(req.method==='GET')return json(res,200,await readEntries());
  if(req.method!=='POST')return json(res,405,{error:'method'});
  let data='';for await(const chunk of req){data+=chunk;if(Buffer.byteLength(data)>100000)return json(res,413,{error:'too large'})}let input;try{input=JSON.parse(data)}catch{return json(res,400,{error:'invalid'})}
@@ -18,7 +19,7 @@ const server=http.createServer(async(req,res)=>{try{const url=new URL(req.url,'h
  const entry={id:crypto.randomUUID(),date:input.date,title:input.title.trim(),body:input.body.trim()};const write=queue.then(async()=>{await fs.mkdir(path.dirname(file),{recursive:true});const entries=await readEntries();entries.unshift(entry);const tmp=file+'.tmp';await fs.writeFile(tmp,JSON.stringify(entries,null,2),{mode:0o600});await fs.rename(tmp,file)});queue=write.catch(()=>{});await write;return json(res,201,{ok:true});
  }
  if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405);return res.end()}
- let pathname=decodeURIComponent(url.pathname);if(pathname==='/')pathname='/index.html';const target=path.resolve(root,'.'+pathname);if(!target.startsWith(root+path.sep)||!types[path.extname(target).toLowerCase()]||(target.endsWith('server.js')||target.endsWith('board-service.js'))){res.writeHead(404);return res.end()};const content=await fs.readFile(target);res.writeHead(200,{'Content-Type':types[path.extname(target).toLowerCase()],'X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:content);
+ let pathname=decodeURIComponent(url.pathname);if(pathname==='/')pathname='/index.html';const target=path.resolve(root,'.'+pathname);if(path.relative(root,target).split(path.sep).some(part=>part.startsWith('.'))||!target.startsWith(root+path.sep)||!types[path.extname(target).toLowerCase()]||(target.endsWith('server.js')||target.endsWith('board-service.js'))){res.writeHead(404);return res.end()};const content=await fs.readFile(target);res.writeHead(200,{'Content-Type':types[path.extname(target).toLowerCase()],'X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:content);
  }catch(e){res.writeHead(e.code==='ENOENT'?404:500);res.end('Request failed')}});
 server.listen(port, process.env.DIARY_HOST || '127.0.0.1',()=>console.log(`Website listening on port ${port}`));
 
