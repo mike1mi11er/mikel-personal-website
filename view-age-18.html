@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><script defer src="site-return.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#780020">
+<title>18岁 — Chapters · Mikel</title>
+<link rel="stylesheet" href="transitions.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#650019;color:#fff6ef;font:14px Arial,"Microsoft YaHei",sans-serif}
+.info-shell{position:relative;isolation:isolate;min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 66% 44%,#bb0935,transparent 74%),linear-gradient(125deg,#76001e,#8e0024 55%,#580019)}
+.light{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.light:before{
+ content:"";position:absolute;width:68vw;height:120svh;top:-24svh;right:-8vw;
+ background:linear-gradient(90deg,transparent 1%,#ff947c70 7%,#ffb28999 36%,transparent 37% 41%,#ffba9e99 42%,#ff765974 83%,transparent 98%);
+ mask-image:linear-gradient(180deg,transparent 4%,black 32% 42%,#0003 48%,black 55%,transparent 96%);
+ transform:skew(-33deg,-12deg);filter:blur(2.3vw);opacity:.30
+}
+header,footer{display:flex;align-items:center;justify-content:space-between;padding:30px 5.5%}
+a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px;padding:8px 0}
+a:last-child{font-weight:700}
+a span{font-size:20px;line-height:1;transition:translate .3s}
+a:hover span{translate:-4px}
+main{width:min(84%,1110px);margin:auto;display:grid;grid-template-columns:24% 1fr;align-items:start;padding:9vh 0 14vh}
+h1{font:400 clamp(64px,7.4vw,110px)/1 Georgia,"Times New Roman",serif;margin:0;letter-spacing:-.055em}
+h1 b{display:inline-block;font-weight:400;transform:skewX(-9deg);transform-origin:left bottom}
+h1 small{font:400 .37em/1 "Songti SC",SimSun,serif;letter-spacing:0;margin-left:.35em}
+h1 span{color:#ffc0b5;font-size:.72em;margin-left:.055em}
+article{min-width:0;font:400 17px/1.95 "PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;letter-spacing:.025em;overflow-wrap:anywhere}
+h1{position:sticky;top:50vh;translate:0 -50%}
+section{display:flow-root;position:relative;margin-bottom:clamp(60px,9vh,104px)}
+section:last-child{margin-bottom:0}
+h2{margin:0 0 19px;font-size:clamp(20px,1.8vw,24px);line-height:1.5;font-weight:300;color:#fff8ed}
+em{font:italic .98em Georgia,serif;color:#ffdccf}
+svg{width:1em;height:1em;vertical-align:-.13em;stroke:#ffc4b5;stroke-width:1.4;fill:none;stroke-linejoin:round;stroke-linecap:round;margin-right:.55em}
+p{margin:0 0 .85em;color:#ffe8e3}
+figure{float:right;position:relative;width:23%;max-width:158px;margin:6px 7px 18px 32px;rotate:3deg}
+section:nth-child(even) figure{rotate:-3deg}
+img{display:block;width:100%;border-radius:8px;box-shadow:0 10px 22px #46001852}
+figure:after{content:"✧";position:absolute;right:-14px;top:-24px;color:#ffe2bc;font:30px Georgia;text-shadow:0 1px 5px #820020}
+section:nth-child(2) figure:after{content:"♡";rotate:16deg}
+@media(max-width:900px){
+ main{display:block;width:86%;padding:4vh 0}
+ h1{position:static;translate:none;margin-bottom:48px}
+ article{font-size:16px;line-height:1.9}
+ figure{width:28%;margin:6px 6px 14px 18px}
+ h2{font-size:clamp(17px,5vw,22px)}
+}
+footer{font-size:11px;letter-spacing:.14em;color:#f6c4ce}
+footer span:last-child{font-size:18px}
+@media(max-width:700px){
+ header,footer{padding:20px 7%}
+ main{display:block;width:84%}
+ article:not(:empty){margin-top:42px}
+ .light:before{width:115vw;right:-45vw;filter:blur(4vw)}
+}
+.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;opacity:.49;mask-image:linear-gradient(105deg,black 10%,#0005 43%,#0004 68%,black)}
+.sky canvas{position:absolute;left:21%;top:63%;width:190vmax;translate:-50% -50%;filter:blur(3px);animation:orbit 180s linear infinite}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.sky canvas{animation:none}}
+@media(max-width:700px){.sky{opacity:.32}.sky canvas{left:42%;width:155vmax;filter:blur(2px)}}
+</style>
+<link rel="stylesheet" href="studio-pages.css"><style>html{--scene:url("experience.webp")}</style><meta name="robots" content="noindex">
+<script>
+if(self===top)location.replace("/age-18"+location.search+location.hash)
+else if(parent===top){
+  document.documentElement.dataset.view="/age-18"
+  const style=document.createElement('style')
+  style.textContent="/* Only the outer navigation owns entry motion. Embedded artwork keeps its original styles. */\n:root{--top:calc(clamp(76px,9vh,98px) + env(safe-area-inset-top));scroll-padding-top:calc(var(--top) + 10px)}\n@media(max-width:735px){:root{--top:calc(90px + env(safe-area-inset-top))}}\n@media(max-height:510px) and (orientation:landscape){:root{--top:calc(55px + env(safe-area-inset-top))}}\nhtml[data-view] body>main,html[data-view] body>.info-shell,html[data-view] body>.diary-shell{animation:none}\n#controls>header,.info-header,.works-sidebar .back-link,.diary-shell>.header,\n[data-view=\"/experience\"] .info-shell>header,[data-view=\"/gaze-preview\"] header.top{display:none}\nhtml[data-view=\"/information\"] .info-shell{padding-top:var(--top)}\nhtml[data-view=\"/information\"] .info-content{margin-top:clamp(35px,7vh,85px)}\nhtml[data-view=\"/diary\"] .diary-shell{padding-top:var(--top)}\nhtml[data-view=\"/works\"] .works-layout{padding-top:var(--top);min-height:100svh}\nhtml[data-view=\"/works\"] .works-sidebar{padding-top:22px;min-height:0}\nhtml[data-view=\"/works\"] .sidebar-heading{margin-top:12px}\nhtml[data-view=\"/works\"] .works-content{padding-top:28px}\nhtml:is([data-view=\"/someday\"],[data-view=\"/fragments\"]) body>header{height:var(--top);padding:0;display:block}\nhtml:is([data-view=\"/someday\"],[data-view=\"/fragments\"]) header a{display:none}\n.manage{position:absolute;top:calc(var(--top) + 8px);right:4%;z-index:5}\n.manage button{background:#31090a55}\nhtml[data-view^=\"/age-\"] .info-shell>header,html[data-view] .shell>.top,\nhtml[data-view] .project-header{padding-top:calc(var(--top) + 6px)}\nhtml[data-view^=\"/age-\"] header a:last-child,html[data-view] .project-header a:last-child{display:none}\nhtml[data-view] .shell:has(>.top),html[data-view] .project-shell{padding-top:0}\nhtml[data-view=\"/rabbit/\"] a.back,html[data-view=\"/assets/projects/tianjin\"] header{top:calc(var(--top) + 8px)}\nhtml[data-view=\"/\"] #identity{will-change:auto}\n@media(max-width:735px){\n html[data-view=\"/\"] #identity{top:max(21%,calc(var(--top) + 64px))}\n html[data-view=\"/someday\"] .scene{top:42px}\n html[data-view=\"/someday\"] .intro{padding-top:calc(min(57vh,114vw) - 142px)}\n html[data-view=\"/fragments\"] main{padding-top:52px}\n html[data-view=\"/works\"] .works-sidebar{padding-top:6px}\n html[data-view=\"/diary\"] .intro{padding-top:36px}\n}\n@media(max-height:510px) and (orientation:landscape){\n html[data-view=\"/\"] #identity{top:42%}\n html[data-view=\"/someday\"] .scene{top:0}\n}\n"
+  document.head.append(style)
+  document.addEventListener('DOMContentLoaded',()=>parent.postMessage('mikel-ready',location.origin))
+}
+</script></head>
+<body data-studio="experience">
+<div class="info-shell">
+<div class="sky" aria-hidden="true"><canvas width="1800" height="1800"></canvas></div>
+<script>
+{
+  const ctx=document.querySelector('.sky canvas').getContext('2d')
+  ctx.translate(900,900)
+  let seed=18
+  const random=()=> (seed=seed*16807%2147483647)/2147483647
+  for(let i=0;i<130;i++){
+    const radius=100+random()*790
+    const end=random()*Math.PI*2
+    const start=end-.09-random()*.65
+    const x=radius*Math.cos(end), y=radius*Math.sin(end)
+    const tail=ctx.createLinearGradient(radius*Math.cos(start),radius*Math.sin(start),x,y)
+    tail.addColorStop(0,'#ffd8af00')
+    tail.addColorStop(1,'#ffe2bc')
+    ctx.globalAlpha=.18+random()*.52
+    ctx.strokeStyle=tail
+    ctx.lineWidth=1+random()*3
+    ctx.beginPath()
+    ctx.arc(0,0,radius,start,end)
+    ctx.stroke()
+    ctx.fillStyle='#fff3d7'
+    ctx.beginPath()
+    ctx.arc(x,y,1.5+random()*2.6,0,Math.PI*2)
+    ctx.fill()
+  }
+}
+</script>
+<div class="light" aria-hidden="true"></div>
+<header><a href="experience.html"><span aria-hidden="true">←</span> Chapters</a><a href="index.html">✳ Mikel</a></header>
+<main>
+<h1><b>18</b><small>岁</small><span aria-hidden="true">.</span></h1>
+<article>
+<section id="day-7-21">
+  <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v8"/></svg><em>7.21</em>｜命运的安排</h2>
+  <figure><img src="age18/7-21.jpg" alt="录取查询截图，显示图片已过期或已被清理"></figure>
+  <p>查到录取结果了，怎么说呢，还是有点失望的，没能去成我想去的能源。之前还畅想了好久自己的大学生活，现在看来得重新畅想一下了。算啦，既来之则安之，万一以后会喜欢上这里呢。</p>
+  <p>本来这里应该有一张录取结果的截图的，刚刚翻了一下相册，发现被我删了。好吧，或许是命运的指使吧。</p>
+</section>
+<section id="day-8-11">
+  <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21C-8 8 7 0 12 8C17 0 32 8 12 21Z"/></svg><em>8.11</em>｜这波还是贪了</h2>
+  <figure><img src="age18/8-11.jpg" alt="阳光下扎着小辫的侧影"></figure>
+  <p>我谈恋爱啦哈哈哈哈哈哈！</p>
+  <p>高考之前还跟别人说我死都不会谈恋爱的，结果一毕业就谈上了，甚至连大学都没等到。不过是和暗恋了一年的人诶，我觉得这个情况应该可以酌情考虑一下吧。</p>
+  <p>当初说话还是太绝对了，这波确实是我贪了。</p>
+</section>
+<section id="day-8-12">
+  <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg><em>8.12</em>｜杭州，好评！</h2>
+  <figure><img src="age18/8-12.jpg" alt="杭州的棋局"></figure>
+  <p>去杭州玩啦，感觉我还蛮喜欢杭州的，虽然八月份的杭州真的很热很热很热。好喜欢高考完的这个暑假，今天想去哪里玩，明天就可以去，完全不用考虑回家之后还有多少作业等着我。</p>
+  <p>杭州，好评！</p>
+  <p>PS：其实我是棋异博士。</p>
+</section>
+<section id="day-8-25">
+  <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg><em>8.25</em>｜勇敢的人先发邮件</h2>
+  
+  <p>还没开学就已经开始惦记着做科研了，在学校官网上挨个看老师的个人简介，找到了一位做太阳能的老师，感觉还蛮感兴趣的，就给他发了封邮件。</p>
+  <p>其实发的时候都没抱什么希望，毕竟人家要是问我会什么，我可能得沉默好一会儿。</p>
+  <p>结果他居然回我了！好神奇，突然对开学有了那么一点点期待。</p>
+</section>
+<section id="day-8-27">
+  <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-6 7 6v12M10 21v-6h4v6M12 9v2"/></svg><em>8.27</em>｜天商，我来了……</h2>
+  
+  <p>好破，好小，好绝望。</p>
+  <p>前两天对开学的那一点点期待也没有了。来之前其实已经在网上看过好多次学校的照片了，没想到亲眼见到的时候还是有点难以接受。</p>
+  <p>每天都在安慰自己，没事的，熬一熬就过去了。可是我才刚来啊，怎么就已经开始熬了。</p>
+</section>
+<section id="day-9-4">
+  <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22Q-3 6 12 2Q27 6 12 22ZM9 10a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg><em>9.4</em>｜创业未半，卡在地址</h2>
+  
+  <p>想赚钱，想给自己办个营业执照，研究了半天发现还得有经营场所。可是我在天津唯一能称得上属于我的地方好像只有宿舍里那张床。</p>
+  <p>突然想起来学校有个群，里面全是浙江人，感觉这种事情问他们应该很靠谱。还真让我找到了一个有工作室的人，看看能不能借用一下他们的执照。</p>
+  <p>钱还没赚到，倒是先认识了不少人。</p>
+</section>
+<section id="day-9-15">
+  <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 13a8 8 0 1 0 16 0a8 8 0 1 0-16 0M12 8v5l3 2M3 6l4-4m10 0 4 4"/></svg><em>9.15</em>｜早八到底是谁发明的</h2>
+  
+  <p>第一次上早八，七点半就到教室了，路上还觉得自己怪勤快的，提前半个小时到，位置岂不是随便挑。</p>
+  <p>进去一看，坐满了。</p>
+  <p>不是，你们起这么早干啥啊？现在才七点半啊？？？那我要是想坐个好位置是不是还得六点多起来？</p>
+  <p>何意味？</p>
+</section>
+<section id="day-10-3">
+  <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 15q3-3 6 0t6 0t7 0M2 20q3-3 6 0t6 0t7 0M7 11a5 5 0 0 1 10 0M12 1v2M3 5l2 2m14 0 2-2"/></svg><em>10.3</em>｜幸福是淡淡的</h2>
+  <figure><img src="age18/10-3.jpg" alt="日照夜晚，路灯下牵着的手"></figure>
+  <p>国庆和男朋友去日照玩了，终于可以出来放松一下了。</p>
+  <p>以前暗恋他的时候，哪里能想到有一天还能和他一起出来旅游啊。现在想想还是觉得有点奇妙，之前连找他说句话都要想想用什么理由，现在可以光明正大地黏着他了。</p>
+  <p>好喜欢这样的日子，就这样淡淡的，很幸福呢。</p>
+</section>
+</article>
+</main>
+<footer><span>© Mikel</span><span aria-hidden="true">✳</span></footer>
+</div>
+</body>
+</html>
+
+
+
+
+
+
+

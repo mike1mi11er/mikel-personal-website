@@ -1,7 +1,8 @@
 (() => {
   if (self !== top) return;
   const root = new URL('.', document.currentScript.src);
-  const path = decodeURIComponent(location.pathname.slice(root.pathname.length));
+  const raw = decodeURIComponent(location.pathname.slice(root.pathname.length));
+  const path = !raw || raw.endsWith("/") ? raw+"index.html" : raw.includes(".") ? raw : raw+".html";
   const home = !path || path === 'index.html';
   function mount() {
     const parents = {
@@ -43,3 +44,4 @@
   }
   document.addEventListener('DOMContentLoaded',mount,{once:true});
 })();
+

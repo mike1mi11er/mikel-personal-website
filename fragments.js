@@ -19,7 +19,7 @@ function render(){
   const img=button.querySelector('img')
   img.alt=photo.title
   if(photo.src)img.src=photo.src
-  else if(cloud){
+  else if(photo.id != null){
     const canvas=document.createElement('canvas')
     canvas.setAttribute('role','img')
     canvas.setAttribute('aria-label',photo.title)
@@ -132,7 +132,7 @@ async function encode(file){
  context.drawImage(source,0,0,canvas.width,canvas.height);source.close()
  for(const quality of [.89,.8,.68,.55,.4]){
    const image=canvas.toDataURL('image/jpeg',quality)
-   if(!cloud||image.length<920000)return image
+   if(image.length<920000)return image
  }
  throw Error('照片过大，请缩小后重新上传')
 }

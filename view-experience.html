@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><script defer src="site-return.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#76001f">
+<title>Chapters — Mikel</title><link rel="preload" as="image" href="experience.webp">
+<style>/* No full-page snapshots or blocking click timers. */
+@media (prefers-reduced-motion:no-preference) {
+ body:not(.preview)>main,body>.info-shell,body>.diary-shell{animation:studio-arrive .16s ease-out}
+ @keyframes studio-arrive{from{opacity:.8}to{opacity:1}}
+}
+</style>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#76001f;color:#fff6ef;font:14px Arial,sans-serif}
+.info-shell{
+  position:relative;isolation:isolate;overflow:hidden;min-height:100svh;
+  background:radial-gradient(ellipse at 54% 58%,#cb123f 0%,#a0002a 44%,#69001b 100%);
+}
+main{position:absolute;inset:0;z-index:-1}header{display:flex;justify-content:space-between;align-items:center;padding:26px 5.5%}
+header a{display:flex;align-items:center;gap:10px;padding:10px 0;color:inherit;text-decoration:none}
+header a:last-child{font-weight:bold;gap:6px}
+header a span{font-size:20px;line-height:1;transition:transform .35s}
+header a:first-child:hover span{transform:translateX(-5px)}
+header a:last-child:hover span{transform:rotate(90deg)}
+h1{position:absolute;top:42%;width:100%;margin:0;translate:0 -50%;text-align:center;
+  font:italic 400 min(16vw,24svh) / 1.15 "Times New Roman",serif;letter-spacing:-.068em;
+  padding-right:.07em;text-shadow:0 18px 44px #51001d55}
+.moments{position:absolute;inset:0}svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+@media(max-width:650px){
+ header{padding:18px 7%}
+ h1{font-size:18vw;top:44%}
+ svg,.moments{width:122%;left:-11%}
+}
+.moment{color:inherit;text-decoration:none;text-align:center;min-width:64px;position:absolute;translate:-50% calc(-100% + 24px);padding-bottom:48px;font:italic clamp(30px,3vw,46px)/1 Georgia,serif;text-shadow:0 2px 12px #750022}
+.moment small{font:normal 15px "Microsoft YaHei",sans-serif;margin-left:5px}
+.moment::after,.moment::before{content:"";position:absolute;left:50%;bottom:24px;translate:-50% 50%}
+.moment::after{width:26px;height:34px;background:#fff9e8;clip-path:polygon(50% 0,56% 31%,65% 42%,100% 50%,65% 58%,56% 69%,50% 100%,44% 69%,35% 58%,0 50%,35% 42%,44% 31%)}
+.moment::before{width:80px;height:80px;background:radial-gradient(#fff8ce,#ffbf7580 18%,transparent 68%)}
+@media(prefers-reduced-motion:no-preference){
+  .moment::before{animation:glow 2.4s ease-in-out infinite alternate}
+  @keyframes glow{to{scale:.7;opacity:.65}}
+}
+.moment:is(:hover,:focus-visible){color:#fff;text-shadow:0 0 14px #ffce93}
+.moment:is(:hover,:focus-visible)::after{scale:1.25}
+.moment:focus-visible{outline:1px solid;border-radius:10px;outline-offset:5px}
+dialog{border:1px solid #fff3;border-radius:24px;background:#810022dc;color:#fff6ed;width:min(440px,90vw);padding:64px 18px 54px;box-shadow:0 22px 68px #39001066;text-align:center}
+dialog::backdrop{background:#34001855;backdrop-filter:blur(7px)}
+dialog button{position:absolute;right:10px;top:10px;width:42px;height:42px;background:none;border:none;color:inherit;font-size:24px;cursor:pointer}
+dialog strong{font:italic clamp(52px,8vw,66px) Georgia,serif;color:#ffd9c5}
+dialog p{font-size:clamp(17px,4.6vw,22px);line-height:1.7;white-space:pre-line;text-wrap:balance;letter-spacing:.03em;margin:22px 0 0}
+@media(max-width:650px){.moment{font-size:24px;min-width:48px}.moment small{font-size:12px;margin-left:2px}}
+</style>
+<style>html{background:#360a0c!important}
+body[data-studio]{background:none!important;color:#fff2da;isolation:isolate;--shade:.49;--point:67%}
+body[data-studio]::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(95deg,#2c010730 20%,rgba(36,5,5,var(--shade))),linear-gradient(0deg,#28040785,transparent 50%),var(--scene) var(--point) center/cover no-repeat!important;opacity:1!important;animation:none!important;transform:none!important}
+body[data-studio]::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 67% 19%,#ffb54e1f,transparent 34%);animation:daylight 9s ease-in-out infinite alternate}
+@keyframes daylight{to{opacity:.2;transform:translateX(-5%)}}
+body[data-studio] :is(.info-shell,.shell,.page,.project-shell,.diary-shell,.works-layout,.works-content,.works-sidebar,.board-shell){background:transparent!important}
+body[data-studio] :is(.sky,.light,.sky-motion,.starlight){opacity:.24}
+body[data-studio] :is(.info-shell,.works-layout,.diary-shell,.shell,.project-shell)::before,body[data-studio] .info-shell::after{background:transparent!important}
+body[data-studio] :is(h1,.works-intro h2,.info-title){font-family:Georgia,'Times New Roman','Microsoft YaHei',serif;color:#fff0d2;text-shadow:0 3px 16px #2c0205aa}
+body[data-studio] :is(.back,.info-lead,.works-menu,.copy,.work-card,.moment,header){text-shadow:0 2px 8px #270405}
+body[data-studio=works]{--shade:.68}
+body[data-studio=information]{--shade:.58}
+body[data-studio=diary]{--shade:.28}
+body[data-studio=experience]{--shade:.39}
+body[data-studio] .works-menu button.active{background:#ffdda52b!important;color:#fff2d0!important}
+body[data-studio] .cover{box-shadow:0 26px 42px #1e01058a}
+body[data-studio] a:hover{ text-decoration-color:#ffd897 }
+@media(max-width:760px){body[data-studio]{--point:72%;--shade:.66}body[data-studio]::before{background:linear-gradient(#21010455,#21010485),var(--scene) var(--point) center/cover no-repeat!important}}
+@media(prefers-reduced-motion:reduce){body[data-studio]::after{animation:none}}
+html:has(body.preview){background:transparent!important}
+body.preview[data-studio]::before,body.preview[data-studio]::after{display:none!important}
+html:has(body[data-studio=someday]){overflow-x:clip}
+body[data-studio=someday] canvas{opacity:.32}
+body[data-studio=works]:not(.works-page)::before{filter:blur(5px) brightness(.58);inset:-12px}
+body[data-studio] .cover-inner{background:#480c1480;backdrop-filter:blur(12px)}
+body[data-studio=information] h1{font-family:Georgia,serif!important;font-weight:400!important;letter-spacing:-.045em!important}
+body[data-studio=information] .info-section{background:linear-gradient(90deg,#31040969,transparent);border-radius:16px}
+@media(max-width:760px){body[data-studio=information]{--point:81%}body[data-studio=works]::before{filter:brightness(.7)}}
+@media(max-width:760px){body[data-studio=someday] #stars{right:23px;overflow:clip}body[data-studio=someday] .info-shell{overflow-x:clip}}
+</style><style>html{--scene:url("experience.webp")}</style><meta name="robots" content="noindex">
+<script>
+if(self===top)location.replace("/experience"+location.search+location.hash)
+else if(parent===top){
+  document.documentElement.dataset.view="/experience"
+  const style=document.createElement('style')
+  style.textContent="/* Only the outer navigation owns entry motion. Embedded artwork keeps its original styles. */\n:root{--top:calc(clamp(76px,9vh,98px) + env(safe-area-inset-top));scroll-padding-top:calc(var(--top) + 10px)}\n@media(max-width:735px){:root{--top:calc(90px + env(safe-area-inset-top))}}\n@media(max-height:510px) and (orientation:landscape){:root{--top:calc(55px + env(safe-area-inset-top))}}\nhtml[data-view] body>main,html[data-view] body>.info-shell,html[data-view] body>.diary-shell{animation:none}\n#controls>header,.info-header,.works-sidebar .back-link,.diary-shell>.header,\n[data-view=\"/experience\"] .info-shell>header,[data-view=\"/gaze-preview\"] header.top{display:none}\nhtml[data-view=\"/information\"] .info-shell{padding-top:var(--top)}\nhtml[data-view=\"/information\"] .info-content{margin-top:clamp(35px,7vh,85px)}\nhtml[data-view=\"/diary\"] .diary-shell{padding-top:var(--top)}\nhtml[data-view=\"/works\"] .works-layout{padding-top:var(--top);min-height:100svh}\nhtml[data-view=\"/works\"] .works-sidebar{padding-top:22px;min-height:0}\nhtml[data-view=\"/works\"] .sidebar-heading{margin-top:12px}\nhtml[data-view=\"/works\"] .works-content{padding-top:28px}\nhtml:is([data-view=\"/someday\"],[data-view=\"/fragments\"]) body>header{height:var(--top);padding:0;display:block}\nhtml:is([data-view=\"/someday\"],[data-view=\"/fragments\"]) header a{display:none}\n.manage{position:absolute;top:calc(var(--top) + 8px);right:4%;z-index:5}\n.manage button{background:#31090a55}\nhtml[data-view^=\"/age-\"] .info-shell>header,html[data-view] .shell>.top,\nhtml[data-view] .project-header{padding-top:calc(var(--top) + 6px)}\nhtml[data-view^=\"/age-\"] header a:last-child,html[data-view] .project-header a:last-child{display:none}\nhtml[data-view] .shell:has(>.top),html[data-view] .project-shell{padding-top:0}\nhtml[data-view=\"/rabbit/\"] a.back,html[data-view=\"/assets/projects/tianjin\"] header{top:calc(var(--top) + 8px)}\nhtml[data-view=\"/\"] #identity{will-change:auto}\n@media(max-width:735px){\n html[data-view=\"/\"] #identity{top:max(21%,calc(var(--top) + 64px))}\n html[data-view=\"/someday\"] .scene{top:42px}\n html[data-view=\"/someday\"] .intro{padding-top:calc(min(57vh,114vw) - 142px)}\n html[data-view=\"/fragments\"] main{padding-top:52px}\n html[data-view=\"/works\"] .works-sidebar{padding-top:6px}\n html[data-view=\"/diary\"] .intro{padding-top:36px}\n}\n@media(max-height:510px) and (orientation:landscape){\n html[data-view=\"/\"] #identity{top:42%}\n html[data-view=\"/someday\"] .scene{top:0}\n}\n"
+  document.head.append(style)
+  document.addEventListener('DOMContentLoaded',()=>parent.postMessage('mikel-ready',location.origin))
+}
+</script></head>
+<body data-studio="experience"><dialog aria-labelledby="future"><button aria-label="关闭">×</button><strong></strong><p id="future"></p></dialog>
+<div class="info-shell">
+<header>
+  <a href="./"><span aria-hidden="true">←</span> Back home</a>
+  <a href="./"><span aria-hidden="true">✳</span> Mikel</a>
+</header>
+<main>
+  <h1>Chapters</h1>
+  <svg aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="silk">
+        <stop stop-color="#ffb792" stop-opacity=".18"/>
+        <stop offset=".4" stop-color="#ffb69e"/>
+        <stop offset=".77" stop-color="#ffecce"/>
+        <stop offset="1" stop-color="#ff8f90" stop-opacity=".22"/>
+      </linearGradient>
+
+    </defs>
+    <g id="threads" fill="none" stroke="url(#silk)" stroke-width=".85"></g>
+    <path id="trail" fill="none" stroke="#ffebce" stroke-width="1.6"/>
+
+  </svg><div class="moments"></div>
+</main>
+</div>
+<script>
+const threads = document.querySelector('#threads')
+const trail = document.querySelector('#trail')
+function curve(t){
+  return 'M-40 '+(556+300*t)+' C380 '+(930-590*t)+' 480 '+(328+690*t)+' 860 '+(618+70*t)+' S1280 '+(730-350*t)+' 1480 '+(322+490*t)
+}
+for(let i=0;i<=48;i++){
+  const line=document.createElementNS('http://www.w3.org/2000/svg','path')
+  line.setAttribute('d',curve(i/48))
+  line.setAttribute('opacity',.13+.28*Math.pow(i/48,4))
+  threads.append(line)
+}
+trail.setAttribute('d',curve(.12))
+const lengthOfTrail=trail.getTotalLength()
+// 按时间顺序添加年龄和沿曲线的位置（0 到 1）。
+const replies={
+  20:'谁偷偷把我的年龄四舍五入了？',
+  21:'来都来了，帮我看看\n这时候我还用上早八吗？'
+}
+const notice=document.querySelector('dialog')
+notice.onclick=e=>{if(e.target===notice || e.target.closest('button'))notice.close()}
+const moments = [18,19,20,21].map((age,i)=>({age,position:.31+i*.14}))
+
+for(const {age,position} of moments){
+  const point = trail.getPointAtLength(lengthOfTrail*position)
+  const node = document.createElement('a')
+  node.className = 'moment'
+  if(age<=19) node.href='age-'+age+'.html'
+  else {
+    node.href='#age-'+age
+    node.setAttribute('aria-haspopup','dialog')
+    node.onclick=e=>{
+      e.preventDefault()
+      notice.querySelector('strong').textContent=age+'岁'
+      notice.querySelector('#future').textContent=replies[age]
+      notice.showModal()
+    }
+  }
+  node.innerHTML = age+'<small>岁</small>'
+  node.style.left = point.x/1440*100+'%'
+  node.style.top = point.y/900*100+'%'
+  document.querySelector('.moments').append(node)
+}
+</script>
+</body>
+</html>
+
+
+
+
+

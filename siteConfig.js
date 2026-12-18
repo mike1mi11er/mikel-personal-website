@@ -56,7 +56,7 @@ siteConfig.works.push({title:'天津 · 梧桐来信',category:'miniature',descr
 
 // Remove entries excluded from the portfolio and embed the Tianjin scene.
 siteConfig.works = siteConfig.works.filter(work => !['project.html?id=guide','project.html?id=board'].includes(work.url));
-Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=tianjin'), {embed:'assets/projects/tianjin.html?preview=1'});
+Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=tianjin'), {embed:'assets/projects/view-tianjin?preview=1'});
 
 // Miniature display pages use the original interactive scenes.
 siteConfig.works.find(w => w.url === 'project.html?id=paris').url = 'miniature.html?id=paris';
@@ -66,8 +66,8 @@ siteConfig.works.find(w => w.url === 'project.html?id=tianjin').url = 'miniature
 siteConfig.works.push({title:'微纳米',category:'research',description:'微纳米气泡装置 · 三维模型',url:'micro/index.html'});
 
 siteConfig.works = siteConfig.works.filter(work => work.url !== 'project.html?id=research');
-siteConfig.works.find(work => work.url === 'micro/index.html').preview = 'micro/preview.html';
+siteConfig.works.find(work => work.url === 'micro/index.html').preview = 'micro/view-preview';
 
 siteConfig.works.push({title:'小红书健康科普 Skill',category:'design',description:'从选题到图文的健康科普创作',image:'assets/doc-projects/xiaohongshu-cover.png',url:'project.html?id=xiaohongshu',type:'portrait',detail:'为小红书健康科普内容设计的创作技能：围绕主题查找和核验资料，策划内容，生成统一风格的封面与内容图，并整理标题和正文。作品采用手绘水粉风格，以亲切的角色和清晰的图文传递实用信息。',images:['xiaohongshu-cover.png','xiaohongshu-content.png']});
-siteConfig.works.unshift({title:'卷耳兔',category:'design',description:'羊毛毡角色设计',url:'rabbit/design.html',preview:'rabbit/design.html?preview=1'});
+siteConfig.works.unshift({title:'卷耳兔',category:'design',description:'羊毛毡角色设计',url:'rabbit/design.html',preview:'rabbit/view-design?preview=1'});
 
