@@ -119,11 +119,11 @@ else if(parent===top){
   document.head.append(style)
   document.addEventListener('DOMContentLoaded',()=>parent.postMessage('mikel-ready',location.origin))
 }
-</script></head>
+</script><style>#swan,#glow,#glint,#circuit,.shine,canvas{display:none!important}#art{filter:saturate(.85) brightness(.97)}#art:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 36%,#30170b20 85%),linear-gradient(transparent 58%,#28120728 80%);mix-blend-mode:multiply}.wing,.rear{animation:none}</style></head>
 <main><div id="art"><div id="stage"><div id="eyes"></div><div id="glow"></div>
 <svg viewBox="418 687 602 104" id="circuit"><path d="M456 710L494 730H567L604 719H675 M979 732H919L885 718H799L758 712 M568 777L618 750L651 746L688 723 M839 766L872 747L834 734L771 720"/></svg>
 <div id="glint"></div><canvas width="986" height="772"></canvas>
-<a id="swan" href="pcb/tjcu" aria-label="天鹅 PCB"></a><a id="books" href="diary" aria-label="Diary"></a>
+<span id="swan" aria-hidden="true"></span><a id="books" href="diary" aria-label="Diary"></a>
 </div></div>
 <div id="controls"><header><button id="toggle" aria-label="暂停动态" title="暂停动态">✦</button>
 <nav><a href="information">Information</a><a href="works">Works</a><a href="experience">Chapters</a><a href="diary">Diary</a><a href="someday">Someday</a><a href="fragments">Fragments</a></nav></header>
@@ -148,7 +148,7 @@ q('#contact').onclick=async()=>{
 let paused,blink,timer,frame,t=0,last=0
 const dust=Array.from({length:48},()=>[Math.random()*986,Math.random()*772,Math.random()*1.6+.35,Math.random()*7])
 function draw(now){
- frame=requestAnimationFrame(draw)
+ frame=0
  if(now-last<40)return
  t+=Math.min(60,now-last)/1000;last=now;ctx.clearRect(0,0,986,772)
  for(const [x,y,r,p] of dust){
@@ -167,7 +167,7 @@ function stop(v){
  document.querySelectorAll('.part').forEach(el=>el.getAnimations().filter(a=>a.id==='hello').forEach(a=>a.cancel()))
  btn.title=btn.ariaLabel=v?'恢复动态':'暂停动态';btn.textContent=v?'▷':'✦'
  clearTimeout(timer);cancelAnimationFrame(frame);blink?.cancel()
- if(!v){frame=requestAnimationFrame(draw);timer=setTimeout(wink,2300)}
+ if(!v){frame=0;timer=setTimeout(wink,2300)}
 }
 stop(matchMedia('(prefers-reduced-motion:reduce)').matches)
 btn.onclick=()=>stop(!paused)
@@ -183,6 +183,7 @@ btn.onclick=()=>stop(!paused)
   return el
  }
  // Keep the silhouette, plant and window on the stationary base plate.
+ setTimeout(()=>{if(frameElement?.inert && frameElement?.classList.contains('live'))return;
  layer('body')
  const head=layer('head')
  layer('gaze',head)
@@ -209,10 +210,14 @@ btn.onclick=()=>stop(!paused)
   })
  }
  room.src='under-wing.webp'
+ },950)
 })()
 
 
 
 </script></html>
+
+
+
 
 

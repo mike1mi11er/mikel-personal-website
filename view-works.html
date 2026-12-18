@@ -1,429 +1,94 @@
-<!doctype html>
-<html lang="en"><head><script defer src="site-return.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#8c0024"><title>Works — Mikel</title><link rel="preload" as="image" href="works.webp"><style>*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,"Microsoft YaHei",sans-serif}body{color:#fff;background:#8c0024}.page{position:relative;min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 72% 43%,#ce0037 0%,#ab002c 40%,#72001d 100%)}.top{position:absolute;z-index:5;top:0;left:0;width:100%;display:flex;align-items:center;padding:30px 5.5%;gap:30px;font-size:14px}.top a{color:inherit;text-decoration:none}.brand{font-weight:700;letter-spacing:.02em}.brand span{margin-right:10px;font-size:20px}.top nav{display:flex;gap:38px;margin:auto}.top nav a,.contact{opacity:.88}.top a:hover{opacity:1}.contact{text-decoration:underline!important;text-underline-offset:5px}.portrait{position:absolute;right:0;bottom:0;width:49%;height:100%;transform-origin:65% 90%;animation:breathe 6s ease-in-out infinite;transition:translate .5s ease-out;pointer-events:none}.portrait img{width:100%;height:100%;object-fit:cover;object-position:center bottom;mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 100%);-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 100%)}@keyframes breathe{50%{transform:scale(1.008) translateY(-2px)}}.conversation{position:relative;z-index:2;width:52%;height:100svh;padding:clamp(95px,15vh,150px) 0 35px 5.6%;display:flex;flex-direction:column;justify-content:flex-start}.identity h1{font-size:clamp(58px,7vw,108px);line-height:.9;margin:0;font-weight:700;letter-spacing:-.035em}.identity p{font-size:clamp(23px,2.7vw,40px);margin:15px 0 0}.history{height:clamp(35px,12vh,118px);overflow:hidden;opacity:.23;filter:blur(2px);font-size:clamp(18px,2vw,27px);line-height:1.3;display:flex;align-items:end;mask-image:linear-gradient(transparent,#000)}.current h2{font-size:clamp(27px,3.1vw,49px);font-weight:400;letter-spacing:-.035em;margin:0 0 8px}.current p{font-size:clamp(20px,2.2vw,35px);margin:0}.buttons{display:flex;gap:clamp(9px,1vw,18px);flex-wrap:wrap;margin-top:clamp(22px,5vh,48px);max-width:660px}.buttons button{border:0;background:#fafafa;color:#141414;border-radius:999px;font-size:clamp(14px,1.25vw,20px);padding:14px 22px;min-width:clamp(130px,12vw,196px);cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}.buttons button:last-child{background:#c37888;color:#fff;min-width:0}.buttons button:hover{transform:translateY(-3px);box-shadow:0 8px 22px #51001d55}.buttons button:active{transform:scale(.97)}a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:4px}.feedback{min-height:1.3em;font-size:14px;margin:12px 0 0}.copy-icon{margin-left:10px;font-size:18px}@media(max-width:700px){.page{min-height:100svh;overflow:hidden}.top{position:relative;padding:22px 6%;gap:12px;flex-wrap:wrap}.top nav{order:3;width:100%;justify-content:space-between;gap:8px;margin:8px 0 0;font-size:13px}.contact{margin-left:auto}.portrait{position:relative;order:2;width:100%;height:420px;margin-top:-30px;animation:breathe 6s ease-in-out infinite}.portrait img{object-fit:contain;object-position:center bottom;mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 100%)}.page{display:flex;flex-direction:column}.conversation{order:1;width:100%;height:auto;padding:42px 6% 0}.identity h1{font-size:64px}.identity p{font-size:25px}.history{height:45px}.current h2{font-size:30px}.current p{font-size:21px}.buttons{margin-top:25px;gap:10px}.buttons button{flex:1 1 29%;min-width:100px;padding:12px 13px;font-size:15px}.buttons button:last-child{flex:1 1 100%}.feedback{margin-bottom:0}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-/* The original portrait remains the fixed body; only a feathered head layer moves. */
-.portrait{animation:none!important;translate:none!important}
-.portrait img{position:absolute;inset:0}
-.portrait .portrait-head{animation:head-idle 6s ease-in-out infinite;transform-origin:50% 70%;mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 100%),linear-gradient(to bottom,#000 0%,#000 61%,transparent 72%);mask-composite:intersect;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 100%),linear-gradient(to bottom,#000 0%,#000 61%,transparent 72%);-webkit-mask-composite:source-in}
-@keyframes head-idle{0%,100%{transform:rotate(0deg)}30%{transform:rotate(-1deg)}65%{transform:rotate(.7deg)}}
-@media(max-width:700px){.portrait .portrait-head{mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 58%,transparent 72%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 58%,transparent 72%);-webkit-mask-composite:source-over;mask-composite:add;transform-origin:50% 70%}}
-@media(prefers-reduced-motion:reduce){.portrait .portrait-head{animation:none}}
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Works — Mikel</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ffebcf;background:#300508;font:17px Georgia,serif}main{height:100svh;overflow:hidden;position:relative;background:url(desk.png) center 68% /max(100vw,145svh) 100% no-repeat}
+button,a{background:none;color:inherit;border:0;font:inherit;cursor:pointer;text-decoration:none;padding:0}
+header{position:absolute;left:6vw;top:21%;z-index:2}h1{font:italic clamp(66px,8vw,142px)/1 'Times New Roman';margin:0 0 20px;letter-spacing:-.065em}
+header button{font:15px 'Microsoft YaHei';border-bottom:1px solid #ebcca888;padding-bottom:6px}
+section{position:absolute;top:16%;height:60%;width:50%;left:25%;display:grid;place-items:center}iframe,img{width:100%;height:100%;border:none;object-fit:contain;min-height:0}img{height:81%;width:76%;filter:drop-shadow(0 12px 10px #12050366)}
+section:before{content:'';position:absolute;top:84%;width:51%;height:6%;background:#170500bb;filter:blur(12px);border-radius:50%;pointer-events:none}section>*{position:relative}footer{pointer-events:none}footer>*{pointer-events:auto}
+footer{position:absolute;bottom:0;width:100%;height:21%;display:flex;justify-content:center;align-items:center;gap:5vw;text-align:center;background:linear-gradient(transparent,#180309aa)}
+footer button{font:36px Georgia;padding:12px}footer a{min-width:26vw}b{display:block;font:normal clamp(23px,2.3vw,42px) SimSun,serif;margin:9px 0}small{font:italic 16px Georgia;color:#ffdbab}span{font:13px 'Microsoft YaHei';color:#ffdfbb}
+dialog{background:#400d11;color:inherit;border:0;padding:35px;width:min(470px,92vw)}dialog::backdrop{background:#190505aa}nav button{display:block;text-align:left;width:100%;padding:10px;font:16px 'Microsoft YaHei'}nav button:hover,nav button[aria-pressed=true]{color:#ffcf80}form{text-align:right;font-size:26px}
+@media(max-width:780px){header{top:14%;left:6%;right:6%;display:flex;align-items:center;justify-content:space-between}h1{font-size:52px;margin:0}section{width:100%;left:0;top:26%;height:47%}main{background-size:205vw 100%}footer{gap:0;justify-content:space-evenly}footer a{width:65%}footer button{padding:6px;font-size:27px}span{font-size:11px}b{font-size:20px}}
+header a{display:block;margin-top:20px;font:15px 'Microsoft YaHei'}section{width:min(54vw,71svh);height:min(54vw,71svh);left:50%;top:68%;transform:translate(-50%,-72%)}section:before{top:70%;width:44%;height:4%}section iframe{grid-area:1/1;top:-16%;clip-path:inset(0 0 17%);animation:drift 6s ease-in-out infinite}
+section:before{top:67.5%;left:23%;width:51%;height:8%;background:radial-gradient(ellipse,#170704df 0%,#1e0805a6 38%,transparent 72%);filter:blur(4px);animation:shade 6s ease-in-out infinite}
+@keyframes drift{50%{translate:0 -1.35%}}
+@keyframes shade{50%{scale:1.09;opacity:.76}}
+@media(max-width:780px){section iframe{top:-18%}}
+@media(prefers-reduced-motion:reduce){section iframe,section:before{animation:none}}footer{z-index:1}header{transition:opacity .24s}@media(min-width:781px){main:has(iframe[inert]+iframe[inert]) header{opacity:.18}}
+@media(max-width:780px){section{width:min(95vw,60svh);height:min(95vw,60svh)}header a{margin:0}header button,header a{font-size:13px}}
+</style>
+<main><header><h1>Works</h1><button>立体作品　＋</button><a href="/paper">网页与设计 ↗</a></header><section></section><footer><button aria-label="上一件">←</button><a><small></small><b></b><span></span></a><button aria-label="下一件">→</button></footer><dialog><form method="dialog"><button aria-label="关闭">×</button></form><nav id="works-menu"></nav></dialog></main>
+<script src="siteConfig.js"></script><script>
+const q=s=>document.querySelector(s),items=siteConfig.works.filter(w=>w.url.startsWith("rabbit/")||["miniature","pcb","research"].includes(w.category)),menu=q('dialog'),num=i=>String(i).padStart(2,'0')
+let cur=-1,requested=-1,busy=false,direction=1
+const stage=q('section'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
+const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve))
+function select(i,d){
+ direction=d??(i<cur?-1:1)
+ requested=(i+items.length)%items.length
+ if(!busy&&requested!==cur)transition(requested,direction)
+}
+async function transition(index,d){
+busy=true
+const old=stage.firstElementChild
+let w=items[index],url=w.url,src=w.category==='pcb'?url.replace('pcb/','pcb/desk-')+'?desk':url.startsWith('rabbit')?'rabbit/desk.html?desk':w.category==='miniature'?'assets/projects/view-'+(url.includes('paris')?'paris-christmas':'tianjin')+'.html?turntable':w.category==='research'?'micro/view-preview.html?desk':''
+let el=document.createElement(src?'iframe':'img');el.src=src||w.image;el.title=w.title;el.alt=w.title
+el.style.opacity=0
+el.inert=true
+if(!old){q('footer a').href=url;q('b').textContent=w.title+' ↗';q('small').textContent=num(index+1)+' / '+num(items.length)+'　 '+siteConfig.workCategories.find(c=>c.id===w.category).label}
 
-/* Works collection */
-.works-page{background:#8c0024}.works-layout{min-height:100svh;display:grid;grid-template-columns:270px 1fr;background:radial-gradient(ellipse at 76% 25%,#ad0634 0%,#8d0025 48%,#74001e 100%)}.works-sidebar{padding:35px 28px 25px 38px;border-right:1px solid #ffffff24;display:flex;flex-direction:column;min-height:100svh}.back-link{display:inline-flex;align-items:center;gap:11px;align-self:flex-start;color:#fff;text-decoration:none;font-size:13px}.back-link span:first-child{display:grid;place-items:center;width:38px;height:38px;border:1px solid #ffffffa8;border-radius:50%;font-size:21px;transition:background .2s,color .2s}.back-link:hover span:first-child{background:#fff;color:#8c0024}.sidebar-heading{margin:70px 0 35px}.sidebar-eyebrow,.section-label,.works-topline,.works-bottom,.sidebar-footer{font-size:10px;letter-spacing:.16em;font-weight:700}.sidebar-eyebrow{color:#f3bbc7}.sidebar-heading h1{font-size:42px;letter-spacing:-.05em;margin:13px 0 10px}.sidebar-heading h1 span,.works-intro h2 span{color:#f2aebe}.sidebar-heading p{font-size:13px;line-height:1.6;color:#f3c6d0;margin:0}.works-menu{display:flex;flex-direction:column;gap:10px}.works-menu button{width:100%;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border:1px solid #ffffff6b;border-radius:999px;background:transparent;color:#fff;text-align:left;font:inherit;font-size:13px;cursor:pointer;transition:background .2s,color .2s}.works-menu button:hover,.works-menu button.active{background:#fff;color:#8c0024;border-color:#fff}.sidebar-footer{display:flex;justify-content:space-between;margin-top:auto;padding-top:60px;color:#e3a7b6}.sidebar-footer span{font-size:18px}.works-content{padding:42px clamp(30px,6vw,100px) 25px;display:flex;flex-direction:column;min-width:0}.works-topline,.works-bottom{display:flex;justify-content:space-between;color:#efb6c4}.works-intro{display:flex;align-items:end;justify-content:space-between;gap:30px;margin:clamp(70px,13vh,140px) 0 38px}.section-label{color:#eeb5c2;margin:0 0 16px}.works-intro h2{font-size:clamp(48px,6vw,88px);line-height:.95;letter-spacing:-.06em;margin:0}.works-intro>p{max-width:250px;line-height:1.6;color:#f2c2ce;font-size:14px;margin:0}.works-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.works-empty{grid-column:1/-1;min-height:330px;border:1px solid #ffffff45;border-radius:6px;background:#ffffff0b;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:35px}.empty-symbol{font-size:49px;color:#f3b0bf;margin-bottom:20px}.works-empty h3{font-size:clamp(24px,3vw,38px);font-weight:400;letter-spacing:-.03em;margin:0}.works-empty p{color:#efbdc9;font-size:14px;margin:13px 0 0}.work-card{color:inherit;text-decoration:none}.work-visual{aspect-ratio:4/3;background:#ffffff18;display:grid;place-items:center;overflow:hidden}.work-visual img{width:100%;height:100%;object-fit:cover}.work-visual span{font-size:52px;color:#efadbd}.work-info{display:flex;justify-content:space-between;gap:20px;align-items:baseline}.work-info h3{font-size:20px}.work-info p{font-size:13px;color:#efbdc9}.works-bottom{border-top:1px solid #ffffff35;margin-top:auto;padding-top:24px}.works-bottom span:last-child{font-size:20px}@media(max-width:700px){.works-layout{display:block}.works-sidebar{min-height:0;padding:24px 6% 0;border:0}.sidebar-heading{margin:35px 0 22px}.sidebar-heading h1{font-size:36px}.works-menu{flex-direction:row;overflow-x:auto;padding-bottom:8px}.works-menu button{width:auto;white-space:nowrap;gap:18px}.sidebar-footer{display:none}.works-content{padding:35px 6% 25px;min-height:60vh}.works-topline span:last-child{display:none}.works-intro{margin:45px 0 28px;display:block}.works-intro>p{margin-top:18px}.works-grid{grid-template-columns:1fr}.works-empty{min-height:270px}.works-bottom{margin-top:50px}}
 
-/* A quieter, glass-like works page. */
-.works-layout{background:radial-gradient(ellipse at 70% 18%,#bd3150 0%,transparent 38%),radial-gradient(ellipse at 88% 86%,#a61439 0%,transparent 42%),linear-gradient(135deg,#78001f,#a4002d 62%,#850023)}
-.works-sidebar{border:0;padding-top:42px}.back-link{gap:0;font-size:0}.back-link span:first-child{width:46px;height:46px;border:0;background:linear-gradient(145deg,#ffffff38,#ffffff0c);box-shadow:inset 0 1px 1px #ffffff55,0 8px 24px #51001624;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font-size:22px}.back-link:hover span:first-child{background:#ffffff55;color:#fff}.sidebar-heading{margin:78px 0 30px}.sidebar-heading h1{font-size:38px;margin:0;letter-spacing:-.04em}.sidebar-heading h1 span{color:inherit}.sidebar-eyebrow,.sidebar-heading p,.sidebar-footer,.works-topline,.section-label,.works-intro>p,.works-bottom{display:none}.works-menu{gap:8px}.works-menu button{border:0;background:transparent;color:#fff9;padding:14px 18px;font-size:14px}.works-menu button span:last-child{display:none}.works-menu button:hover,.works-menu button.active{border:0;background:linear-gradient(135deg,#ffffff46,#ffffff16);color:#fff;box-shadow:inset 0 1px 1px #ffffff52,0 8px 24px #5100161c;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.works-content{justify-content:center;padding-top:55px;padding-bottom:55px}.works-intro{margin:0 0 28px}.works-intro h2{font-size:clamp(42px,5vw,70px);font-weight:500}.works-intro h2 span{color:inherit}.works-grid{gap:24px}.works-empty{min-height:clamp(340px,50vh,540px);border:0;border-radius:36px;background:linear-gradient(135deg,#ffffff2b 0%,#ffffff10 48%,#ffffff1b 100%);box-shadow:inset 0 1px 1px #ffffff5c,inset 0 -1px 1px #ffffff12,0 24px 70px #52001c2e;backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px)}.empty-symbol{display:none}.works-empty h3{font-size:clamp(24px,2.5vw,36px)}.works-empty p{color:#ffffffa8}.work-visual{border-radius:28px;background:linear-gradient(135deg,#ffffff35,#ffffff0e);box-shadow:inset 0 1px 1px #ffffff50;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-@media(max-width:700px){.works-sidebar{padding-top:24px}.sidebar-heading{margin:34px 0 22px}.sidebar-heading h1{font-size:32px}.works-menu button{padding:11px 17px}.works-content{min-height:0;padding-top:45px}.works-intro{margin:0 0 24px}.works-empty{min-height:330px;border-radius:28px}}
-
-/* Keep the portrait at the reference size and animate only the eyelids. */
-@media (min-width:701px){.portrait{width:min(49vw,819px);height:min(100svh,941px)}}
-.portrait{animation:none!important;transform:none!important;translate:none!important}
-.portrait svg.portrait-head{position:absolute;inset:0;width:100%;height:100%;mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 100%);-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 100%)}
-.blink-closed{opacity:0;animation:gentle-blink 7s infinite}
-@keyframes gentle-blink{0%,88%,96%,100%{opacity:0}91%,93%{opacity:1}}
-@media(max-width:700px){.portrait svg.portrait-head{mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 100%)}}
-@media(prefers-reduced-motion:reduce){.blink-closed{animation:none!important;opacity:0!important}}
-
-/* PCB opens in place; visitors choose a work before entering its page. */
-.pcb-menu{position:relative}
-.works-menu .pcb-menu>button span:last-child{display:block;opacity:.7;transition:transform .2s}
-.pcb-submenu{display:flex;flex-direction:column;max-height:0;opacity:0;visibility:hidden;transition:max-height .2s,opacity .2s;overflow:hidden}
-.pcb-submenu a{min-height:0;overflow:hidden;color:#ffffffba;text-decoration:none;font-size:13px;padding:0 0 0 29px;transition:color .2s,padding .2s}
-.pcb-menu.is-open .pcb-submenu{max-height:150px;opacity:1;visibility:visible}
-.pcb-menu.is-open .pcb-submenu a{padding:9px 0 9px 29px}
-.pcb-submenu a:hover,.pcb-submenu a:focus-visible{color:#fff}
-.pcb-menu.is-open>button span:last-child{transform:rotate(180deg)}
-@media(hover:hover){.pcb-menu:hover .pcb-submenu{max-height:150px;opacity:1;visibility:visible}.pcb-menu:hover .pcb-submenu a{padding:9px 0 9px 29px}.pcb-menu:hover>button span:last-child{transform:rotate(180deg)}}
-@media(max-width:700px){.works-menu{overflow:visible;flex-wrap:wrap;align-items:flex-start}.pcb-menu{flex:0 0 auto}.pcb-submenu{position:absolute;z-index:8;top:100%;left:0;min-width:135px;border-radius:16px;background:#8d1234;box-shadow:0 12px 30px #45001666}.pcb-menu.is-open .pcb-submenu a{padding:10px 18px}}
-
-/* The body stays fixed; only the feathered head layer moves. */
-.portrait svg.portrait-head{animation:subtle-head-turn 9s ease-in-out infinite!important;transform-origin:50% 70%;mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 100%),linear-gradient(to bottom,#000 0%,#000 57%,transparent 70%);mask-composite:intersect;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 100%),linear-gradient(to bottom,#000 0%,#000 57%,transparent 70%);-webkit-mask-composite:source-in}
-@keyframes subtle-head-turn{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-.55deg)}70%{transform:rotate(.45deg)}}
-@media(max-width:700px){.portrait svg.portrait-head{mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 57%,transparent 70%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 57%,transparent 70%);-webkit-mask-composite:source-over;mask-composite:add}}
-@media(prefers-reduced-motion:reduce){.portrait svg.portrait-head{animation:none!important}}
-
-/* Subtle cursor response, limited to the head. */
-.portrait svg.portrait-head{rotate:var(--head-follow,0deg);transition:rotate .7s ease-out}
-@media(prefers-reduced-motion:reduce){.portrait svg.portrait-head{rotate:none!important;transition:none!important}}
-.work-visual.portrait-visual{padding:20px}.work-visual.portrait-visual img{object-fit:contain}
-/* Smaller images and centered names in the works collection. */
-.work-visual{width:50%;margin:0 auto}.work-visual.portrait-visual{padding:10px}.work-info{display:block;text-align:center}.work-info h3{margin:18px 0 6px}.work-info p{margin:0 0 20px}.project-link,.project-credits{display:inline-block;color:#fff;text-decoration:none;border-bottom:1px solid #ffffffa0;padding-bottom:5px;margin:-10px 24px 35px 0;font-size:14px}.project-credits{font-size:12px;color:#f1c5cf}
-/* Align headings and cards on the same central axis. */
-.works-intro{justify-content:center;text-align:center}
-.works-grid{justify-items:center;align-items:start}
-.work-card{width:100%;max-width:410px;text-align:center}
-.work-visual{width:min(100%,205px);aspect-ratio:4/3}
-.embedded-visual{position:relative;overflow:hidden}
-.embedded-visual iframe{display:block;width:100%;height:100%;border:0;background:#280e0a}
-@media(max-width:700px){.works-intro{text-align:center}.work-card{max-width:410px}.work-visual{width:min(65%,205px)}}
-
-/* Homepage typography and simplified header. */
-.top-phrase{position:absolute;left:50%;transform:translateX(-50%);margin:0;white-space:nowrap;font-family:Georgia,"Times New Roman",serif;font-size:14px;font-style:italic;letter-spacing:.035em;color:#fff}
-.identity h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.055em}
-.identity p{font-family:"Songti SC","STSong","SimSun",serif;font-weight:400;letter-spacing:.1em}
-.current h2,.current p{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;letter-spacing:-.025em}
-.buttons button{font-family:"Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif;letter-spacing:.01em}
-@media(max-width:700px){.top{flex-wrap:nowrap}.top-phrase{left:auto;right:6%;transform:none;font-size:12px}.identity p{letter-spacing:.08em}}
-
-/* Homepage lettering refinements. */
-.identity h1{font-family:"French Script MT","Segoe Script","Brush Script MT",cursive;font-style:italic;font-weight:400;letter-spacing:0;line-height:1}
-.identity p{font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;font-weight:400;letter-spacing:.06em}
-.current h2{font-size:clamp(31px,3.55vw,54px);font-weight:700}
-@media(max-width:700px){.current h2{font-size:clamp(30px,8vw,40px)}}
-
-/* Readable lettering and translucent controls. */
-.identity h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(72px,8.2vw,120px);font-style:italic;font-weight:600;letter-spacing:-.045em;line-height:.95}
-.current h2,.current p{text-shadow:0 4px 12px rgba(56,0,15,.48),0 10px 28px rgba(56,0,15,.25)}
-.buttons button,.buttons button:last-child{background:rgba(255,255,255,.25);color:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.4),0 8px 20px rgba(65,0,20,.15);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.buttons button:hover,.buttons button:last-child:hover{background:rgba(255,255,255,.38);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 10px 24px rgba(65,0,20,.25)}
-@media(max-width:700px){.identity h1{font-size:clamp(72px,17vw,100px)}}
-
-/* Subtle secondary text and aligned button rows. */
-.current p{color:rgba(255,255,255,.78)}
-@media(min-width:701px){.buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,clamp(430px,38vw,588px))}.buttons button{min-width:0}.buttons button:last-child{grid-column:1/-1;white-space:nowrap}}
-
-/* Keep the copy icon inside its email button. */
-.buttons button:last-child{display:flex;align-items:center;justify-content:center;gap:8px;padding-left:12px;padding-right:12px;font-size:clamp(12px,1.1vw,17px)}
-.buttons button:last-child .copy-icon{flex:none;margin-left:0;line-height:1}
-@media(max-width:700px){.buttons button:last-child{font-size:14px}}
-.work-visual[hidden]{display:none}
-.buttons button:last-child .copy-icon{display:inline-block;position:relative;width:19px;height:19px;flex:none}
-.copy-icon::before,.copy-icon::after{content:"";position:absolute;width:11px;height:13px;border:1.5px solid currentColor;border-radius:2px}
-.copy-icon::before{left:1px;top:1px}.copy-icon::after{left:5px;top:5px;background:#b84d66}
-
-/* Blend both portrait layers together at the edge of the backdrop. */
-@media(min-width:701px){
- .page .portrait{
-   mask-image:linear-gradient(to bottom,transparent, #000 46px),linear-gradient(to right,transparent,#000 9%);
-   mask-composite:intersect;
+stage.append(el)
+const start=performance.now()
+try{
+ while(!el.contentDocument?.documentElement?.dataset.drawn){
+   if(performance.now()-start>16000)throw Error('timeout')
+   await frame()
  }
- .page .portrait svg.portrait-head{
-   mask-image:linear-gradient(to bottom,transparent,#000 42px,#000 57%,transparent 70%);
-   mask-composite:add;
+ await frame()
+ const duration=reduce.matches?0:old?930:0
+ const timing={duration,easing:'cubic-bezier(.42,0,.24,1)',fill:'both'}
+ const x=n=>'translateX('+n*d+'%)'
+ const incoming=el.animate([{transform:x(old?65:0),opacity:0},{transform:x(old?33:0),opacity:.93,offset:.5},{transform:x(0),opacity:1}],timing)
+ if(old){
+   old.inert=true
+   old.animate([{transform:x(0),opacity:1},{transform:x(-32),opacity:.93,offset:.5},{transform:x(-65),opacity:0}],timing)
  }
+ const caption=q('footer a')
+ if(old)caption.inert=true
+ if(old)await caption.animate([{opacity:old?1:0},{opacity:0}],{duration:duration*.45,fill:'forwards'}).finished
+ cur=index
+q('footer a').href=url;q('b').textContent=w.title+' ↗';q('small').textContent=num(cur+1)+' / '+num(items.length)+'　 '+siteConfig.workCategories.find(c=>c.id===w.category).label;q('span').textContent=src?'拖动旋转　·　点击标题进入作品':w.description
+document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',cur===j))
+caption.getAnimations().forEach(a=>a.cancel())
+if(old)caption.animate([{opacity:0},{opacity:1}],{duration:duration*.55})
+caption.inert=false
+await incoming.finished
+old?.remove()
+el.style.opacity=1
+incoming.cancel()
+el.inert=false
+}catch(error){console.error(error);
+ el.remove()
+ if(old)old.inert=false
+ q('span').textContent='模型加载失败，请重新选择'
+ requested=cur
+}finally{
+ busy=false
+ if(requested!==cur)transition(requested,direction)
 }
-.page .buttons button{padding-inline:5px}
-@media(max-width:940px){.page .buttons button{font-size:clamp(12px,1.75vw,15px)}}
-@media(max-width:700px){.page .buttons button{font-size:clamp(12px,3.5vw,15px)}.page .buttons{gap:9px 6px}}
-@media(min-width:701px) and (max-height:730px){
- .page .conversation{padding-top:clamp(76px,12vh,95px);height:auto;min-height:100svh;padding-bottom:14px}
- .page .history{height:6vh}
- .page .buttons{margin-top:4vh}
- .page .buttons button{padding-block:11px}
- .page .identity h1{font-size:min(8vw,12vh)}
- .page .identity p{margin-top:8px;font-size:min(3vw,4vh)}
- .page .current h2{font-size:min(3.55vw,6vh)}
 }
-@media(max-width:700px){
- .page .current h2{font-size:min(7.3vw,40px)}
- .page .history{height:clamp(20px,3vh,36px)}
- .page .portrait{
-   width:min(100%,345px);margin-inline:auto;
-   mask-image:linear-gradient(to right,transparent,#000 10%,#000 93%,transparent);
- }
+items.forEach((w,i)=>{let b=document.createElement('button');b.textContent=num(i+1)+'　'+w.title;b.onclick=()=>{menu.close();select(i)};q('nav').append(b)})
+q('header button').onclick=()=>menu.showModal()
+document.querySelectorAll('footer button').forEach((b,i)=>b.onclick=()=>select(requested+(i?1:-1),i?1:-1))
+onkeydown=e=>{if(!menu.open&&['ArrowRight','ArrowLeft'].includes(e.key))document.querySelectorAll('footer button')[+(e.key==='ArrowRight')].click()}
+parent.postMessage('mikel-ready',location.origin)
+function initialModel(){if(requested!==-1)return
+select(Math.max(0,items.findIndex(w=>w.category===new URLSearchParams(location.search).get('category'))))
 }
-
-@media(prefers-reduced-motion:no-preference){
- @keyframes home-rise{from{opacity:0;translate:0 13px}to{opacity:1;translate:0 0}}
- .page .buttons button{animation:home-rise .48s cubic-bezier(.2,.78,.25,1) backwards;animation-delay:calc(.09s + var(--order,0)*55ms)}
- .page .buttons button:nth-child(2){--order:1}
- .page .buttons button:nth-child(3){--order:2}
- .page .buttons button:nth-child(4){--order:3}
- .page .buttons button:nth-child(5){--order:4}
- .page .buttons button:nth-child(6){--order:5}
- .page .buttons button:nth-child(7){--order:6}
-}
-
-/* Homepage lettering and buttons */
-.page .identity h1{
- text-shadow:0 1px 0 #ffdfdf,0 3px 3px #59001550,0 10px 18px #41001660,0 22px 38px #44001442;
-}
-.page .identity p,.page .current h2,.page .current p{
- text-shadow:0 2px 2px #5b001e75,0 6px 12px #4c001852,0 15px 24px #39001455;
-}
-.page .current p{color:#ffe8e7e6}
-
-.page .buttons button{
- background:#b8395c;color:white;text-shadow:0 1px 2px #60001c55;
- box-shadow:inset 0 1px #ffffff38,0 3px #891539,0 5px 6px #48001640,0 10px 18px -4px #46001666;
- backdrop-filter:none;-webkit-backdrop-filter:none;
-}
-@media(hover:hover){
- .page .buttons button:hover{
-  background:#c44164;transform:translateY(-2px);
-  box-shadow:inset 0 1px #ffffff42,0 4px #911837,0 8px 10px #48001640,0 14px 22px -4px #46001670;
- }
-}
-.page .buttons button:active{
- transform:translateY(2px);
- box-shadow:inset 0 1px 3px #67002140,0 1px #891539,0 3px 5px #46001644;
-}
-@media(prefers-reduced-motion:reduce){
- .page .buttons button:is(:hover,:active){transform:none;transition:none}
-}
-.page .buttons .copy-icon::after{background:transparent}
-.page .buttons .copy-icon::before{clip-path:polygon(0 0,100% 0,100% 25%,28% 25%,28% 100%,0 100%)}
-/* Homepage interactions */
-.page button.top-phrase{
- border:0;background:none;padding:12px 0;cursor:pointer;touch-action:manipulation;
-}
-.page .say-hi{
- position:absolute;inset:13% 15% 30% 19%;pointer-events:auto;
- background:none;border:0;border-radius:50%;touch-action:manipulation;cursor:pointer;
-}
-.page .say-hi:focus-visible,.page button.top-phrase:focus-visible{outline:2px dashed #ffe6c2;outline-offset:4px}
-.page .dozing .blink-closed{animation:none;opacity:1}
-.page .portrait.dozing svg.portrait-head{animation:none!important;rotate:-3deg}
-.page .dream,.page .twinkle{
- position:absolute;pointer-events:none;color:#ffe6bd;font:italic bold 22px Georgia,serif;
- text-shadow:0 0 12px #ffd69580;
-}
-.page .dream{left:76%;top:27%;opacity:0}
-.page .dozing .dream{animation:dream-up 3.6s ease-out infinite}
-.page .twinkle{z-index:8;line-height:1}
-@keyframes dream-up{
- 0%{opacity:0;transform:scale(.55)}
- 25%,60%{opacity:.95}
- 100%{opacity:0;transform:translate(18px,-55px) rotate(15deg)}
-}
-@media(prefers-reduced-motion:reduce){
- .page .portrait.dozing .dream{animation:none;opacity:1}
-}
-#tribute{width:min(940px,94vw);max-width:none;max-height:92dvh;padding:0;border:1px solid #ffdeb536;border-radius:20px;background:radial-gradient(ellipse at top left,#9c1735,#530e23 75%);color:#fff4df;box-shadow:0 30px 100px #23000ca8;overscroll-behavior:contain}
-#tribute::backdrop{background:#24000cb8;backdrop-filter:blur(10px)}
-body:has(#tribute[open]){overflow:hidden}
-#tribute[open]{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:5%}
-#tribute .dismiss{position:absolute;right:9px;top:8px;border:none;background:none;color:inherit;font:28px Georgia;width:44px;height:44px;cursor:pointer}
-#tribute .paper{display:block;rotate:-5deg;box-shadow:0 18px 32px #23001080;transition:rotate .4s}
-#tribute .paper:hover{rotate:0deg}
-#tribute img{display:block;width:100%;filter:sepia(.16)}
-#tribute small{font:11px monospace;letter-spacing:.08em;color:#efbd96}
-#tribute h2{margin:18px 0 0;font:normal clamp(36px,4.5vw,64px)/.97 Georgia;letter-spacing:-.045em}
-#tribute svg{width:100%;color:#ffd699;display:block;margin:8px 0}
-#tribute p{font:15px/1.85 "Microsoft Yahei",sans-serif;margin:0 0 12px}
-#tribute footer{display:flex;align-items:center;justify-content:space-between;margin-top:24px;color:#ffdaa5;font:18px Georgia}
-#tribute footer a{color:inherit;font:14px sans-serif;text-underline-offset:6px}
-@media(max-width:740px){
- #tribute[open]{grid-template-columns:1fr;gap:22px;padding:30px 7vw}
- #tribute .paper{width:135px;justify-self:center}
- #tribute h2{font-size:34px;margin-top:10px}
- #tribute svg{height:42px}
- #tribute p{font-size:14px;line-height:1.65}
- #tribute footer{font-size:16px;margin-top:16px}
-}
-@media(prefers-reduced-motion:no-preference){
- #tribute[open]{animation:unfold .55s both}
- #tribute[open] .paper{animation:unfold .8s both}
- #tribute[open] path{animation:connect 1.6s .3s both}
- @keyframes unfold{from{opacity:0;transform:translateY(26px) scale(.94)}}
- @keyframes connect{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-}
-
-.page button.top-phrase {
-  text-decoration: underline dotted rgba(255,224,195,.52) 1px;
-  text-underline-offset: 5px;
-  transition: text-decoration-color .2s;
-}
-.page button.top-phrase::after {
-  content: "✦" / "";
-  position: absolute;
-  left: calc(100% + 5px);
-  top: 50%;
-  margin-top: -.5em;
-  font: normal 11px/1 Georgia, serif;
-  color: #ffdaa5;
-  opacity: .86;
-}
-.page button.top-phrase:is(:hover,:focus-visible,:active) {
-  text-decoration-color: #ffdaa5;
-}
-.page button.top-phrase:is(:hover,:focus-visible,:active)::after {
-  opacity: 1;
-  transform: rotate(20deg) scale(1.18);
-}
-@media (prefers-reduced-motion:no-preference) {
-  .page button.top-phrase::after { transition: transform .25s, opacity .2s }
-}
-@media(max-width:700px) {
-  .page button.top-phrase { right:calc(6% + 14px) }
-}
-</style><style>/* No full-page snapshots or blocking click timers. */
-@media (prefers-reduced-motion:no-preference) {
- body:not(.preview)>main,body>.info-shell,body>.diary-shell{animation:studio-arrive .16s ease-out}
- @keyframes studio-arrive{from{opacity:.8}to{opacity:1}}
-}
-</style><script defer src="transitions.js"></script><style>html{background:#360a0c!important}
-body[data-studio]{background:none!important;color:#fff2da;isolation:isolate;--shade:.49;--point:67%}
-body[data-studio]::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(95deg,#2c010730 20%,rgba(36,5,5,var(--shade))),linear-gradient(0deg,#28040785,transparent 50%),var(--scene) var(--point) center/cover no-repeat!important;opacity:1!important;animation:none!important;transform:none!important}
-body[data-studio]::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 67% 19%,#ffb54e1f,transparent 34%);animation:daylight 9s ease-in-out infinite alternate}
-@keyframes daylight{to{opacity:.2;transform:translateX(-5%)}}
-body[data-studio] :is(.info-shell,.shell,.page,.project-shell,.diary-shell,.works-layout,.works-content,.works-sidebar,.board-shell){background:transparent!important}
-body[data-studio] :is(.sky,.light,.sky-motion,.starlight){opacity:.24}
-body[data-studio] :is(.info-shell,.works-layout,.diary-shell,.shell,.project-shell)::before,body[data-studio] .info-shell::after{background:transparent!important}
-body[data-studio] :is(h1,.works-intro h2,.info-title){font-family:Georgia,'Times New Roman','Microsoft YaHei',serif;color:#fff0d2;text-shadow:0 3px 16px #2c0205aa}
-body[data-studio] :is(.back,.info-lead,.works-menu,.copy,.work-card,.moment,header){text-shadow:0 2px 8px #270405}
-body[data-studio=works]{--shade:.68}
-body[data-studio=information]{--shade:.58}
-body[data-studio=diary]{--shade:.28}
-body[data-studio=experience]{--shade:.39}
-body[data-studio] .works-menu button.active{background:#ffdda52b!important;color:#fff2d0!important}
-body[data-studio] .cover{box-shadow:0 26px 42px #1e01058a}
-body[data-studio] a:hover{ text-decoration-color:#ffd897 }
-@media(max-width:760px){body[data-studio]{--point:72%;--shade:.66}body[data-studio]::before{background:linear-gradient(#21010455,#21010485),var(--scene) var(--point) center/cover no-repeat!important}}
-@media(prefers-reduced-motion:reduce){body[data-studio]::after{animation:none}}
-html:has(body.preview){background:transparent!important}
-body.preview[data-studio]::before,body.preview[data-studio]::after{display:none!important}
-html:has(body[data-studio=someday]){overflow-x:clip}
-body[data-studio=someday] canvas{opacity:.32}
-body[data-studio=works]:not(.works-page)::before{filter:blur(5px) brightness(.58);inset:-12px}
-body[data-studio] .cover-inner{background:#480c1480;backdrop-filter:blur(12px)}
-body[data-studio=information] h1{font-family:Georgia,serif!important;font-weight:400!important;letter-spacing:-.045em!important}
-body[data-studio=information] .info-section{background:linear-gradient(90deg,#31040969,transparent);border-radius:16px}
-@media(max-width:760px){body[data-studio=information]{--point:81%}body[data-studio=works]::before{filter:brightness(.7)}}
-@media(max-width:760px){body[data-studio=someday] #stars{right:23px;overflow:clip}body[data-studio=someday] .info-shell{overflow-x:clip}}
-</style><style>html{--scene:url("works.webp")}</style><meta name="robots" content="noindex">
-<script>
-if(self===top)location.replace("/works"+location.search+location.hash)
-else if(parent===top){
-  document.documentElement.dataset.view="/works"
-  const style=document.createElement('style')
-  style.textContent="/* Only the outer navigation owns entry motion. Embedded artwork keeps its original styles. */\n:root{--top:calc(clamp(76px,9vh,98px) + env(safe-area-inset-top));scroll-padding-top:calc(var(--top) + 10px)}\n@media(max-width:735px){:root{--top:calc(90px + env(safe-area-inset-top))}}\n@media(max-height:510px) and (orientation:landscape){:root{--top:calc(55px + env(safe-area-inset-top))}}\nhtml[data-view] body>main,html[data-view] body>.info-shell,html[data-view] body>.diary-shell{animation:none}\n#controls>header,.info-header,.works-sidebar .back-link,.diary-shell>.header,\n[data-view=\"/experience\"] .info-shell>header,[data-view=\"/gaze-preview\"] header.top{display:none}\nhtml[data-view=\"/information\"] .info-shell{padding-top:var(--top)}\nhtml[data-view=\"/information\"] .info-content{margin-top:clamp(35px,7vh,85px)}\nhtml[data-view=\"/diary\"] .diary-shell{padding-top:var(--top)}\nhtml[data-view=\"/works\"] .works-layout{padding-top:var(--top);min-height:100svh}\nhtml[data-view=\"/works\"] .works-sidebar{padding-top:22px;min-height:0}\nhtml[data-view=\"/works\"] .sidebar-heading{margin-top:12px}\nhtml[data-view=\"/works\"] .works-content{padding-top:28px}\nhtml:is([data-view=\"/someday\"],[data-view=\"/fragments\"]) body>header{height:var(--top);padding:0;display:block}\nhtml:is([data-view=\"/someday\"],[data-view=\"/fragments\"]) header a{display:none}\n.manage{position:absolute;top:calc(var(--top) + 8px);right:4%;z-index:5}\n.manage button{background:#31090a55}\nhtml[data-view^=\"/age-\"] .info-shell>header,html[data-view] .shell>.top,\nhtml[data-view] .project-header{padding-top:calc(var(--top) + 6px)}\nhtml[data-view^=\"/age-\"] header a:last-child,html[data-view] .project-header a:last-child{display:none}\nhtml[data-view] .shell:has(>.top),html[data-view] .project-shell{padding-top:0}\nhtml[data-view=\"/rabbit/\"] a.back,html[data-view=\"/assets/projects/tianjin\"] header{top:calc(var(--top) + 8px)}\nhtml[data-view=\"/\"] #identity{will-change:auto}\n@media(max-width:735px){\n html[data-view=\"/\"] #identity{top:max(21%,calc(var(--top) + 64px))}\n html[data-view=\"/someday\"] .scene{top:42px}\n html[data-view=\"/someday\"] .intro{padding-top:calc(min(57vh,114vw) - 142px)}\n html[data-view=\"/fragments\"] main{padding-top:52px}\n html[data-view=\"/works\"] .works-sidebar{padding-top:6px}\n html[data-view=\"/diary\"] .intro{padding-top:36px}\n}\n@media(max-height:510px) and (orientation:landscape){\n html[data-view=\"/\"] #identity{top:42%}\n html[data-view=\"/someday\"] .scene{top:0}\n}\n"
-  document.head.append(style)
-  document.addEventListener('DOMContentLoaded',()=>parent.postMessage('mikel-ready',location.origin))
-}
-</script></head>
-<body data-studio="works" class="works-page"><main class="works-layout"><aside class="works-sidebar"><a class="back-link" href="./" aria-label="Back to home"><span aria-hidden="true">←</span><span>Back</span></a><div class="sidebar-heading"><span class="sidebar-eyebrow">MIKEL'S PORTFOLIO</span><h1>Works<span>.</span></h1><p>A collection of ideas<br>and things I make.</p></div><nav class="works-menu" id="works-menu" aria-label="Works categories"></nav><div class="sidebar-footer">© Mikel <span>✳</span></div></aside><section class="works-content" aria-live="polite"><div class="works-topline"><span>SELECTED WORKS</span><span>MIKEL / PORTFOLIO</span></div><div class="works-intro"><div><p class="section-label" id="category-label">THE COLLECTION</p><h2 id="category-title">All works<span>.</span></h2></div><p id="category-description">A little space for ideas, projects and things in progress.</p></div><div class="works-grid" id="works-grid"></div><div class="works-bottom"><span>MADE WITH CURIOSITY</span><span>✳</span></div></section></main><script>const siteConfig = {
-  name: 'Mikel', subtitle: '刘昱珂', star: '✳',
-  nav: [{label:'About',action:'information'},{label:'Works',action:'works'},{label:'Notes',action:'diary'},{label:'Contact',action:'contact'}],
-  contactLabel: 'Get in touch', email: 'mikelmiller113@gmail.com', emailLabel: 'Email me at mikelmiller113@gmail.com', copied: 'Email copied', copyFailed:'Copy failed — please select the email',
-  welcome: {title:'Hello, nice to meet you.', text:'What would you like to know?'},
-  buttons: [{label:'information',action:'information'},{label:'works',action:'works'},{label:'chapters',action:'experience'},{label:'diary',action:'diary'},{label:'someday',action:'someday'},{label:'fragments',action:'fragments'},{label:'Email me at mikelmiller113@gmail.com',action:'copyEmail'}],
-  dialogs: {information:{title:'A little about me.',text:'Information coming soon.'},works:{title:'Selected works.',text:'Works coming soon.'},diary:{title:'Notes and moments.',text:'Diary coming soon.'}},
-  portraitAlt:'A handmade wool character wearing round glasses and a green cardigan'
-};
-
-// Add real projects here: { title, category, description, image, url }.
-siteConfig.workCategories = [
-  {id:'all', label:'All works', description:'A little space for ideas, projects and things in progress.'},
-  {id:'design', label:'Design', description:'Visual ideas, identities and experiments.'},
-  {id:'digital', label:'Digital', description:'Interactive experiences and digital projects.'},
-  {id:'pcb', label:'PCB', description:'A collection of circuit board designs.'},
-  {id:'other', label:'More', description:'Other things I have made along the way.'}
-];
-siteConfig.works = [
-  {title:'light',category:'pcb',description:'A little light to carry',image:'assets/pcb/light-0.jpg',url:'pcb/light.html'},
-  {title:'tree',category:'pcb',description:'A ticket inspired by trees',image:'assets/pcb/tree-front.png',url:'pcb/tree.html'},
-  {title:'tjcu',category:'pcb',description:'A swan for TJCU',image:'assets/pcb/tjcu-back.png',url:'pcb/tjcu.html'}
-];
-
-// Projects from the September–October portfolio document.
-siteConfig.workCategories.splice(3, 0, {id:'research', label:'Research', description:'Research and experiments with data.'});
-siteConfig.works.push(
-  {title:'校园服务小程序',category:'digital',description:'课表、校园地图与快递',image:'assets/doc-projects/image1.png',url:'project.html?id=campus',type:'portrait',detail:'校园服务页面，包含课表导入与周次切换、地点搜索与标注，以及快递取件信息和筛选入口。',images:['image1.png','image2.png','image3.png','image4.jpeg','image5.jpeg']},
-  {title:'污染物排放预测',category:'research',description:'小样本数据与机器学习',image:'assets/doc-projects/image6.png',url:'project.html?id=research',detail:'参与污染物排放预测研究：使用 Python 整理小样本数据，构造历史滞后和滚动统计特征，按时间顺序设计训练与验证，并对比基线方法及多种机器学习模型。',images:['image6.png']},
-  {title:'桌面自习室',category:'digital',description:'专注与学习界面',image:'assets/doc-projects/image7.png',url:'project.html?id=study',detail:'围绕学习场景制作的界面原型，包含待办、专注计时与环境音。',images:['image7.png']},
-  {title:'3D 花朵交互',category:'digital',description:'三维视觉与手势交互',image:'assets/doc-projects/image8.jpg',url:'project.html?id=flower',detail:'以三维花朵为主题的交互界面，探索通过手势控制的视觉体验。',images:['image8.jpg']},
-  {title:'机械结构建模',category:'design',description:'三维建模与展示',image:'assets/doc-projects/image9.png',url:'project.html?id=model',detail:'机械结构三维建模与模型展示实践。',images:['image9.png']},
-  {title:'桌宠设计',category:'design',description:'角色与动作设计',image:'assets/doc-projects/image10.png',url:'project.html?id=pet',detail:'桌面角色的形象与动作展示。',images:['image10.png']},
-  {title:'PCB 创作',category:'pcb',description:'个人电路板作品',image:'assets/doc-projects/image11.jpg',url:'project.html?id=board',detail:'个人 PCB 制作实践，结合图案与电路板工艺。',images:['image11.jpg']},
-  {title:'个人记账本',category:'digital',description:'收支与账单管理界面',image:'assets/doc-projects/image12.png',url:'project.html?id=budget',type:'portrait',detail:'个人记账网站的页面设计，包含收支明细、统计、预算及账单导入入口。',images:['image12.png']}
-);
-
-// Portfolio refinements and project destinations.
-siteConfig.workCategories = siteConfig.workCategories.filter(category => category.id !== 'all');
-siteConfig.works = siteConfig.works.filter(work => !['机械结构建模', '个人记账本'].includes(work.title));
-Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=campus'), {title:'UbooK 校园服务小程序', detail:'围绕校园生活设计的小程序，包含课表导入与周次切换、校园地点搜索和标注，以及快递取件信息展示与筛选。项目包含本地体验模式；云端和实际设备功能以项目当前状态为准。', externalUrl:'https://github.com/mikelmiller113-oss/UbooK', externalLabel:'查看项目源码'});
-Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=research'), {detail:'参与污染物排放预测研究，使用 Python 整理小样本数据，构造历史滞后与滚动统计特征，并按时间顺序划分训练与验证。工作包括文献调研、实验方案设计、基线与 XGBoost、LightGBM、CatBoost、SVR、TabPFN 等模型的对比，以及预测结果分析。'});
-Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=study'), {detail:'为学习与专注场景设计的桌面界面原型，将待办事项、专注计时和环境音组合在同一空间，探索更沉浸的学习体验。'});
-Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=flower'), {detail:'以三维花朵为视觉中心的交互作品，结合实时手势与三维场景，探索身体动作与数字画面之间的互动。'});
-Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=pet'), {detail:'桌面角色形象及动作设计，以不同表情、姿态和方向组织角色素材，探索角色在桌面场景中的陪伴感。'});
-Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=board'), {detail:'个人 PCB 实物创作，将图案设计与电路板工艺结合，探索电子作品的视觉表达。'});
-siteConfig.works.push(
- {title:'天商校园导览',category:'digital',description:'校园信息与地图',image:'assets/doc-projects/image2.png',url:'project.html?id=guide',detail:'为校园导览卡设计的移动端网页，整合校园概况、食堂信息和校园地图搜索。地图上的标记依据示意图整理，具体位置仍需进一步核实。',images:['image2.png'],type:'portrait',externalUrl:'https://tjcu-guide.rth1.xyz/',externalLabel:'访问校园导览'},
- {title:'巴黎圣诞街景',category:'digital',description:'Three.js 互动微缩场景',image:'assets/projects/paris-christmas.png',url:'project.html?id=paris',detail:'以巴黎街角为主题的三维互动场景，包含昼夜切换、雪景、灯光和照片来信。可拖动旋转、缩放视角，点击建筑探索场景。',images:['../projects/paris-christmas.png'],externalUrl:'assets/projects/paris-christmas.html',externalLabel:'打开互动作品',creditUrl:'assets/projects/paris-credits.txt'}
-);
-
-// City miniatures share one category and their own project pages.
-siteConfig.workCategories.splice(siteConfig.workCategories.findIndex(category => category.id === 'research'), 0, {id:'miniature',label:'Miniature',description:'可以探索的城市微缩场景。'});
-Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=paris'), {title:'巴黎 · 圣诞街景', category:'miniature'});
-siteConfig.works.push({title:'天津 · 梧桐来信',category:'miniature',description:'Three.js 天津微缩街景',url:'project.html?id=tianjin',detail:'以天津五大道与海河为灵感的互动微缩街景，包含金黄梧桐、洋楼、摩天轮与流动的河水。可以旋转、缩放，切换昼夜，也可以点击建筑和摩天轮查看照片来信。建筑为艺术化组合，并非实景一比一还原。',images:[],externalUrl:'assets/projects/tianjin.html',externalLabel:'打开互动作品',creditUrl:'assets/projects/tianjin-credits.md'});
-
-// Remove entries excluded from the portfolio and embed the Tianjin scene.
-siteConfig.works = siteConfig.works.filter(work => !['project.html?id=guide','project.html?id=board'].includes(work.url));
-Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=tianjin'), {embed:'assets/projects/view-tianjin?preview=1'});
-
-// Miniature display pages use the original interactive scenes.
-siteConfig.works.find(w => w.url === 'project.html?id=paris').url = 'miniature.html?id=paris';
-siteConfig.works.find(w => w.url === 'project.html?id=tianjin').url = 'miniature.html?id=tianjin';
-
-
-siteConfig.works.push({title:'微纳米',category:'research',description:'微纳米气泡装置 · 三维模型',url:'micro/index.html'});
-
-siteConfig.works = siteConfig.works.filter(work => work.url !== 'project.html?id=research');
-siteConfig.works.find(work => work.url === 'micro/index.html').preview = 'micro/view-preview';
-
-siteConfig.works.push({title:'小红书健康科普 Skill',category:'design',description:'从选题到图文的健康科普创作',image:'assets/doc-projects/xiaohongshu-cover.png',url:'project.html?id=xiaohongshu',type:'portrait',detail:'为小红书健康科普内容设计的创作技能：围绕主题查找和核验资料，策划内容，生成统一风格的封面与内容图，并整理标题和正文。作品采用手绘水粉风格，以亲切的角色和清晰的图文传递实用信息。',images:['xiaohongshu-cover.png','xiaohongshu-content.png']});
-siteConfig.works.unshift({title:'卷耳兔',category:'design',description:'羊毛毡角色设计',url:'rabbit/design.html',preview:'rabbit/view-design?preview=1'});
-
-
-</script><script>const menu = document.getElementById('works-menu');
-const grid = document.getElementById('works-grid');
-const categories = siteConfig.workCategories || [];
-const works = siteConfig.works || [];
-function showCategory(id) {
-  const category = categories.find(item => item.id === id) || categories[0];
-  if (!category) return;
-  document.getElementById('category-label').textContent = category.eyebrow || 'THE COLLECTION';
-  document.getElementById('category-title').replaceChildren(document.createTextNode(category.label), Object.assign(document.createElement('span'), {textContent: '.'}));
-  document.getElementById('category-description').textContent = category.description;
-  menu.querySelectorAll('button').forEach(button => { const active = button.dataset.id === category.id; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); });
-  const visible = works.filter(work => work.category === category.id);
-  grid.replaceChildren();
-  if (!visible.length) {
-    const empty = document.createElement('div'); empty.className = 'works-empty';
-    const symbol = document.createElement('span'); symbol.className = 'empty-symbol'; symbol.setAttribute('aria-hidden', 'true'); symbol.textContent = '✳';
-    const title = document.createElement('h3'); title.textContent = 'Something is taking shape.';
-    const text = document.createElement('p'); text.textContent = 'Works coming soon. Thanks for stopping by.';
-    empty.append(symbol, title, text); grid.append(empty); return;
-  }
-  visible.forEach(work => {
-    const card = document.createElement(work.url && !work.embed ? 'a' : 'article'); card.className = 'work-card';
-    if (work.url && !work.embed) card.href = work.url;
-    const visual = document.createElement('div'); visual.className = 'work-visual'; if (work.url === 'project.html?id=research') visual.hidden = true;
-    if (work.preview) { const frame=document.createElement('iframe'); frame.src=work.preview; frame.title=work.title+'模型预览'; frame.loading='lazy'; frame.setAttribute('tabindex','-1'); frame.setAttribute('aria-hidden','true'); frame.style.cssText='width:100%;height:100%;border:0;pointer-events:none;display:block'; visual.append(frame); }
-    else if (work.embed) { const frame = document.createElement('iframe'); frame.src = work.embed; frame.title = work.title + '互动场景'; frame.loading = 'lazy'; visual.classList.add('embedded-visual'); visual.append(frame); }
-    else if (work.image) { const image = document.createElement('img'); if (typeof setAssetImage === "function") setAssetImage(image, work.image); else image.src = work.image; image.alt = work.title; if (work.type === 'portrait') visual.classList.add('portrait-visual'); visual.append(image); }
-    else { const mark = document.createElement('span'); mark.textContent = '✳'; visual.append(mark); }
-    const info = document.createElement('div'); info.className = 'work-info';
-    const title = document.createElement('h3'); title.textContent = work.title;
-    const description = document.createElement('p'); description.textContent = work.description || '';
-    info.append(title, description); card.append(visual, info); grid.append(card);
-  });
-}
-categories.forEach(category => {
-  const button = document.createElement('button'); button.type = 'button'; button.dataset.id = category.id;
-  const label = document.createElement('span'); label.textContent = category.label;
-  const arrow = document.createElement('span'); arrow.textContent = ['pcb','miniature'].includes(category.id) ? '⌄' : '↗'; arrow.setAttribute('aria-hidden', 'true'); button.append(label, arrow);
-  if (['pcb','miniature'].includes(category.id)) {
-    const group = document.createElement('div'); group.className = 'pcb-menu';
-    const children = document.createElement('div'); children.className = 'pcb-submenu'; children.id = category.id + '-submenu'; group.dataset.category = category.id;
-    button.setAttribute('aria-expanded', 'false'); button.setAttribute('aria-controls', children.id);
-    works.filter(work => work.category === category.id).forEach(work => { const link=document.createElement('a'); link.href=work.url; link.textContent=work.title; children.append(link); });
-    const updateExpanded = () => button.setAttribute('aria-expanded', String(group.classList.contains('is-open') || (window.matchMedia('(hover: hover)').matches && group.matches(':hover'))));
-    button.addEventListener('click', () => { group.classList.toggle('is-open'); updateExpanded(); });
-    group.addEventListener('mouseenter', updateExpanded);
-    group.addEventListener('mouseleave', updateExpanded);
-    group.addEventListener('keydown', event => { if (event.key === 'Escape') { group.classList.remove('is-open'); updateExpanded(); button.focus(); } });
-    group.append(button, children); menu.append(group);
-  } else { button.addEventListener('click', () => showCategory(category.id)); menu.append(button); }
-});
-showCategory('design');
-const requestedCategory = new URLSearchParams(location.search).get('category');
-if (requestedCategory && !['pcb','miniature'].includes(requestedCategory) && categories.some(item => item.id === requestedCategory)) showCategory(requestedCategory);
-if (['pcb','miniature'].includes(requestedCategory)) {
-  const group=menu.querySelector(`.pcb-menu[data-category="${requestedCategory}"]`); group.classList.add('is-open'); group.querySelector('button').setAttribute('aria-expanded','true');
-}
+initialModel()
+</script></html>
 
 
 
@@ -431,5 +96,7 @@ if (['pcb','miniature'].includes(requestedCategory)) {
 
 
 
-</script></body></html>
+
+
+
 

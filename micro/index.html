@@ -31,7 +31,7 @@ nav :focus-visible{outline:1px solid #ffe6bd;outline-offset:2px;border-radius:4p
 main,iframe{position:absolute;inset:0;width:100%;height:100%;margin:0;overflow:hidden;border:0}
 main{isolation:isolate;background:#400a10}
 iframe{display:block;opacity:0;background:#360a0c}
-iframe.live{opacity:1}
+iframe.live{opacity:1}iframe[data-standby]{opacity:.001;pointer-events:none}
 #announcement{position:fixed;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
 @media(max-width:880px){
  :root{--edge:3vw}
@@ -88,8 +88,31 @@ const items=[...nav.querySelectorAll('a')]
 const marker=document.querySelector('#marker')
 const spark=document.querySelector('#spark')
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
-const media={'/':'atelier','/information':'information','/experience':'experience','/diary':'diary','/works':'works','/someday':'jar','/fragments':'fragments'}
+const media={'/':'atelier','/information':'information','/experience':'experience','/diary':'diary','/works':'desk','/someday':'jar','/fragments':'fragments'}
 const assets=new Map()
+let wishesFrame
+function prepareWishes(){
+ if(wishesFrame||loading||current?.url.pathname!=='/'||navigator.connection?.saveData)return
+ const frame=document.createElement('iframe')
+ frame.inert=true
+ frame.title='Someday'
+ frame.dataset.standby='yes';frame.style.zIndex='2'
+ frame.src='/view-someday'
+ wishesFrame=frame
+ stage.append(frame)
+}
+let prepared
+function prepareWorks(){
+ if(prepared||loading||current?.url.pathname!=='/'||navigator.connection?.saveData)return
+ const frame=document.createElement('iframe')
+ frame.inert=true
+ frame.dataset.preparing='1'
+ frame.title='Works'
+ frame.src='/view-works'
+ prepared=frame
+ warm(new URL('/works',location.href))
+ stage.append(frame)
+}
 let current,loading,entering=false,queued=null,active,paused=reduce.matches
 const raf=()=>new Promise(resolve=>requestAnimationFrame(resolve))
 const key=url=>url.pathname+url.search
@@ -117,7 +140,7 @@ function warm(url){
   if(!image)return Promise.resolve()
   if(!assets.has(image)){
     const img=new Image()
-    img.src='/'+image+'.webp'
+    img.src='/'+image+(image==='desk'?'.png':'.webp')
     assets.set(image,img.decode().catch(()=>{}))
   }
   return assets.get(image)
@@ -209,13 +232,26 @@ function visit(url,push){
     scrollToHash(current,true)
     return
   }
-  const frame=document.createElement('iframe')
+  const wishing=wishesFrame&&key(url)==='/someday'
+  const reuse=wishing||(prepared&&key(url)==='/works')
+  const frame=wishing?wishesFrame:reuse?prepared:document.createElement('iframe')
+  if(wishing)wishesFrame=null;else if(reuse)prepared=null
   const page={url,frame,push,asset:warm(url)}
   loading=page
   frame.inert=true
   frame.title='正在打开 '+active.textContent
   const target=new URL(url)
   target.pathname=target.pathname.replace(/[^/]*$/,name=>'view-'+(name||'index'))
+  if(reuse){
+    delete frame.dataset.preparing
+    if(wishing){
+      delete frame.dataset.standby;frame.style.zIndex='0'
+      frame.contentWindow.dispatchEvent(new Event('show-wishes'))
+    }
+    if(frame.contentDocument?.querySelector(wishing?'#stars':'#works-menu'))show(page)
+    else frame.addEventListener('load',()=>show(page),{once:true})
+    return
+  }
   frame.src=target.href
   stage.append(frame)
   // The scene's own document signals readiness without waiting on remote previews.
@@ -243,19 +279,25 @@ async function show(page){
   frame.title=document.title=doc.title||'Mikel'
   document.querySelector('#announcement').textContent=frame.title
   if(old)old.frame.inert=true
+  if(old?.url.pathname==='/'&&url.pathname==='/someday'){
+    old.frame.contentDocument.querySelector('main')?.classList.add('still')
+  }
   toggleLabel()
   alignBar()
+  if(old)old.frame.style.zIndex='0'
+  frame.style.zIndex='1'
   frame.classList.add('live')
   frame.inert=false
+  if(url.pathname==='/works')doc.querySelector('section iframe')?.contentWindow?.dispatchEvent(new Event('desk-resume'))
   if(!reduce.matches&&old){
-    const duration=620
+    const duration=['/works','/someday'].includes(url.pathname)?430:620
     const easing='cubic-bezier(.37,.04,.21,1)'
-    old.frame.animate([{opacity:1},{opacity:.74,offset:.52},{opacity:.18}],{duration,easing,fill:'forwards'})
+    if(url.pathname!=='/someday')old.frame.animate([{opacity:1},{opacity:.74,offset:.52},{opacity:.18}],{duration,easing,fill:'forwards'})
     const dissolve=frame.animate([{opacity:0},{opacity:1}],{duration,easing})
     // Keep text legible: let the outgoing type clear before bringing in the new headings.
-    foreground(old.frame.contentDocument)?.animate([{opacity:1},{opacity:0}],
+    if(url.pathname!=='/someday')foreground(old.frame.contentDocument)?.animate([{opacity:1},{opacity:0}],
       {duration:265,easing:'ease-in-out',fill:'forwards'})
-    const title=foreground(doc)
+    const title=['/works','/someday'].includes(url.pathname)?null:foreground(doc)
     if(title){
       title.animate([{opacity:0},{opacity:1}],{duration:385,delay:155,fill:'backwards',easing:'ease-in-out'})
       title.animate([{scale:'.977',translate:'0 14px'},{scale:'1',translate:'0 0'}],
@@ -265,6 +307,12 @@ async function show(page){
   }
   old?.frame.remove()
   entering=false
+  if(url.pathname==='/'){setTimeout(prepareWorks,180);setTimeout(prepareWishes,320)}
+  if(url.pathname!=='/someday'&&!navigator.connection?.saveData)setTimeout(()=>warm(new URL('/someday',location.href)),80)
+  if(prepared&&url.pathname!=='/'){
+    const spare=prepared
+    setTimeout(()=>{if(prepared===spare&&!loading&&!entering&&current?.url.pathname!=='/'){spare.remove();prepared=null}},3500)
+  }
   if(queued){
     const next=queued;queued=null
     visit(next.url,next.push)

@@ -49,7 +49,7 @@ header{padding:3.4vh 5%;text-shadow:0 1px 8px #300b00}
 .scene{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none;background:linear-gradient(90deg,#37050b,#25101a)}
 .scene:before{display:none;content:'';position:absolute;inset:-5%;background:url(jar.webp) center/cover;filter:blur(18px)}
 .jar{width:max(100vw,177.69svh);aspect-ratio:1672/941;position:absolute;right:23%;top:50%;transform:translate(23%,-50%);background:url(jar.webp) center/cover;mask-image:none}
-.jar:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 12% 21% at 76% 68%,#ffba4d38,transparent);animation:light 4.8s ease-in-out infinite alternate}
+.jar:after{content:'';position:absolute;left:64%;top:47%;width:24%;height:42%;background:radial-gradient(ellipse 50% 50% at center,#ffba4d38,transparent);animation:light 4.8s ease-in-out infinite alternate}
 @keyframes light{to{opacity:.24}}
 #stars{position:absolute;left:67%;top:43%;width:20%;height:24%;z-index:2}
 .star{position:absolute;pointer-events:auto;width:clamp(30px,3.5vw,58px);aspect-ratio:1;translate:-50% -50%;display:grid;place-items:center}
@@ -289,9 +289,12 @@ function render(){
    $('#stars').append(star);if(selectedWish===wish.text)select()
  })
 }
-draw();loadCollection()
+draw()
+if(frameElement?.dataset.standby)addEventListener('show-wishes',loadCollection,{once:true})
+else loadCollection()
 
 
-</script></body></html>
+</script><script src="jar-motion.js"></script></body></html>
+
 
 

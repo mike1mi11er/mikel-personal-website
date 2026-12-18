@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>作品样册 — Mikel</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#3c080b url(desk.png) center 42%/cover fixed;color:#ffe9ce;font:16px Georgia,serif}
+main{min-height:100svh;padding:100px 7vw 24px;background:#28030748;display:flex;flex-direction:column;align-items:center;justify-content:center}
+header,footer,article{display:flex;align-items:center;justify-content:space-between;width:min(100%,1120px)}
+header{margin-bottom:22px}h1{font:italic 50px/1 'Times New Roman';margin:0;letter-spacing:-.05em}a,button{color:inherit;font:inherit;text-decoration:none;background:none;border:0;cursor:pointer}
+article{background:#f9eed9;color:#4a1712;border:6px solid #652d20;border-radius:6px;box-shadow:0 4px #bf9c73,0 7px #68412c,0 12px #350e06,0 22px 36px #100000aa;perspective:1500px}
+section,figure{margin:0;height:clamp(385px,59svh,720px);display:flex;flex-direction:column;justify-content:center}
+section{width:37%;padding:4%;background:linear-gradient(90deg,#ebd5af22,#fff8e960 86%,#6538172e);align-items:start}
+figure{width:63%;padding:3%;background:linear-gradient(90deg,#54251030,transparent 7%),#fff8e9;transform-origin:left}
+img,figure a{width:100%;height:100%;min-height:0;object-fit:contain}h2{white-space:pre-line;text-wrap:balance;font:normal clamp(26px,3vw,46px)/1.4 SimSun,serif;margin:25px 0 0}p{line-height:1.85;font:15px/1.9 'Microsoft YaHei';margin-bottom:32px}section a{border-bottom:1px solid;padding-bottom:6px}footer{margin-top:28px;justify-content:center;gap:20px}footer button{font-size:28px}nav{display:flex;gap:15px}nav button{font:italic 18px Georgia;opacity:.65;padding:5px}nav [aria-pressed=true]{opacity:1;border-bottom:1px solid}
+@media(max-width:720px){main{padding:110px 5% 18px}h1{font-size:38px}article{flex-direction:column-reverse}figure,section{width:100%}figure{height:43svh;padding:12px}section{height:auto;padding:16px;background:#f4e6cd}h2{font-size:22px;margin:6px 0}p{margin:0 0 8px;font-size:13px}footer,nav{gap:8px}header{margin-bottom:14px}}
+main{background:linear-gradient(110deg,#24010359,#25050315 80%)}
+header a{font:15px 'Microsoft YaHei';color:#ffe4bf}
+article{background:#ecd7b4;border:5px solid #60241b;border-radius:10px 9px 8px 8px;box-shadow:0 2px #d7b37b,0 4px #956540,0 6px #d1aa77,0 10px #47160d,-12px 23px 30px #160402a6}
+section{width:39%;background:linear-gradient(90deg,#6f331414,transparent 7%,#fff8e654 78%,#86542b18 95%,#602b113b),linear-gradient(30deg,#eddab8,#faebd2);border-radius:6px 0 0 5px}
+figure{width:61%;background:linear-gradient(90deg,#63381242,transparent 6%,#fff9e966 85%,#ae835018),linear-gradient(30deg,#ebd6b3,#fbeed7);border-radius:0 6px 5px 0}
+figure img{filter:drop-shadow(-3px 6px 6px #5c301626)}
+i{color:#844e36;font-size:15px}
+footer{gap:14px}nav button{color:#ffe4bf}
+@media(max-width:720px){figure,section{width:100%;border-radius:0}section{background:linear-gradient(#d7ba9380,transparent 9%),#efddbd}figure{background:linear-gradient(45deg,#efdbbb,#fff0d7)}footer{gap:6px}}</style>
+<main><header><h1>Works</h1><a href="/works">← 回到立体展台</a></header><article><section><i></i><h2></h2><p></p><a>查看作品 ↗</a></section><figure><a><img></a></figure></article><footer><button aria-label="上一页">←</button><nav></nav><button aria-label="下一页">→</button></footer></main>
+<script src="siteConfig.js"></script><script>
+const q=s=>document.querySelector(s),items=siteConfig.works.filter(w=>!w.url.startsWith('rabbit/')&&!['pcb','research','miniature'].includes(w.category))
+let cur
+function show(i){
+cur=(i+items.length)%items.length
+let w=items[cur]
+q('i').textContent='网页与设计　 /　0'+(cur+1)
+q('h2').textContent=w.title.replace('UbooK ','UbooK'+String.fromCharCode(10));q('p').textContent=w.description
+q('section a').href=q('figure a').href=w.url;q('img').src=w.image;q('img').alt=w.title
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)q('figure').animate([{transform:'rotateY(-40deg)',opacity:.4},{transform:'rotateY(0)',opacity:1}],{duration:430,easing:'ease-out'})
+document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',cur===j))
+}
+items.forEach((w,i)=>{const b=document.createElement('button');b.textContent='0'+(i+1);b.title=w.title;b.onclick=()=>show(i);q('nav').append(b)})
+document.querySelectorAll('footer>button').forEach((b,i)=>b.onclick=()=>show(cur+(i?1:-1)))
+onkeydown=e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)}
+show(0)
+</script></html>
+
+
