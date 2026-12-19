@@ -24,7 +24,7 @@ function showCategory(id) {
     const visual = document.createElement('div'); visual.className = 'work-visual'; if (work.url === 'project.html?id=research') visual.hidden = true;
     if (work.preview) { const frame=document.createElement('iframe'); frame.src=work.preview; frame.title=work.title+'模型预览'; frame.loading='lazy'; frame.setAttribute('tabindex','-1'); frame.setAttribute('aria-hidden','true'); frame.style.cssText='width:100%;height:100%;border:0;pointer-events:none;display:block'; visual.append(frame); }
     else if (work.embed) { const frame = document.createElement('iframe'); frame.src = work.embed; frame.title = work.title + '互动场景'; frame.loading = 'lazy'; visual.classList.add('embedded-visual'); visual.append(frame); }
-    else if (work.image) { const image = document.createElement('img'); if (typeof setAssetImage === "function") setAssetImage(image, work.image); else image.src = work.image; image.alt = work.title; if (work.type === 'portrait') visual.classList.add('portrait-visual'); visual.append(image); }
+    else if (work.image) { const image = document.createElement('img'); if (work.image.startsWith("https://")) image.src = work.image; else if (typeof setAssetImage === "function") setAssetImage(image, work.image); else image.src = work.image; image.alt = work.title; if (work.type === 'portrait') visual.classList.add('portrait-visual'); visual.append(image); }
     else { const mark = document.createElement('span'); mark.textContent = '✳'; visual.append(mark); }
     const info = document.createElement('div'); info.className = 'work-info';
     const title = document.createElement('h3'); title.textContent = work.title;
@@ -49,7 +49,7 @@ categories.forEach(category => {
     group.append(button, children); menu.append(group);
   } else { button.addEventListener('click', () => showCategory(category.id)); menu.append(button); }
 });
-showCategory('design');
+showCategory('digital');
 const requestedCategory = new URLSearchParams(location.search).get('category');
 if (requestedCategory && !['pcb','miniature'].includes(requestedCategory) && categories.some(item => item.id === requestedCategory)) showCategory(requestedCategory);
 if (['pcb','miniature'].includes(requestedCategory)) {
@@ -61,3 +61,5 @@ if (['pcb','miniature'].includes(requestedCategory)) {
 
 
 
+
+if (!requestedCategory) showCategory('design');

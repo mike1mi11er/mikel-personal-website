@@ -11,7 +11,18 @@ if (work) {
  if (work.creditUrl) { const credits=document.createElement('a'); credits.href=work.creditUrl; credits.className='project-credits'; credits.textContent='图片与素材说明'; document.getElementById('description').after(credits); }
  const gallery = document.getElementById('gallery');
  if (work.type === 'portrait') gallery.classList.add('portrait-gallery');
- work.images.forEach((file, index) => { const figure=document.createElement('figure'); const img=document.createElement('img'); img.src=`assets/doc-projects/${file}`; img.alt=`${work.title}，图片 ${index + 1}`; img.loading='lazy'; figure.append(img); gallery.append(figure); });
+ work.images.forEach((file, index) => { const figure=document.createElement('figure'); const img=document.createElement('img'); setAssetImage(img,`assets/doc-projects/${file}`); img.alt=`${work.title}，图片 ${index + 1}`; img.loading='lazy'; figure.append(img); gallery.append(figure); });
 } else { document.getElementById('title').textContent = '未找到这个作品'; document.getElementById('description').textContent = '请返回 Works 查看其他作品。'; }
 
 
+
+if (work && work.galleryUrls) {
+  for (const [index, url] of work.galleryUrls.entries()) {
+    const figure = document.createElement('figure');
+    const image = document.createElement('img');
+    image.src = url;
+    image.alt = work.title + (index === 0 ? '，封面' : '，内容图');
+    figure.append(image);
+    document.getElementById('gallery').append(figure);
+  }
+}

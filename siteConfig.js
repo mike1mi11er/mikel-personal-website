@@ -3,8 +3,8 @@ const siteConfig = {
   nav: [{label:'About',action:'information'},{label:'Works',action:'works'},{label:'Notes',action:'diary'},{label:'Contact',action:'contact'}],
   contactLabel: 'Get in touch', email: 'mikelmiller113@gmail.com', emailLabel: 'Email me at mikelmiller113@gmail.com', copied: 'Email copied', copyFailed:'Copy failed — please select the email',
   welcome: {title:'Hello, nice to meet you.', text:'What would you like to know?'},
-  buttons: [{label:'information',action:'information'},{label:'works',action:'works'},{label:'chapters',action:'experience'},{label:'diary',action:'diary'},{label:'someday',action:'someday'},{label:'fragments',action:'fragments'},{label:'Email me at mikelmiller113@gmail.com',action:'copyEmail'}],
-  dialogs: {information:{title:'A little about me.',text:'Information coming soon.'},works:{title:'Selected works.',text:'Works coming soon.'},diary:{title:'Notes and moments.',text:'Diary coming soon.'}},
+  buttons: [{label:'information',action:'information'},{label:'works',action:'works'},{label:'diary',action:'diary'},{label:'message board',action:'board'},{label:'Email me at mikelmiller113@gmail.com',action:'copyEmail'}],
+  dialogs: {information:{title:'A little about me.',text:'Information coming soon.'},works:{title:'Selected works.',text:'Works coming soon.'},diary:{title:'Notes and moments.',text:'Diary coming soon.'},board:{title:'Leave a message.',text:'Message board coming soon.'}},
   portraitAlt:'A handmade wool character wearing round glasses and a green cardigan'
 };
 
@@ -56,7 +56,7 @@ siteConfig.works.push({title:'天津 · 梧桐来信',category:'miniature',descr
 
 // Remove entries excluded from the portfolio and embed the Tianjin scene.
 siteConfig.works = siteConfig.works.filter(work => !['project.html?id=guide','project.html?id=board'].includes(work.url));
-Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=tianjin'), {embed:'assets/projects/view-tianjin?preview=1'});
+Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=tianjin'), {embed:'assets/projects/tianjin.html?preview=1'});
 
 // Miniature display pages use the original interactive scenes.
 siteConfig.works.find(w => w.url === 'project.html?id=paris').url = 'miniature.html?id=paris';
@@ -66,8 +66,12 @@ siteConfig.works.find(w => w.url === 'project.html?id=tianjin').url = 'miniature
 siteConfig.works.push({title:'微纳米',category:'research',description:'微纳米气泡装置 · 三维模型',url:'micro/index.html'});
 
 siteConfig.works = siteConfig.works.filter(work => work.url !== 'project.html?id=research');
-siteConfig.works.find(work => work.url === 'micro/index.html').preview = 'micro/view-preview';
+siteConfig.works.find(work => work.url === 'micro/index.html').preview = 'micro/preview.html';
 
-siteConfig.works.push({title:'小红书健康科普 Skill',category:'design',description:'从选题到图文的健康科普创作',image:'assets/doc-projects/xiaohongshu-cover.png',url:'project.html?id=xiaohongshu',type:'portrait',detail:'为小红书健康科普内容设计的创作技能：围绕主题查找和核验资料，策划内容，生成统一风格的封面与内容图，并整理标题和正文。作品采用手绘水粉风格，以亲切的角色和清晰的图文传递实用信息。',images:['xiaohongshu-cover.png','xiaohongshu-content.png']});
-siteConfig.works.unshift({title:'卷耳兔',category:'design',description:'羊毛毡角色设计',url:'rabbit/design.html',preview:'rabbit/view-design?preview=1'});
+siteConfig.works.push({"title":"小红书健康科普 Skill","category":"design","description":"从选题到图文的健康科普创作","image":"https://ubook-d4gh9iup82fa06eae-1522777626.tcloudbaseapp.com/腾讯云静态网站预览/assets/doc-projects/xiaohongshu-cover.png","url":"project.html?id=xiaohongshu","type":"portrait","detail":"为小红书健康科普内容设计的创作技能：围绕主题查找和核验资料，策划内容，生成统一风格的封面与内容图，并整理标题和正文。作品采用手绘水粉风格，以亲切的角色和清晰的图文传递实用信息。","images":[],"galleryUrls":["https://ubook-d4gh9iup82fa06eae-1522777626.tcloudbaseapp.com/腾讯云静态网站预览/assets/doc-projects/xiaohongshu-cover.png","https://ubook-d4gh9iup82fa06eae-1522777626.tcloudbaseapp.com/腾讯云静态网站预览/assets/doc-projects/xiaohongshu-content.png"]});
 
+siteConfig.works.unshift({title:'卷耳兔',category:'design',description:'羊毛毡角色设计',url:'https://ubook-d4gh9iup82fa06eae-1522777626.tcloudbaseapp.com/腾讯云静态网站预览/rabbit/index.html?v=2',preview:'https://ubook-d4gh9iup82fa06eae-1522777626.tcloudbaseapp.com/腾讯云静态网站预览/rabbit/index.html?preview=1&v=2'});
+
+Object.assign(siteConfig.works.find(work => work.title === '卷耳兔'), {url:'https://ubook-d4gh9iup82fa06eae-1522777626.tcloudbaseapp.com/腾讯云静态网站预览/rabbit/design.html',preview:'https://ubook-d4gh9iup82fa06eae-1522777626.tcloudbaseapp.com/腾讯云静态网站预览/rabbit/design.html?preview=1'});
+
+siteConfig.works.find(work => work.title === '卷耳兔').preview += '&v=2';

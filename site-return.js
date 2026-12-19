@@ -1,10 +1,10 @@
 (() => {
   if (self !== top) return;
-  const root = new URL('.', document.currentScript.src);
-  const raw = decodeURIComponent(location.pathname.slice(root.pathname.length));
-  const path = !raw || raw.endsWith("/") ? raw+"index.html" : raw.includes(".") ? raw : raw+".html";
+  const root = new URL('/', location.href);
+  const path = decodeURIComponent(location.pathname.slice(root.pathname.length));
   const home = !path || path === 'index.html';
   function mount() {
+    if (document.getElementById('site-return')) return;
     const parents = {
       'age-18.html':'experience.html',
       'age-19.html':'experience.html',
