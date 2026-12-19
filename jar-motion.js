@@ -11,7 +11,7 @@
       position:'absolute', left:100*(x-left)/width+'%', top:100*(y-top)/height+'%',
       width:100*w/width+'%', height:100*h/height+'%',
       background:'url(jar.webp) '+100*u/(width-w)+'% '+100*v/(height-h)+'% / '+100*width/w+'% '+100*height/h+'%',
-      clipPath:'polygon('+points.map(([a,b])=>100*a/w+'% '+100*b/h+'%').join(',')+')'
+      clipPath:points.length ? 'polygon('+points.map(([a,b])=>100*a/w+'% '+100*b/h+'%').join(',')+')' : 'none'
     })
     el.setAttribute('aria-hidden','true')
     jar.append(el)
@@ -21,8 +21,6 @@
     if (motion.matches || jar.dataset.moving) return
     jar.dataset.moving='1'
     const corkShape=[[0,18],[9,13],[48,6],[112,1],[176,0],[236,5],[266,11],[273,17],[260,71],[10,73]]
-    const neck=sprite(837,204,273,73,corkShape)
-    neck.style.filter='brightness(.58)'
     const cork=sprite(837,204,273,73,corkShape)
     cork.style.transformOrigin='50% 100%'
     const cycle=12400, epoch=document.timeline.currentTime
@@ -35,23 +33,26 @@
     for(const [time,sign] of hits){
       const strong=time===8750
       for(const [dt,lift,angle] of [[0,0,0],[105,strong?25:14,strong?6:4],[235,0,0],[295,3,-.9],[390,0,0]]){
-        lid.push({offset:(time+dt)/cycle,transform:'translateY('+(-lift*50/73)+'%) scaleY('+(1+lift/73)+') rotate('+sign*angle*.68+'deg)',easing:lift?'ease-in':'ease-out'})
+        lid.push({offset:(time+dt)/cycle,transform:'scale('+(1+lift*.0019)+','+(1+lift/73)+') skewX('+sign*angle*.45+'deg)',easing:lift?'ease-in':'ease-out'})
       }
     }
     play(cork,lid)
-    const ivory=[[1,26],[24,15],[35,1],[52,16],[74,23],[65,41],[64,63],[42,58],[17,64],[14,40]]
-    const honey=[[1,26],[24,17],[41,1],[54,18],[81,25],[67,43],[65,70],[41,61],[15,68],[16,43]]
+    const ivory=[[0,26],[24,14],[35,0],[39,0],[54,14],[77,22],[77,25],[66,42],[68,63],[65,66],[42,61],[16,67],[14,64],[13,42]]
+    const honey=[[0,25],[25,15],[41,0],[44,0],[56,15],[82,26],[82,30],[68,48],[66,69],[63,72],[40,64],[12,71],[9,69],[12,47]]
     function idle(x,y,w,h,shape,period,jump,delay){
-      const patch=sprite(x,y,w,h,shape,x-w-3,y)
-      patch.style.backgroundImage='linear-gradient(#48180555,#38100399),url(jar.webp)'
+      // Feather clean wood around the entire footprint, including the contact shadow.
+      const patch=sprite(x-10,y-9,w+20,h+21,[],505,y-9)
+      patch.style.maskComposite='intersect'
+      patch.style.maskImage='linear-gradient(to right,transparent,black 10% 90%,transparent),linear-gradient(transparent,black 11% 88%,transparent)'
+      patch.style.background='radial-gradient(ellipse 41% 11% at 52% 84%,#2b0902dc,transparent),'+patch.style.background
       const paper=sprite(x,y,w,h,shape)
       paper.style.transformOrigin='50% 95%'
       play(paper,[[0,0,0,1],[.08,0,-2,.95],[.18,jump,5,1],[.28,0,-2,.94],[.34,2,1,1],[.4,0,0,1],[1,0,0,1]].map(([offset,d,r,s])=>({
         offset,transform:'translateY('+(-100*d/h)+'%) rotate('+r+'deg) scaleY('+s+')',easing:d?'ease-in':'ease-out'
       })),period,delay)
     }
-    idle(615,703,75,65,ivory,3570,9,350)
-    idle(694,740,82,71,honey,4630,6,1510)
+    idle(613,702,78,68,ivory,3570,9,350)
+    idle(694,740,82,73,honey,4630,6,1510)
     const pink=[[0,31],[27,22],[40,1],[55,22],[78,31],[63,49],[66,74],[40,66],[14,74],[15,49]]
     // Each leg ends at a wall, the pile, or the underside of the stopper.
     function fly(sx,sy,w,h,shape,route){
