@@ -15,50 +15,34 @@ function edit(wish){
  }
 }
 $('#add').onclick=()=>edit()
-let rendered,selectedWish
 function render(){
- const version=JSON.stringify([owner,model.wishes])
- if(version===rendered)return
- rendered=version
- $('#hint').textContent='点亮一颗星，看看它藏着的心愿。'
  const {wishes}=model
  $('#add').hidden=!owner
- list.replaceChildren();$('#hint').hidden=!wishes.length
+ list.replaceChildren()
  $('#stars').replaceChildren()
  const count=wishes.filter(w=>w.done).length
  $('#count').textContent=count+' / '+wishes.length+' 已实现'
- const spots=[[36,13],[81,34],[16,58],[50,70],[91,83],[64,46],[6,86],[31,40],[35,90],[68,93],[5,35],[55,28]]
+ const spots=[[58,32],[25,51],[79,59],[36,11],[12,82],[56,80],[90,17],[8,23],[36,71],[72,9],[70,43],[93,88]]
  wishes.forEach((wish,i)=>{
    const row=document.createElement('div'),check=document.createElement('input'),text=document.createElement(owner?'button':'span')
    row.className='wish'
-   row.dataset.index=String(i+1).padStart(2,'0')
    text.textContent=wish.text
    if(owner){text.title='编辑心愿';text.onclick=()=>edit(wish)}
    check.type='checkbox';check.checked=wish.done;check.disabled=!owner;check.setAttribute('aria-label',wish.text)
    check.onchange=async()=>{
      check.disabled=true
-     try{await save({action:'check',id:wish.id,done:check.checked});if(check.checked)$('#stars').children[i]?.classList.add('celebrate')}
+     try{await save({action:'check',id:wish.id,done:check.checked});if(check.checked)el('#stars').children[i]?.classList.add('celebrate')}
      catch(err){draw();message(err.message)}
    }
    row.append(check,text);list.append(row)
-   
-   const [x,y]=spots[i]||[10+80*((i*.618)%1),10+80*((i*.379)%1)],star=document.createElement('button')
+   if(i>=spots.length)return
+   const [x,y]=spots[i],star=document.createElement('button')
    star.style.left=x+'%';star.style.top=y+'%'
    star.className='star'+(wish.done?' done':'')
-   star.style.setProperty('--tilt',(i*29%48-24)+'deg')
-   star.style.setProperty('--delay',(-i*.85)+'s')
-   const select=()=>{selectedWish=wish.text;
-     document.querySelectorAll('.wish.active,.star.active').forEach(a=>a.classList.remove('active'))
-     star.classList.add('active');row.classList.add('active')
-     $('#hint').textContent=wish.text
-   }
-   row.onpointerenter=select
-   row.onclick=select
-   star.onfocus=select
    star.title=wish.text;star.setAttribute('aria-label',wish.text)
-   star.onclick=()=>{select();if(row.getBoundingClientRect().bottom>innerHeight)row.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
-   $('#stars').append(star);if(selectedWish===wish.text)select()
+   star.onclick=()=>{list.scrollTop=row.offsetTop-list.clientHeight/2;if(!matchMedia("(prefers-reduced-motion: reduce)").matches)row.animate([{background:'#ffffff40'},{background:'transparent'}],1200)}
+   $('#stars').append(star)
  })
 }
-draw();loadCollection()
+loadCollection()
 

@@ -1,63 +1,60 @@
-const menu = document.getElementById('works-menu');
-const grid = document.getElementById('works-grid');
-const categories = siteConfig.workCategories || [];
-const works = siteConfig.works || [];
-function showCategory(id) {
-  const category = categories.find(item => item.id === id) || categories[0];
-  if (!category) return;
-  document.getElementById('category-label').textContent = category.eyebrow || 'THE COLLECTION';
-  document.getElementById('category-title').replaceChildren(document.createTextNode(category.label), Object.assign(document.createElement('span'), {textContent: '.'}));
-  document.getElementById('category-description').textContent = category.description;
-  menu.querySelectorAll('button').forEach(button => { const active = button.dataset.id === category.id; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); });
-  const visible = works.filter(work => work.category === category.id);
-  grid.replaceChildren();
-  if (!visible.length) {
-    const empty = document.createElement('div'); empty.className = 'works-empty';
-    const symbol = document.createElement('span'); symbol.className = 'empty-symbol'; symbol.setAttribute('aria-hidden', 'true'); symbol.textContent = '✳';
-    const title = document.createElement('h3'); title.textContent = 'Something is taking shape.';
-    const text = document.createElement('p'); text.textContent = 'Works coming soon. Thanks for stopping by.';
-    empty.append(symbol, title, text); grid.append(empty); return;
+const gallery=document.querySelector('#works-grid'),menu=document.querySelector('#works-menu')
+const swan=ornament(1)
+document.querySelector('.swan').append(swan)
+const about=document.querySelector('#about'),note=document.querySelector('aside')
+about.onclick=()=>{note.hidden=!note.hidden;about.setAttribute('aria-expanded',!note.hidden)}
+const categories=siteConfig.workCategories
+function showCategory(id){
+ const cat=categories.find(c=>c.id===id)||categories[0]
+ const visible=siteConfig.works.filter(w=>w.category===cat.id)
+ menu.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===cat.id))
+ document.querySelector('#category-description').textContent=cat.description
+ gallery.replaceChildren()
+ gallery.dataset.count=visible.length
+ visible.forEach((w,i)=>{
+ const a=document.createElement('a')
+ a.className='exhibit';a.href=w.url;a.style.setProperty('--i',i)
+ const picture=document.createElement('div');picture.className='print'
+ let frame=w.preview||w.embed
+ if(w.category==='pcb')frame='turntable.html?preview='+w.title
+ if(w.url==='rabbit/design.html')frame='turntable.html?preview=rabbit'
+ if(w.category==='miniature')frame='assets/projects/'+(w.url.endsWith('paris')?'paris-christmas':'tianjin')+'.html?turntable=1'
+
+ const art=document.createElement(frame?'iframe':'img')
+ art.src=frame||w.image
+ if(frame){
+  art.title=w.title+' · 3D';art.tabIndex=-1
+  picture.classList.add('live')
+  a.draggable=false
+  let drag=null,block=0
+  picture.onpointerdown=e=>{
+   if(e.button!==0)return
+   drag={id:e.pointerId,x:e.clientX,y:e.clientY,active:false}
+   picture.setPointerCapture(e.pointerId)
   }
-  visible.forEach(work => {
-    const card = document.createElement(work.url && !work.embed ? 'a' : 'article'); card.className = 'work-card';
-    if (work.url && !work.embed) card.href = work.url;
-    const visual = document.createElement('div'); visual.className = 'work-visual'; if (work.url === 'project.html?id=research') visual.hidden = true;
-    if (work.preview) { const frame=document.createElement('iframe'); frame.src=work.preview; frame.title=work.title+'模型预览'; frame.loading='lazy'; frame.setAttribute('tabindex','-1'); frame.setAttribute('aria-hidden','true'); frame.style.cssText='width:100%;height:100%;border:0;pointer-events:none;display:block'; visual.append(frame); }
-    else if (work.embed) { const frame = document.createElement('iframe'); frame.src = work.embed; frame.title = work.title + '互动场景'; frame.loading = 'lazy'; visual.classList.add('embedded-visual'); visual.append(frame); }
-    else if (work.image) { const image = document.createElement('img'); if (typeof setAssetImage === "function") setAssetImage(image, work.image); else image.src = work.image; image.alt = work.title; if (work.type === 'portrait') visual.classList.add('portrait-visual'); visual.append(image); }
-    else { const mark = document.createElement('span'); mark.textContent = '✳'; visual.append(mark); }
-    const info = document.createElement('div'); info.className = 'work-info';
-    const title = document.createElement('h3'); title.textContent = work.title;
-    const description = document.createElement('p'); description.textContent = work.description || '';
-    info.append(title, description); card.append(visual, info); grid.append(card);
-  });
+  picture.onpointermove=e=>{
+   if(!drag||drag.id!==e.pointerId)return
+   const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+   if(!drag.active&&Math.hypot(dx,dy)<6)return
+   drag.active=true
+   art.contentWindow?.rotatePreview?.(dx*5/picture.clientWidth,dy*2/picture.clientHeight)
+   drag.x=e.clientX;drag.y=e.clientY
+   block=performance.now()+360
+  }
+  picture.onpointerup=picture.onpointercancel=()=>{if(drag?.active)block=performance.now()+360;drag=null}
+  a.onclick=e=>{if(e.detail&&performance.now()<block)e.preventDefault()}
+  picture.title='左右拖动旋转，点击查看详情'
+ }else art.alt=w.title
+ if(w.type==='portrait')art.style.objectFit='contain'
+ const title=document.createElement('strong'),caption=document.createElement('span')
+ title.textContent=w.title;caption.textContent=w.description
+ picture.append(art);a.append(picture,title,caption);gallery.append(a)
+ })
+ if(!visible.length)gallery.innerHTML='<p>Something is taking shape.<br>Works coming soon. Thanks for stopping by.</p>'
 }
-categories.forEach(category => {
-  const button = document.createElement('button'); button.type = 'button'; button.dataset.id = category.id;
-  const label = document.createElement('span'); label.textContent = category.label;
-  const arrow = document.createElement('span'); arrow.textContent = ['pcb','miniature'].includes(category.id) ? '⌄' : '↗'; arrow.setAttribute('aria-hidden', 'true'); button.append(label, arrow);
-  if (['pcb','miniature'].includes(category.id)) {
-    const group = document.createElement('div'); group.className = 'pcb-menu';
-    const children = document.createElement('div'); children.className = 'pcb-submenu'; children.id = category.id + '-submenu'; group.dataset.category = category.id;
-    button.setAttribute('aria-expanded', 'false'); button.setAttribute('aria-controls', children.id);
-    works.filter(work => work.category === category.id).forEach(work => { const link=document.createElement('a'); link.href=work.url; link.textContent=work.title; children.append(link); });
-    const updateExpanded = () => button.setAttribute('aria-expanded', String(group.classList.contains('is-open') || (window.matchMedia('(hover: hover)').matches && group.matches(':hover'))));
-    button.addEventListener('click', () => { group.classList.toggle('is-open'); updateExpanded(); });
-    group.addEventListener('mouseenter', updateExpanded);
-    group.addEventListener('mouseleave', updateExpanded);
-    group.addEventListener('keydown', event => { if (event.key === 'Escape') { group.classList.remove('is-open'); updateExpanded(); button.focus(); } });
-    group.append(button, children); menu.append(group);
-  } else { button.addEventListener('click', () => showCategory(category.id)); menu.append(button); }
-});
-showCategory('design');
-const requestedCategory = new URLSearchParams(location.search).get('category');
-if (requestedCategory && !['pcb','miniature'].includes(requestedCategory) && categories.some(item => item.id === requestedCategory)) showCategory(requestedCategory);
-if (['pcb','miniature'].includes(requestedCategory)) {
-  const group=menu.querySelector(`.pcb-menu[data-category="${requestedCategory}"]`); group.classList.add('is-open'); group.querySelector('button').setAttribute('aria-expanded','true');
+for(const c of categories){
+ const b=document.createElement('button');b.dataset.id=c.id;b.textContent=c.label
+ b.onclick=()=>{history.replaceState(null,'','?category='+c.id);showCategory(c.id)}
+ menu.append(b)
 }
-
-
-
-
-
-
+showCategory(new URLSearchParams(location.search).get('category'))

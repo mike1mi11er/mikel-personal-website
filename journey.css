@@ -1,0 +1,113 @@
+body[data-page] .hanging-mark{display:none}
+body[data-page] header{min-height:76px}
+body[data-page] button:focus-visible,a:focus-visible{outline:2px dashed #29487d;outline-offset:5px}
+body[data-page] .mark{color:#252038!important;opacity:.8}
+body[data-page] .manage button{border:0!important}
+body[data-page] .manage button:hover{color:inherit!important;background:none!important;text-decoration:underline}
+body[data-page=diary] .intro{display:block;position:relative;max-width:420px;margin:4vh auto 9vh;perspective:1600px}
+body[data-page=diary] .cover{position:relative;width:min(78vw,47vh,394px);aspect-ratio:.73;margin:auto;display:block;background:linear-gradient(90deg,#40131a,#a34338 4%,#691723 6%,transparent 9%),repeating-linear-gradient(56deg,#390a1112 0 1px,transparent 1px 4px),#892831;color:#f5d99e;box-shadow:1px 2px #c39c60,3px 6px #f1e4c9,4px 8px #a69773,6px 12px #7c2424,-25px 33px 20px #21193466;rotate:-5deg;padding:6% 5% 6% 9%;transform-origin:left;transition:transform .65s;cursor:pointer}
+.cover-inner{border:3px double #e2bc7a99;padding:7%;text-align:center}
+body .cover-title{font:italic clamp(36px,7vh,70px)/1 Georgia;text-shadow:0 2px #3b1715}
+.cover-top,.cover-bottom{font-size:10px;gap:6px;border:none;padding:0}
+.cover-star{display:block;font-size:44px}
+.cover:after{content:'';position:absolute;right:11%;bottom:-9%;height:12%;width:7%;background:#ac5d3c;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+body[data-page=diary] .cover:hover{transform:rotateY(-12deg)}
+body[data-page=diary] .opening .cover{transform:rotateY(-115deg)}
+.diary-shell .intro-copy{text-align:center}.diary-shell .intro-copy .eyebrow,.diary-shell .side-note{display:none}
+body[data-page=diary] .intro-copy h1{font:italic 27px/1 Georgia;margin:0 0 4vh;letter-spacing:0}
+.intro-copy h1 br{display:none}.intro-copy em:before{content:' '}
+.intro-copy .explore{position:absolute;top:calc(100% + 8vh);left:50%;translate:-50%;white-space:nowrap}
+body[data-page=diary] .entries{max-width:1100px;margin:22vh auto 6vh;scroll-margin:5vh}
+body[data-page=diary] .book{background:linear-gradient(90deg,#fffaed 0 44%,#d3c5aa 49.9%,#b49e85 50%,transparent 55%),repeating-linear-gradient(#fffaf0 0 31px,#ddd9cf 31px 32px);border:8px solid #802b29;border-radius:10px;box-shadow:-3px 7px #fffaeb,-4px 11px #73312c,-20px 24px 22px #29243f66;gap:12%;margin:32px 0;min-height:56vh}
+.book-right .entry-body{line-height:32px;overflow-wrap:anywhere}
+.book-left h3{font:32px/1.5 Georgia,serif}.book-page{min-width:0}
+.diary-shell footer{font-size:12px;padding:0 0 35px;display:flex;justify-content:space-between}
+body[data-page=someday] main{margin:2vh auto 0;width:min(1080px,88%);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;overflow:visible}
+body[data-page=someday] main .intro{margin:0;width:100%;padding:9% 8%;background:repeating-linear-gradient(transparent 0 28px,#31396611 28px 29px),#fcf6e9;box-shadow:-5px 5px #cec8b6,-7px 8px #fff6e4,-20px 24px 20px #27253944;rotate:-2deg}
+body[data-page=someday] main h1{font:italic clamp(40px,5vw,75px)/1 Georgia;letter-spacing:-.05em}
+#wishes .wish{cursor:pointer;padding:13px 0;font-size:16px;transition:color .3s}
+.wish.picked{color:#234689;background:linear-gradient(transparent 54%,#f2d89c88 55% 75%,transparent 76%)}
+body[data-page=someday] #stars{position:relative;inset:auto;display:flex;justify-content:center;gap:10px;width:auto;margin:0}
+body[data-page=someday] #stars .star{position:static;transform:none;width:25px;height:25px;display:grid;place-items:center}
+#stars .star:after{border-radius:50%;width:8px;height:8px;background:#40375280}
+#stars .star.chosen:after{background:#fff6dd;box-shadow:0 0 0 1px #302441}
+.flight{text-align:center;min-width:0}
+body[data-page=someday] .flight canvas.ornament{display:block!important;position:relative;inset:auto;z-index:auto;width:100%;height:auto;filter:drop-shadow(-26px 39px 12px #24234066)}
+.plane{width:65%;margin:12% auto 18%;animation:float-plane 3.6s ease-in-out infinite alternate}
+@keyframes float-plane{to{translate:0 -15px;rotate:5deg}}
+.flight p{margin:0 auto 18px;font:italic 21px/1.5 Georgia,serif;overflow-wrap:anywhere}
+#dispatch{margin-top:20px;border-bottom:1px solid;padding-bottom:4px;letter-spacing:.12em}
+body[data-page=fragments] main{padding:0 0 50px}
+body[data-page=fragments] main h1{font:italic clamp(38px,5vw,76px)/1 Georgia;text-align:center;letter-spacing:-.04em;margin:0 auto}
+body[data-page=fragments] .reel{height:clamp(260px,43svh,520px);margin:3vh auto 5vh}
+body[data-page=fragments] .shot .flip{box-shadow:-17px 21px 15px #1e203951!important}
+body[data-page=fragments] .shot img{background:#fdf9ee;padding:10px 10px 28px}
+body[data-page=fragments] .shot:not([data-pos="0"]){opacity:.85;filter:saturate(.68)}
+.reel .shot[data-pos="-1"]{transform:translate(-112%,6%) rotate(-8deg) scale(.88)}
+.reel .shot[data-pos="1"]{transform:translate(112%,6%) rotate(8deg) scale(.88)}
+body[data-page=fragments] .shot .paper{background:#fff8e9;color:#343143}
+body[data-page=fragments] .glass{border:none!important;font-size:23px}
+.film{display:flex;gap:7px;justify-content:safe center;max-width:88%;width:max-content;margin:24px auto 0;overflow:auto;padding:13px 8px;background:repeating-linear-gradient(90deg,#201e21 0 6px,#ccbfa9 6px 12px) top/100% 5px no-repeat,repeating-linear-gradient(90deg,#201e21 0 6px,#ccbfa9 6px 12px) bottom/100% 5px no-repeat,#201e21;box-shadow:-7px 10px 8px #29203738;rotate:-2deg}
+.film button{width:54px;height:43px;flex:none;filter:grayscale(1);opacity:.7;color:white}
+.film img{width:100%;height:100%;object-fit:cover}
+.film button[aria-pressed=true],.film button:hover{filter:none;opacity:1;outline:1px solid #ffe1a5}
+body[data-page^=age] main{max-width:1040px;padding-top:3vh;gap:5%;grid-template-columns:20% 75%}
+body[data-page^=age] main article section{background:#fff9ed;padding:6%;margin-bottom:7vh;box-shadow:-12px 17px 15px #27203e44;scroll-margin:8vh}
+body[data-page^=age] main article h2{border:none;padding:0}
+body[data-page^=age] main article figure{rotate:4deg!important;cursor:zoom-in;background:#fff;padding:7px 7px 20px;box-shadow:-5px 7px 7px #312d4244}
+body[data-page^=age] main h1{position:sticky;top:9vh;translate:none;font:italic 72px Georgia}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:28px}
+.dates a{font:18px Georgia;letter-spacing:0;opacity:.66}
+.dates a.active{color:#772b37;text-decoration:underline;text-underline-offset:6px;opacity:1}
+body[data-page=project] .project-content{rotate:-.4deg;background:#fcf7ed}
+.project-gallery figure{cursor:zoom-in;position:relative}
+.project-gallery img{transition:transform .45s}
+.project-gallery figure:hover img{transform:scale(1.03)}
+dialog.viewer-full[open]{display:grid;place-items:center;max-width:94vw;max-height:95svh;padding:9px;background:#fffaef!important}
+.viewer-full img{max-width:88vw;max-height:78svh;object-fit:contain}
+dialog.viewer-full::backdrop{background:#151328cc}
+.viewer-full div{display:flex;gap:30px;align-items:center;padding:10px}
+.viewer-full button{font:20px Arial}
+.shell .focus-view{font-size:14px;display:block;margin:28px 0 0;border-bottom:1px solid;padding-bottom:5px}
+body.examining .shell .stage,body.examining .shell .mini-stage{position:fixed!important;inset:0!important;z-index:901!important;width:100vw!important;height:100svh!important;min-height:0!important;background:#b3b5d6 url(wall.png) center/cover!important;filter:none!important;transform:none!important}
+body.examining .focus-view{position:fixed;top:10px;right:5%;z-index:905;background:#fffbf0;padding:10px 18px}
+body.examining{overflow:hidden}
+@media(max-width:760px){
+body[data-page] header{min-height:62px}
+body[data-page=someday] main{display:flex;flex-direction:column-reverse;margin:0 auto;gap:28px;padding-bottom:65px}
+.flight{width:96%}.flight .plane{width:37%;margin:3% auto 7%}.flight p{font-size:16px;margin-bottom:5px}
+#dispatch{margin:5px 0 0}
+body[data-page=someday] main .intro{padding:7%}
+body[data-page=someday] .year{margin:18px 0 4px}
+body[data-page=someday] .wish{font-size:14px!important}
+body[data-page=diary] .book{display:block;background:#fff9ea}
+body[data-page=diary] .book-page{min-height:auto;padding:16px}
+body[data-page=diary] .book-left{border-bottom:1px dashed #888}
+body[data-page=diary] .cover{padding:6% 5% 6% 10%}
+body[data-page=diary] .cover-title{margin:10px 0;font-size:40px}
+body[data-page^=age] main{display:block;width:90%}
+body[data-page^=age] main h1{position:relative;top:auto;font-size:56px}
+.dates{display:flex;flex-wrap:wrap;margin:10px 0 20px}
+.film button{width:44px;height:36px}
+body[data-page=fragments] .reel{height:clamp(230px,38svh,420px)}
+body[data-page=fragments] #story{min-width:0}
+body[data-page=fragments] .extras{margin:12px auto}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.diary-shell .cover-inner{height:100%;padding:8% 5%}
+body[data-page=diary] .cover-inner .cover-star{font-size:0;display:block;width:40%;aspect-ratio:1;align-self:center;background:repeating-conic-gradient(from 0deg,#edc888 0deg 1.4deg,transparent 1.4deg 12deg);border-radius:50%;mask-image:radial-gradient(transparent 0 26%,#000 27% 63%,transparent 64%)}
+body[data-page=diary] .cover-inner .cover-title{font-size:clamp(30px,min(11vw,6.2vh),60px)}
+body[data-page=diary] .cover-inner .cover-bottom{font-size:9px}
+body[data-page=diary] .cover-inner .cover-top{font-size:10px}
+body[data-page=diary] .intro-copy h1{margin-bottom:5vh}
+body[data-page=diary] .cover{height:min(107vw,64vh,540px)}
+body[data-page=diary] .cover-inner .cover-bottom,body[data-page=diary] .cover-inner .cover-top{justify-content:space-between}
+body[data-page=diary] .entries{scroll-margin-top:3vh}
+body[data-page=someday]{overflow-x:clip}
+body[data-page=works] .swan{animation-duration:5.4s}
+body[data-page=works] .print{transform-origin:50% 0}
+body[data-page=works] .print img{object-fit:contain}
+body[data-page=works] .exhibit:focus-visible .print{outline:2px solid #3f3c5b}
+@media(max-width:760px){body[data-page=works] #works-grid .exhibit:not(:first-child){margin-top:23px}body[data-page=works] #works-grid .exhibit:not(:first-child):before{height:68px}}
+@media(max-height:580px) and (orientation:landscape){body[data-page=diary] .cover-inner .cover-star{display:none}body[data-page=diary] .cover{height:auto;min-height:290px;width:230px}}
+html{background:#b4b7d6 url(wall.png) center/cover fixed}

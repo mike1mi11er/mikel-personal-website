@@ -19,7 +19,7 @@ function render(){
   const img=button.querySelector('img')
   img.alt=photo.title
   if(photo.src)img.src=photo.src
-  else if(photo.id != null){
+  else if(cloud){
     const canvas=document.createElement('canvas')
     canvas.setAttribute('role','img')
     canvas.setAttribute('aria-label',photo.title)
@@ -132,7 +132,7 @@ async function encode(file){
  context.drawImage(source,0,0,canvas.width,canvas.height);source.close()
  for(const quality of [.89,.8,.68,.55,.4]){
    const image=canvas.toDataURL('image/jpeg',quality)
-   if(image.length<920000)return image
+   if(!cloud||image.length<920000)return image
  }
  throw Error('照片过大，请缩小后重新上传')
 }
@@ -222,7 +222,7 @@ function photoForm(photo){
 }
 $('#upload').onclick=()=>photoForm()
 $('#edit').onclick=()=>photoForm(model.photos[current])
-loadCollection()
+if(window.name==='mikel-warm'&&window!==top)render();else loadCollection()
 const tilt=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)')
 reel.addEventListener('pointermove',event=>{
  if(!tilt.matches||event.pointerType!=='mouse')return
@@ -242,28 +242,4 @@ function resetTilt(){
 }
 reel.addEventListener('pointerleave',resetTilt)
 
-
-function scatterStars(){
- const layer=document.querySelector('.starlight')
- let seed=2103
- const random=()=> (seed=seed*16807%2147483647)/2147483647
- const count=Math.min(155,Math.ceil(innerWidth*innerHeight/7000))
- for(let i=0;i<count;i++){
-   const x=random()*100,y=random()*100
-   if(x>23&&x<77&&(y<30||y>78))continue
-   const star=document.createElement('i')
-   const spark=i%9===0
-   if(spark)star.className='spark'
-   star.style.left=x+'%'
-   star.style.top=y+'%'
-   star.style.setProperty('--size',(spark?7+random()*7:1+random()*1.6)+'px')
-   const period=4.2+random()*6.8
-   star.style.setProperty('--period',period+'s')
-   star.style.setProperty('--delay',(-random()*period)+'s')
-   star.style.setProperty('--peak',.75+((i*37)%23)/100)
-   star.style.setProperty('--flare',(spark?1.22:1.42)+((i*13)%39)/100)
-   layer.append(star)
- }
-}
-scatterStars()
 

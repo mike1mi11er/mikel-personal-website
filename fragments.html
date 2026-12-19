@@ -1,336 +1,121 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
+<head><link rel="preload" as="image" href="age18/10-3.jpg"><link rel="preload" as="image" href="age18/8-12.jpg"><link rel="preload" as="image" href="age18/11-21.jpg"><link rel="preload" as="image" href="age18/8-11.jpg"><link rel="preload" as="image" href="age18/12-10.jpg"><style>@view-transition{navigation:auto}</style><link rel="preload" as="image" href="wall.png">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#39070d">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f3ea">
 <title>Fragments — Mikel</title>
-<style>*{box-sizing:border-box}
-:root{--edge:clamp(20px,3.5vw,82px);--bar:clamp(76px,9vh,98px);color:#ffefd6;background:#39070d}
-body{margin:0;overflow:hidden}
-header{position:fixed;inset:0 0 auto;z-index:5;padding:env(safe-area-inset-top) var(--edge) 0;pointer-events:none}
-header:before,header:after{content:'';position:absolute;inset:0 0 -22px;z-index:-1;pointer-events:none}
-header:before{background:linear-gradient(to bottom,rgba(25,2,5,.56),rgba(25,2,5,.26) 54%,transparent)}
-header:after{background:linear-gradient(#34050dfc,#33070ece 63%,transparent);opacity:0;transition:opacity .24s}
-header.solid:after{opacity:1}
-nav,.links{display:flex;align-items:center}
-nav{height:var(--bar);position:relative;width:fit-content;font:clamp(17px,1.34vw,24px) Georgia,'Times New Roman',serif;text-shadow:0 1px 5px #21050c,0 0 12px #32061087}
-nav a,button{pointer-events:auto;color:inherit;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-nav a{display:grid;place-items:center;min-height:44px;position:relative;transition:color .24s,text-shadow .24s}
-.brand{font:italic clamp(32px,2.85vw,50px)/1 'Times New Roman',serif;letter-spacing:-.067em;padding-right:.12em}
-#spark{display:grid;place-items:center;background:none;border:0;margin:0 clamp(6px,1vw,19px);width:38px;height:42px;cursor:pointer;color:#ffdfa5;padding:0}
-#spark svg{width:17px;fill:currentColor;transition:transform .48s,opacity .3s;filter:drop-shadow(0 0 5px #f6b45b7d)}
-#spark:enabled:hover svg{transform:rotate(90deg)}
-#spark:disabled{cursor:default}
-#spark.paused svg{opacity:.54;transform:rotate(45deg)}
-.links{gap:clamp(18px,2.67vw,56px)}
-.links a[aria-current],nav a:hover,nav a:focus-visible{color:#ffe2ae;text-shadow:0 0 14px #ffca7675,0 2px 6px #21050c}
-nav :focus-visible{outline:1px solid #ffe6bd;outline-offset:2px;border-radius:4px}
-#marker{position:absolute;top:0;left:0;pointer-events:none;width:36px;height:1px;background:linear-gradient(90deg,transparent,#ffdc98 38%,#ffdc98 62%,transparent);transition:transform .58s cubic-bezier(.22,.85,.23,1),opacity .26s;opacity:0}
-#marker:after{content:'';position:absolute;top:-2px;left:16px;width:5px;height:5px;rotate:45deg;background:#ffe8b4;box-shadow:0 0 8px #ffbc59}
-main,iframe{position:absolute;inset:0;width:100%;height:100%;margin:0;overflow:hidden;border:0}
-main{isolation:isolate;background:#400a10}
-iframe{display:block;opacity:0;background:#360a0c}
-iframe.live{opacity:1}iframe[data-standby]{opacity:.001;pointer-events:none}
-#announcement{position:fixed;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
-@media(max-width:880px){
- :root{--edge:3vw}
- nav{font-size:16px}
- .links{gap:2.2vw}
- #spark{margin:0 5px}
-}
-@media(max-width:735px){
- :root{--bar:90px;--edge:3.6vw}
- nav{width:100%;font-size:clamp(13px,3.65vw,17px)}
- .brand{font-size:clamp(27px,7.3vw,35px)}
- #spark{width:clamp(23px,7vw,38px);margin:0 1vw}
- #spark svg{width:13px}
- .links{display:grid;grid-template-columns:repeat(3,1fr);flex:1;gap:0}
- .links a{min-height:37px}
-}
-@media(max-width:355px){nav{font-size:12px}#spark{margin:0;width:20px}.brand{font-size:24px}}
-@media(max-height:510px) and (orientation:landscape){
- :root{--bar:55px;--edge:2.4vw}
- nav{font-size:clamp(12px,2vw,15px)}
- .links{display:flex;gap:1.7vw;justify-content:space-between}
- .brand{font-size:24px}
- #spark{width:20px;margin:0 1vw}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
-</head>
-<body>
-<header>
-  <nav aria-label="主导航">
-    <a class="brand" href="/" aria-label="Mikel 主页" title="回到 Mikel 主页">Mikel</a>
-    <button id="spark" aria-label="暂停首页动态" title="暂停首页动态">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0C17.9 12 20 14.1 32 16 20 17.9 17.9 20 16 32 14.1 20 12 17.9 0 16 12 14.1 14.1 12 16 0Z"/></svg>
-    </button>
-    <div class="links">
-      <a href="/information">Information</a>
-      <a href="/works">Works</a>
-      <a href="/experience">Chapters</a>
-      <a href="/diary">Diary</a>
-      <a href="/someday">Someday</a>
-      <a href="/fragments">Fragments</a>
-    </div>
-    <i aria-hidden="true" id="marker"></i>
-  </nav>
-</header>
-<main aria-label="页面内容"></main>
-<div id="announcement" role="status"></div>
-<script>
-const routes = new Set(["/age-18.html", "/age-19.html", "/board.html", "/diary.html", "/experience.html", "/fragments.html", "/gaze-preview.html", "/index.html", "/information.html", "/miniature.html", "/project.html", "/someday.html", "/works.html", "/小红书作品预览.html", "/micro/index.html", "/micro/preview.html", "/micro/v1.html", "/micro/v2.html", "/micro/v3.html", "/pcb/light.html", "/pcb/tjcu.html", "/pcb/tree.html", "/rabbit/design.html", "/rabbit/index.html", "/assets/projects/paris-christmas.html", "/assets/projects/tianjin.html"])
-const stage=document.querySelector('main')
-const header=document.querySelector('header')
-const nav=header.querySelector('nav')
-const items=[...nav.querySelectorAll('a')]
-const marker=document.querySelector('#marker')
-const spark=document.querySelector('#spark')
-const reduce=matchMedia('(prefers-reduced-motion: reduce)')
-const media={'/':'atelier','/information':'information','/experience':'experience','/diary':'diary','/works':'desk','/someday':'jar','/fragments':'fragments'}
-const assets=new Map()
-let wishesFrame
-function prepareWishes(){
- if(wishesFrame||loading||current?.url.pathname!=='/'||navigator.connection?.saveData)return
- const frame=document.createElement('iframe')
- frame.inert=true
- frame.title='Someday'
- frame.dataset.standby='yes';frame.style.zIndex='2'
- frame.src='/view-someday'
- wishesFrame=frame
- stage.append(frame)
-}
-let prepared
-function prepareWorks(){
- if(prepared||loading||current?.url.pathname!=='/'||navigator.connection?.saveData)return
- const frame=document.createElement('iframe')
- frame.inert=true
- frame.dataset.preparing='1'
- frame.title='Works'
- frame.src='/view-works'
- prepared=frame
- warm(new URL('/works',location.href))
- stage.append(frame)
-}
-let current,loading,entering=false,queued=null,active,paused=reduce.matches
-const raf=()=>new Promise(resolve=>requestAnimationFrame(resolve))
-const key=url=>url.pathname+url.search
-function canonical(href){
-  const url=new URL(href,location.href)
-  if(url.origin!==location.origin)return
-  url.searchParams.delete('__view')
-  let path=decodeURIComponent(url.pathname).replace(/\/view-([^/]*)$/, '/$1')
-  if(path==='/board'||path==='/board.html')path='/experience'
-  if(path.endsWith('/'))path+='index.html'
-  if(routes.has(path+'/index.html'))path+='/index.html'
-  if(!path.endsWith('.html'))path+='.html'
-  if(!routes.has(path))return
-  url.pathname=path.replace(/index\.html$/, '').replace(/\.html$/,'')
-  return url
-}
-function section(url){
-  if(url.pathname in media)return url.pathname
-  if(url.pathname.startsWith('/age-'))return '/experience'
-  if(url.pathname==='/gaze-preview')return '/'
-  return '/works'
-}
-function warm(url){
-  const image=media[url.pathname]
-  if(!image)return Promise.resolve()
-  if(!assets.has(image)){
-    const img=new Image()
-    img.src='/'+image+(image==='desk'?'.png':'.webp')
-    assets.set(image,img.decode().catch(()=>{}))
-  }
-  return assets.get(image)
-}
-function locate(){
-  if(!active)return
-  const r=active.getBoundingClientRect(), n=nav.getBoundingClientRect()
-  marker.style.transform='translate3d('+Math.round(r.left-n.left+r.width/2-18)+'px,'+Math.round(r.bottom-n.top-3)+'px,0)'
-  marker.style.opacity=active===items[0]?'0':'1'
-}
-function highlight(url){
-  active=items.find(a=>a.pathname===section(url))
-  for(const a of items){
-    if(a===active)a.setAttribute('aria-current',a.pathname===url.pathname?'page':'location')
-    else a.removeAttribute('aria-current')
-  }
-  locate()
-}
-function toggleLabel(){
-  spark.disabled=current?.url.pathname!=='/'
-  spark.classList.toggle('paused',!spark.disabled&&paused)
-  spark.title=spark.disabled?'':paused?'恢复首页动态':'暂停首页动态'
-  spark.setAttribute('aria-label',spark.title||'首页动态')
-}
-spark.onclick=()=>{
-  const toggle=current.frame.contentDocument.querySelector('#toggle')
-  if(toggle){toggle.click();paused=!paused;toggleLabel()}
-}
-function alignBar(){
-  if(!current)return
-  const w=current.frame.contentWindow
-  header.classList.toggle('solid',w.scrollY>12||!!w.document.querySelector('dialog[open]'))
-}
-function scrollToHash(page,smooth){
-  const w=page.frame.contentWindow
-  const target=w.document.getElementById(decodeURIComponent(page.url.hash.slice(1)))
-  const behavior=smooth&&!reduce.matches?'smooth':'instant'
-  if(target)target.scrollIntoView({behavior})
-  else w.scrollTo({top:0,behavior})
-}
-function routeClick(e){
-  if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
-  const a=e.target.closest('a[href]')
-  if(!a||a.hasAttribute('download')||a.target&&a.target!=='_self')return
-  const url=canonical(a.href)
-  if(!url)return
-  e.preventDefault()
-  visit(url,true)
-}
-function connect(page){
-  const w=page.frame.contentWindow,doc=w.document
-  doc.documentElement.dataset.view=page.url.pathname
-  for(const a of doc.querySelectorAll('a[href^="https://mikelhub.rth1.xyz/works.html"]')){
-    a.href=a.pathname+a.search+a.hash
-  }
-  doc.addEventListener('click',routeClick)
-  w.addEventListener('scroll',()=>{if(page===current)alignBar()},{passive:true})
-  doc.addEventListener('toggle',alignBar,true)
-  if(page.url.pathname==='/'&&doc.querySelector('main').classList.contains('still')!==paused)
-    doc.querySelector('#toggle').click()
-  if(page.url.pathname==='/works'){
-    doc.querySelector('#works-menu').addEventListener('click',e=>{
-      if(reduce.matches||!e.target.closest('button[data-id]')||e.target.closest('.pcb-menu'))return
-      const grid=doc.querySelector('#works-grid')
-      grid.animate([{opacity:.35,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:390,easing:'cubic-bezier(.2,.7,.22,1)'})
-    })
-  }
-}
-function foreground(doc){
-  return doc.querySelector('#identity,.info-content,.works-layout,.diary-shell main,.info-shell main,.intro,body>main:not(:has(#art)),.shell>.content,.project-content')
-}
-function saveUrl(url,push){
-  if(url.href===location.href)return
-  if(push)history.pushState(null,'',url)
-  else history.replaceState(null,'',url)
-}
-function visit(url,push){
-  highlight(url)
-  // Keep both mounted during a dissolve. At most one subsequent destination is buffered.
-  if(entering){queued={url,push};return}
-  if(loading){
-    if(url.href===loading.url.href){loading.push=push;return}
-    loading.frame.remove()
-    loading=null
-  }
-  if(current&&key(current.url)===key(url)){
-    current.url=url
-    saveUrl(url,push)
-    scrollToHash(current,true)
-    return
-  }
-  const wishing=wishesFrame&&key(url)==='/someday'
-  const reuse=wishing||(prepared&&key(url)==='/works')
-  const frame=wishing?wishesFrame:reuse?prepared:document.createElement('iframe')
-  if(wishing)wishesFrame=null;else if(reuse)prepared=null
-  const page={url,frame,push,asset:warm(url)}
-  loading=page
-  frame.inert=true
-  frame.title='正在打开 '+active.textContent
-  const target=new URL(url)
-  target.pathname=target.pathname.replace(/[^/]*$/,name=>'view-'+(name||'index'))
-  if(reuse){
-    delete frame.dataset.preparing
-    if(wishing){
-      delete frame.dataset.standby;frame.style.zIndex='0'
-      frame.contentWindow.dispatchEvent(new Event('show-wishes'))
-    }
-    if(frame.contentDocument?.querySelector(wishing?'#stars':'#works-menu'))show(page)
-    else frame.addEventListener('load',()=>show(page),{once:true})
-    return
-  }
-  frame.src=target.href
-  stage.append(frame)
-  // The scene's own document signals readiness without waiting on remote previews.
-  frame.addEventListener('load',()=>show(page))
-}
-window.addEventListener('message',e=>{
-  if(e.origin===location.origin&&e.data==='mikel-ready'&&loading&&e.source===loading.frame.contentWindow)show(loading)
-})
-async function show(page){
-  if(loading!==page||page.started)return
-  page.started=true
-  connect(page)
-  await Promise.race([page.asset,new Promise(r=>setTimeout(r,1100))])
-  if(loading!==page)return
-  const {frame,url}=page
-  const doc=frame.contentDocument
-  if(url.hash)scrollToHash(page,false)
-  await raf();await raf()
-  if(loading!==page)return
-  const old=current
-  entering=true
-  current=page
-  loading=null
-  saveUrl(url,page.push)
-  frame.title=document.title=doc.title||'Mikel'
-  document.querySelector('#announcement').textContent=frame.title
-  if(old)old.frame.inert=true
-  if(old?.url.pathname==='/'&&url.pathname==='/someday'){
-    old.frame.contentDocument.querySelector('main')?.classList.add('still')
-  }
-  toggleLabel()
-  alignBar()
-  if(old)old.frame.style.zIndex='0'
-  frame.style.zIndex='1'
-  frame.classList.add('live')
-  frame.inert=false
-  if(url.pathname==='/works')doc.querySelector('section iframe')?.contentWindow?.dispatchEvent(new Event('desk-resume'))
-  if(!reduce.matches&&old){
-    const duration=['/works','/someday'].includes(url.pathname)?430:620
-    const easing='cubic-bezier(.37,.04,.21,1)'
-    if(url.pathname!=='/someday')old.frame.animate([{opacity:1},{opacity:.74,offset:.52},{opacity:.18}],{duration,easing,fill:'forwards'})
-    const dissolve=frame.animate([{opacity:0},{opacity:1}],{duration,easing})
-    // Keep text legible: let the outgoing type clear before bringing in the new headings.
-    if(url.pathname!=='/someday')foreground(old.frame.contentDocument)?.animate([{opacity:1},{opacity:0}],
-      {duration:265,easing:'ease-in-out',fill:'forwards'})
-    const title=['/works','/someday'].includes(url.pathname)?null:foreground(doc)
-    if(title){
-      title.animate([{opacity:0},{opacity:1}],{duration:385,delay:155,fill:'backwards',easing:'ease-in-out'})
-      title.animate([{scale:'.977',translate:'0 14px'},{scale:'1',translate:'0 0'}],
-        {duration:700,delay:80,fill:'backwards',easing:'cubic-bezier(.18,.68,.24,1)',composite:'add'})
-    }
-    await dissolve.finished.catch(()=>{})
-  }
-  old?.frame.remove()
-  entering=false
-  if(url.pathname==='/'){setTimeout(prepareWorks,180);setTimeout(prepareWishes,320)}
-  if(url.pathname!=='/someday'&&!navigator.connection?.saveData)setTimeout(()=>warm(new URL('/someday',location.href)),80)
-  if(prepared&&url.pathname!=='/'){
-    const spare=prepared
-    setTimeout(()=>{if(prepared===spare&&!loading&&!entering&&current?.url.pathname!=='/'){spare.remove();prepared=null}},3500)
-  }
-  if(queued){
-    const next=queued;queued=null
-    visit(next.url,next.push)
-  }
-}
-nav.addEventListener('click',routeClick)
-for(const a of items){
-  const prefetch=()=>{if(!navigator.connection?.saveData)warm(new URL(a.href))}
-  a.addEventListener('pointerenter',prefetch)
-  a.addEventListener('focus',prefetch)
-}
-window.addEventListener('resize',locate)
-window.addEventListener('popstate',()=>visit(canonical(location.href),false))
-history.scrollRestoration='manual'
-const entry=canonical(location.href)
-if(entry)visit(entry,false)
-else location.replace('/')
+<link rel="stylesheet" href="collections.css">
 
-</script>
-</body>
-</html>
+<script defer src="site-return.js"></script>
+<style>
+body{background:radial-gradient(ellipse at 50% 46%,#bc183a,#850123 66%,#610018);min-height:100svh;overflow-x:hidden}
+main{overflow:clip;text-align:center;padding:2vh 0 80px}
+h1{font-size:clamp(70px,min(13vh,12vw),174px)}
+.reel{position:relative;height:clamp(280px,49vh,610px);margin:4vh 0 5vh;touch-action:pan-y}
+.shot{position:absolute;left:50%;top:50%;height:94%;aspect-ratio:3/4;padding:0;translate:-50% -50%;border-radius:22px;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .5s,opacity .5s}
+.shot :is(img,canvas){display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.shot[data-pos="0"]{z-index:3;cursor:pointer}
+.shot:not([data-pos="0"]){filter:brightness(.8);opacity:.8}
+.shot:hover{filter:none;opacity:1}
+.shot[data-pos="-1"]{transform:translate(-112%,7%) rotate(-6deg) scale(.85);z-index:2}
+.shot[data-pos="1"]{transform:translate(112%,7%) rotate(6deg) scale(.85);z-index:2}
+.shot[data-pos="-2"]{transform:translate(-206%,24%) rotate(-12deg) scale(.72)}
+.shot[data-pos="2"]{transform:translate(206%,24%) rotate(12deg) scale(.72)}
+nav{display:flex;justify-content:center;align-items:center;gap:clamp(12px,4vw,64px);position:relative}
+.glass{width:46px;height:46px;font-size:21px;padding:0}
+#story{display:grid;gap:7px;min-width:190px;font-size:16px;letter-spacing:.04em}
+#story:hover{text-decoration:underline;text-underline-offset:5px}
+#story small{font:italic 18px Georgia;color:#ffd2c4}
+#viewer{padding:0;border:0;background:none;max-width:94vw;max-height:92svh}
+#viewer::backdrop{background:#260013d9;backdrop-filter:blur(14px)}
+#viewer :is(img,canvas){display:block;max-width:93vw;max-height:90svh}
+#viewer button{position:absolute;right:10px;top:10px;background:#34001499;color:white}
+@media(max-width:700px){
+ main{padding-top:6vh}
+ h1{font-size:17vw}
+ .reel{height:min(82vw,46svh);margin:7vh 0 5vh}
+ .shot[data-pos="-1"]{transform:translate(-92%,6%) rotate(-7deg) scale(.8)}
+ .shot[data-pos="1"]{transform:translate(92%,6%) rotate(7deg) scale(.8)}
+ #story{min-width:155px;font-size:14px}
+}
+
+.shot{perspective:1250px}
+.flip,.paper{position:absolute;inset:0;border-radius:inherit}
+.flip{display:block;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.22,.66,.3,1)}
+.turned .flip,.paper{transform:rotateY(180deg)}
+.shot :is(img,canvas),.paper{backface-visibility:hidden}
+.paper{display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:18px;padding:10%;background:linear-gradient(145deg,#fff8e8,#f6dfcd);color:#711c32;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(15px,1.25vw,20px);line-height:1.9}
+.paper i{font:24px Georgia;color:#b45059}
+.paper em{font:italic 24px Georgia}
+#story{max-width:42vw;overflow-wrap:anywhere}
+#story:not([href]){text-decoration:none}
+.extras{display:flex;justify-content:center;align-items:center;gap:15px;font-size:13px;margin:24px auto 0;color:#ffccd0;flex-wrap:wrap}
+.extras button{padding:6px 10px;border-radius:16px;background:#ffffff16;color:#fff4ee}
+#number{font:italic 15px Georgia;white-space:pre}
+@media(max-width:700px){
+ .shot{border-radius:16px}
+ main{padding-top:4vh}
+ .extras{gap:9px;width:85%;margin-top:22px}
+ .paper{font-size:15px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .shot[data-pos="0"]{transform:perspective(1050px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s ease-out}
+ .shot[data-pos="0"]:hover{transition-duration:.18s}
+ .flip:after,.paper:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;backface-visibility:hidden;background:linear-gradient(115deg,transparent 30%,#fff5 48%,transparent 66%);background-size:360% 100%;background-position:100% 0;transition:background-position .72s ease}
+ .turned .flip:after,.turned .paper:after{background-position:0 0}
+ .shot[data-pos="0"] .flip{animation:focus-photo .72s ease-out}
+ @keyframes focus-photo{from{translate:0 7px}to{translate:0 0}}
+}
+.shot{background:transparent;-webkit-tap-highlight-color:transparent}
+.flip{box-shadow:0 25px 32px -10px #300012a8}
+.shot[data-pos="0"] .flip{box-shadow:0 30px 37px -10px #26000fd6,0 0 0 4px #ffefda}
+.shot:focus-visible{outline:none}
+.shot:focus-visible .flip{outline:2px solid white;outline-offset:9px}
+body{isolation:isolate}
+.starlight{position:fixed;filter:blur(.85px);inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.starlight i{position:absolute;width:var(--size);height:var(--size);background:#ffe7c8;border-radius:50%;box-shadow:0 0 6px #ffcc98;opacity:.55}
+.starlight .spark{height:calc(var(--size)*1.4);clip-path:polygon(50% 0,59% 39%,100% 50%,59% 61%,50% 100%,41% 61%,0 50%,41% 39%)}
+@media(prefers-reduced-motion:no-preference){
+ .starlight i{animation:twinkle var(--period) var(--delay) ease-in-out infinite}
+ @keyframes twinkle{
+   0%,100%{opacity:.17;scale:.65}
+   21%{opacity:var(--peak);scale:var(--flare)}
+   46%{opacity:.32;scale:.8}
+   61%{opacity:.56;scale:1.04}
+   85%{opacity:.12;scale:.55}
+ }
+}
+
+#remove-photo{color:#ffd2c7;justify-self:center;padding:10px 18px;border-radius:24px}
+#remove-photo:hover{background:#fff1}
+main [hidden]{display:none!important}
+.reel:empty{height:14vh}
+.drop-area{position:relative;display:grid;justify-items:center;gap:8px;padding:16px 8px;border:1px dashed #ffd9c982;border-radius:16px;background:#fff1;cursor:pointer;transition:background .2s}
+.editor .drop-area input{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer}
+.drop-area [hidden]{display:none}
+.drop-area img{max-width:100%;max-height:min(15vh,128px);border-radius:9px}
+.drop-area:hover,.drop-area:focus-within,.photo-drag .drop-area{background:#fff2;border-color:#ffe3cd}
+.drop-area:focus-within{outline:2px solid #ffe3cd;outline-offset:3px}
+body.photo-drag::after{content:'松开即可添加照片';position:fixed;inset:4vmin;z-index:9999;display:grid;place-items:center;background:#61001edb;color:#fff5ec;border:2px dashed #ffdbcb;border-radius:28px;font-size:22px;pointer-events:none}
+#viewer [hidden]{display:none}
+.shot[aria-busy]::before,.shot[data-retry]::before{position:absolute;inset:0;display:grid;place-items:center;content:'正在加载照片…';color:#fff1dc}
+.shot[data-retry]::before{content:attr(data-retry)}
+</style>
+<link rel="stylesheet" href="edition.css"><script defer src="ornaments.js"></script><link rel="stylesheet" href="journey.css"><script defer src="journey.js"></script><link rel="stylesheet" href="motion.css"><script defer src="light.js"></script><script src="blend.js"></script></head>
+<body data-page="fragments" class="info-shell"><div class="starlight" aria-hidden="true"></div>
+<header><a href="index.html"><span aria-hidden="true">←</span> Back home</a><a href="index.html">✳ Mikel</a></header>
+<main>
+<h1>Fragments<span>.</span></h1>
+<div class="reel" aria-label="照片"></div>
+<nav aria-label="切换照片">
+<button class="glass" id="prev" aria-label="上一张">←</button>
+<a id="story" aria-live="polite"><small></small><span></span></a>
+<button class="glass" id="next" aria-label="下一张">→</button>
+</nav>
+<div class="extras"><span id="number"></span><span id="tip"></span><button id="zoom">放大 ↗</button><button id="upload" hidden>＋ 上传照片</button><button id="edit" hidden>编辑照片</button></div>
+</main>
+<dialog id="viewer" aria-label="照片大图"><canvas role="img" hidden></canvas><img alt=""><button class="glass" aria-label="关闭">×</button></dialog>
+<script src="collection-data.js"></script><script src="collections.js"></script><script src="fragments.js"></script></body></html>
+
+

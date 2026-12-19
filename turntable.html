@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html,body,.stage,canvas{width:100%;height:100%;margin:0;display:block;overflow:hidden}body{background:transparent}.stage{filter:drop-shadow(-3px 5px 4px #20223b28)}#loading{position:absolute;inset:0;display:grid;place-items:center;font:13px Arial;color:#4d4d57}</style>
+</head><body class="preview"><div class="stage" id="stage"><span id="loading">加载模型…</span></div>
+<script src="pcb/three.min.js"></script>
+<script>
+(async()=>{
+ const type=new URLSearchParams(location.search).get('preview')
+ const assets={light:['assets/pcb/light-art.js'],tree:['assets/pcb/tree-textures.js','assets/pcb/tree-relief.js'],tjcu:['assets/pcb/tjcu-textures.js'],rabbit:[]}
+ if(!Object.hasOwn(assets,type))return
+ document.body.dataset.board=type
+ function loadScript(src){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=reject;document.body.append(s)})}
+ await Promise.all(assets[type].map(loadScript))
+ if(type==='rabbit'){
+  const base=document.createElement('base');base.href='rabbit/';document.head.append(base)
+  await loadScript('design.js')
+ }else{
+  await loadScript('pcb/pcb.js')
+  if(!document.querySelector('canvas'))throw Error()
+  document.querySelector('#loading').remove()
+ }
+})().catch(()=>document.querySelector('#loading').textContent='模型未加载，点击查看详情')
+</script></body></html>

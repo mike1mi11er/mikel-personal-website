@@ -5,5 +5,5 @@ async function load(){try{const response=await fetch('/api/diary');if(!response.
 $('previous').onclick=()=>{if(page>0){page--;draw()}};$('next').onclick=()=>{if(page<entries.length-1){page++;draw()}};
 $('write').onclick=()=>{$('form-status').textContent='';$('entry-input-date').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);$('editor-dialog').showModal()};$('close-dialog').onclick=()=>$('editor-dialog').close();
 $('editor').onsubmit=async e=>{e.preventDefault();$('form-status').textContent='正在保存…';try{const response=await fetch('/api/diary',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('password').value,title:$('entry-input-title').value,date:$('entry-input-date').value,body:$('entry-input-body').value})});if(!response.ok){$('form-status').textContent=response.status===401?'密码不正确，请重试。':response.status===429?'尝试次数过多，请 15 分钟后再试。':'保存失败，请检查日记服务。';return}$('editor').reset();$('editor-dialog').close();page=0;await load()}catch{$('form-status').textContent='无法连接日记服务，请稍后重试。'}};
-draw();load();
+draw();if(window.name!=="mikel-warm"||window===top)load();
 

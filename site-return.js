@@ -1,8 +1,7 @@
 (() => {
   if (self !== top) return;
   const root = new URL('.', document.currentScript.src);
-  const raw = decodeURIComponent(location.pathname.slice(root.pathname.length));
-  const path = !raw || raw.endsWith("/") ? raw+"index.html" : raw.includes(".") ? raw : raw+".html";
+  const path = decodeURIComponent(location.pathname.slice(root.pathname.length));
   const home = !path || path === 'index.html';
   function mount() {
     const parents = {
@@ -25,8 +24,8 @@
     const shadow = host.attachShadow({mode:'open'});
     shadow.innerHTML = `<style>
       :host{all:initial;position:fixed;z-index:9999;bottom:max(18px,env(safe-area-inset-bottom));left:max(18px,env(safe-area-inset-left))}
-      a,button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid #fff5;color:#fff;background:#68001e94;backdrop-filter:blur(14px);box-shadow:0 4px 18px #34001029;cursor:pointer;transition:background .2s}
-      :is(a,button):hover{background:#92002d}
+      a,button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:0;border:1px solid #fff5;color:#fff;background:#191a16;backdrop-filter:blur(14px);box-shadow:0 4px 18px #34001029;cursor:pointer;transition:background .2s}
+      :is(a,button):hover{background:#ed5022}
       :focus-visible{outline:2px solid white;outline-offset:3px}
       button:disabled{opacity:.42;cursor:default}
       @media(max-width:700px){:host{left:8px;bottom:max(10px,env(safe-area-inset-bottom))}}
@@ -44,4 +43,3 @@
   }
   document.addEventListener('DOMContentLoaded',mount,{once:true});
 })();
-

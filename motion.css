@@ -1,0 +1,52 @@
+::view-transition-group(root){animation-duration:.68s}
+::view-transition-old(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:cross .68s cubic-bezier(.32,0,.32,1) both;mix-blend-mode:normal}
+@keyframes cross{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-new(*),::view-transition-old(*){animation:none!important}}
+/* Long, compositor-only movements keep the wall alive without animating layout. */
+body:not(.preview):after{
+ content:"";position:fixed;pointer-events:none;inset:-9%;z-index:1001;
+ background:radial-gradient(ellipse 24% 30% at 90% 22%,#fff0bc39,transparent 87%),
+ radial-gradient(ellipse 27% 34% at 12% 80%,#7c97fb29,transparent 86%),
+ linear-gradient(131deg,transparent 25%,#ffeed01e 32%,transparent 41%,transparent 63%,#ffebbf22 67%,transparent 71%);
+ animation:windowlight 13s ease-in-out infinite alternate;
+}
+@keyframes windowlight{0%{transform:translate3d(-6%,3%,0);opacity:.4}55%{opacity:1}100%{transform:translate3d(6%,-5%,0);opacity:.65}}
+.dust-field{position:fixed;pointer-events:none;inset:0;overflow:hidden;z-index:1002}
+.dust-field i{position:absolute;width:var(--size);height:var(--size);border-radius:50%;background:#fff7ce;box-shadow:0 0 5px 1px #fffadd80;animation:drift var(--cycle) ease-in-out var(--start) infinite}
+@keyframes drift{0%{opacity:0;transform:translate3d(0,6vh,0)}32%{opacity:.8}60%{opacity:.38;transform:translate3d(2vw,-4vh,0)}100%{opacity:0;transform:translate3d(-1vw,-12vh,0)}}
+@media(prefers-reduced-motion:reduce){body:after,.dust-field{display:none!important}}
+html body:not(.preview) :is(.project-content,.book,.info-content,.intro,.print,.stage,.mini-stage,.instant,.stack img,.shot,.shot .flip,.shot .paper,.shot img,.shot canvas,.film,.film img,dialog,.drop-area,.photo,figure,figure img,.beyond-item,.viewer-full img,.tools button,.stage canvas,.shell iframe,.mini-stage iframe,.lab iframe,.toolkit-wrap,.left,.right,.face,.reverse,.window span,.info-nav a,.keys,.keys button,.key,.wish input,.wish,.intro-copy,.project-gallery figure,.project-gallery img,article section,.paper img,.editor,.editor input,.editor textarea,.manage button,.tabs a,.model-links a,.focus-view,.project-link,.glass,.extras button,.film button,.print iframe,.print img,.work-visual,.project-credits,.notice,aside:not(.works-sidebar),form button,form input,form textarea){border-radius:16px!important}
+html body:not(.preview) :is(.print img,.print iframe,.film img,.film button,.info-nav a,form input,form textarea,.keys button,.window span,.instant img,.info-portrait,.wish input,.project-credits){border-radius:9px!important}
+html body[data-page=album] .info-nav a{border-radius:0 14px 14px 0!important}
+html body[data-page=album] .info-nav a:before{border-radius:5px 0 0 5px}
+html body[data-page=album] .left{border-radius:16px 5px 5px 16px!important}
+html body[data-page=album] .right{border-radius:5px 16px 16px 5px!important}
+html body[data-page=album] .corner{border-bottom-right-radius:15px}
+html body[data-page=album] .instant:before,html body .stack:before{border-radius:6px}
+html body[data-page=album] .info-content{border-radius:23px!important}
+html body .exhibit .print:before{border-radius:4px}
+html body .house .window span{border-radius:12px!important}
+html body[data-page=fragments] .shot :is(img,canvas){border-radius:20px!important}
+html body[data-page=fragments] .shot .flip{overflow:visible}
+html body[data-page=fragments] .film{border-radius:12px!important}
+html body[data-page=someday] main .intro{border-radius:24px!important}
+html body[data-page=someday] .wish{padding-inline:8px!important;border-top:none;box-shadow:0 1px #473c321c}
+html body[data-page^=age] article section{border-radius:22px!important}
+html body[data-page^=age] article figure img{border-radius:10px!important}
+html body[data-page=project] .project-content{border-radius:30px!important}
+html body .shell .focus-view{padding:10px 17px;background:#fff8e79c;border:none;box-shadow:-3px 5px 12px #28253e24}
+html body .shell .tabs a,html body .shell .model-links a{background:#fff9ea70!important;border-radius:16px!important}
+html body .shell .tabs a.active,html body .shell .tabs a[aria-current=page],html body .shell .model-links a.active,html body .shell .model-links a[aria-current=page]{background:#232132!important;color:#fff!important}
+@media(max-width:800px){
+html body[data-page=album] .info-nav a{border-radius:11px 11px 0 0!important}
+html body[data-page=album] .left{border-radius:16px 16px 5px 5px!important}
+html body[data-page=album] .right{border-radius:5px 5px 16px 16px!important}
+html body .house .window span{border-radius:7px!important}
+}
+.in-flight .dust-field,.in-flight body:not(.preview):after{visibility:hidden}
+.in-flight *,.in-flight *:before,.in-flight *:after{animation-play-state:paused!important}
+.in-flight .volume,.in-flight .house{transition:none!important}
+::view-transition-old(root),::view-transition-new(root){will-change:opacity;backface-visibility:hidden}
+@media(prefers-reduced-motion:no-preference){.dust-field{animation:reveal-light 1.2s ease-in both}}
+@keyframes reveal-light{from{opacity:0}to{opacity:1}}

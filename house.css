@@ -1,0 +1,32 @@
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:#b7bad7 url(wall.png) center/cover fixed;color:#191a28;font:17px Arial,sans-serif;display:flex;flex-direction:column;transition:color .8s;overflow-x:clip}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(#141836eb,#433861cf);opacity:0;transition:opacity 1s;z-index:-1}
+.dark{color:#fff4d5}.dark:before{opacity:1}
+header,footer{display:flex;align-items:center;justify-content:space-between;padding:3vh 4vw}
+h1{font:italic clamp(32px,4.6vw,70px)/1 Georgia;margin:0;letter-spacing:-.05em}
+a,button{font:inherit;text-decoration:none;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+header button,header a{width:105px}header button{text-align:right}
+main{margin:auto;text-align:center}
+.house{width:min(93vw,108svh,1190px);position:relative;transition:transform .65s ease-out;isolation:isolate;margin:auto}
+.house img{width:100%;display:block;filter:drop-shadow(-26px 32px 12px #24213f57);transition:filter .9s}
+.dark img{filter:brightness(.59) saturate(.8) drop-shadow(-15px 23px 16px #09081ecc)}
+.window{position:absolute;top:31.8%;height:18.2%;width:8%;translate:-50%;display:grid;place-items:center;isolation:isolate}
+.window:before{content:'';position:absolute;inset:0;border-radius:52% 52% 3% 3%/24% 24% 3% 3%;background:linear-gradient(90deg,transparent 46%,#55331b 47% 52%,transparent 53%),linear-gradient(transparent 31%,#59341a 32% 35%,transparent 36% 66%,#755431 67% 69%,transparent 70%),radial-gradient(#fffccb,#ffac43);box-shadow:0 0 24px 5px #ffa83f92;opacity:0;transition:opacity .46s}
+.window.on:before,.window:hover:before{opacity:.93}
+.window span{position:absolute;top:45%;display:block;white-space:nowrap;min-width:100%;padding:4% 8%;font:clamp(17px,2.5vw,38px) Georgia;color:#fff5cf;background:#203836;border:2px ridge #b49050;box-shadow:1px 5px 5px #16090070;transition:transform .35s,background .35s}
+.window.on span{transform:translateY(28%) rotate(-4deg);background:#883829}
+small{font: .48em serif;margin-left:3px}
+.door{position:absolute;left:46%;top:65%;width:8%;height:25%;border-radius:40% 40% 0 0}
+.door:hover,.dark .door{box-shadow:0 0 22px #ffd57877,inset 0 0 15px #ffd57855}
+#guide{font-size:15px;letter-spacing:.12em;margin:5vh 0 0}
+footer{justify-content:center;gap:32px;font-size:21px}#enter{font:20px Georgia}
+dialog{width:min(360px,88vw);padding:37px;border:none;color:#363043;background:repeating-linear-gradient(transparent 0 30px,#64699722 31px),#fff8e7;box-shadow:-14px 17px 35px #19152755;rotate:-4deg}
+dialog::backdrop{background:#28264366}dialog button{float:right;font-size:26px}dialog strong,dialog i{font:italic 29px Georgia}dialog p{white-space:pre-line;line-height:1.85}dialog i{float:right}
+@media(max-width:700px){header{font-size:13px;padding-top:5vh}header a,header button{width:78px}.house{width:117vw;margin-left:-8.5vw}main{width:100%;margin-block:auto}.window{width:10%}.window:before{inset:0 10%}.window span{padding:7% 3%}#guide{margin-top:8vh;font-size:14px}footer{padding-bottom:7vh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body{isolation:isolate}
+header a,header button{white-space:nowrap;width:125px}
+body:before{background:radial-gradient(ellipse at 52% 80%,#633e5380,transparent 66%),linear-gradient(#0d1634f5,#322c51ed)}
+.dark .window:not(.on):before{opacity:.19}
+.dark .window.on:before{box-shadow:0 0 38px 13px #ffb54799}
+@media(max-width:700px){main{overflow:clip;padding-block:30px}header a,header button{width:93px}.house{max-width:none}header{padding-inline:3vw}}

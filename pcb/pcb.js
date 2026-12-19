@@ -6,17 +6,20 @@
     tjcu: {description:'A swan card made for Tianjin University of Commerce.', index:'03', width:3.45, height:2.145, front:'tjcu-front.png', back:'tjcu-back.png'}
   };
   const name = document.body.dataset.board, board = boards[name];
+  const preview=document.body.classList.contains('preview');
+  if(!preview){
   document.title = name + ' — Mikel';
   document.querySelector('h1').textContent = name;
   document.querySelector('.description').textContent = board.description;
   document.querySelector('.stage-index').textContent = board.index + ' / 03';
   document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('active', a.dataset.board === name));
 
+  }
   const stage = document.querySelector('.stage');
   let renderer;
   try { renderer = new THREE.WebGLRenderer({alpha:true, antialias:true, powerPreference:'high-performance'}); }
   catch (_) { stage.classList.add('webgl-error'); stage.setAttribute('aria-label','This browser could not display the 3D model.'); return; }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(preview?Math.max(1.5,window.devicePixelRatio):window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NoToneMapping;
   renderer.toneMappingExposure = 1;
@@ -27,7 +30,7 @@
   scene.add(new THREE.HemisphereLight(0xffffff,0xffffff,.2));
   function light(color, intensity, x,y,z) { const l=new THREE.DirectionalLight(color,intensity); l.position.set(x,y,z); scene.add(l); }
   light(0xffffff,.25,-4,5,5); light(0xffffff,.25,4,3,-5);
-  let pendingMaps=0;const object = new THREE.Group(); scene.add(object); object.rotation.x = -.12;
+  const object = new THREE.Group(); scene.add(object); object.rotation.x = -.12;
 
   // Fine, low-contrast surface grain: it changes the normal, not the artwork.
   const grainSize=128, pixels=new Uint8Array(grainSize*grainSize*4); let seed=764239;
@@ -96,7 +99,7 @@
     boardBody(w,h,d,name==='tree'?0x092751:0x102f40,undefined,bevel);
     const loader=new THREE.TextureLoader();
     function face(file, back) {
-      pendingMaps++;const tex=loader.load(window.PCB_TEXTURES[file],()=>pendingMaps--);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+      const tex=loader.load(window.PCB_TEXTURES[file]);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
       if(name==='tree' && back){tex.wrapS=THREE.RepeatWrapping;tex.repeat.x=-1;tex.offset.x=1;}
       const mat=matte({map:tex});
       const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w-.035,h-.035),mat);
@@ -123,45 +126,20 @@
       const back=new THREE.Mesh(geometry,material);back.scale.z=-1;back.position.z=-surface;object.add(back);
     }
   }
-  function resize(){ const {width,height}=stage.getBoundingClientRect(); if(!width||!height)return; renderer.setSize(width,height,false); camera.aspect=width/height; camera.position.z=camera.aspect<.85?12:(name==='light'?10.2:9.4); camera.updateProjectionMatrix(); }
+  function resize(){ const {width,height}=stage.getBoundingClientRect(); if(!width||!height)return; renderer.setSize(width,height,false); camera.aspect=width/height; camera.position.z=camera.aspect<.85?12:(name==='light'?10.2:9.4); if(preview){
+    const span=name==='light'?4.72:Math.max(board.height+.9,(board.width+.85)/camera.aspect)
+    camera.position.z=span/(2*Math.tan(camera.fov*Math.PI/360))+.33
+    if(name==='light')object.position.y=-.79
+  }
+  camera.updateProjectionMatrix(); }
   new ResizeObserver(resize).observe(stage); resize();
-  let fitted,cam;
-function renderDesk(){
- if(!location.search.includes('desk'))return renderer.render(scene,camera)
- const root=object
- root.rotation.x=0
- if(!root.children.length)return
- if(!fitted){
- const spin=root.rotation.y;root.rotation.y=0
- root.updateMatrixWorld(true)
- let r=0,low=Infinity,high=-Infinity
- const v=new THREE.Vector3()
- root.traverse(m=>{const p=m.geometry?.attributes.position;if(!p)return
- for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m.matrixWorld);const h=v.y;r=Math.max(r,Math.hypot(v.x,v.z));low=Math.min(low,h);high=Math.max(high,h)}})
- root.rotation.y=spin
- if(!r)return
- fitted={r,low,high}
- }
- const {r,low,high}=fitted
- const diameter=Math.max(2*r/.565,(high-low)/.51)
- const tilt=parent.innerWidth<=780?.145:.17
- const offset=low*Math.cos(tilt)+diameter*.22
- cam??=new THREE.OrthographicCamera(-diameter/2,diameter/2,diameter/2+offset,-diameter/2+offset,.001,diameter*8)
- cam.position.set(0,Math.sin(tilt),Math.cos(tilt))
- cam.position.multiplyScalar(diameter*3);cam.lookAt(0,0,0);renderer.render(scene,cam);if(!pendingMaps && !document.documentElement.dataset.drawn)document.documentElement.dataset.drawn='yes';
-}
-let dragX=null,until=0;
-if(location.search.includes('desk')){
-stage.style.touchAction='none';stage.style.cursor='grab';
-stage.onpointerdown=e=>{dragX=e.clientX;stage.setPointerCapture(e.pointerId);stage.style.cursor='grabbing'};
-stage.onpointermove=e=>{if(dragX!==null){object.rotation.y+=(e.clientX-dragX)*.014;dragX=e.clientX}}
-stage.onlostpointercapture=()=>{dragX=null;until=performance.now()+900;stage.style.cursor='grab'}
-}
-const reduced=window.matchMedia('(prefers-reduced-motion: reduce)'); let last=performance.now();
-  function animate(now){ const dt=Math.min((now-last)/1000,.1);last=now; if(dragX===null&&now>until&&!reduced.matches)object.rotation.y-=dt*.22; renderDesk();requestAnimationFrame(animate); }
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)'); let last=performance.now();
+  if(preview)object.rotation.y={light:-.15,tree:.34,tjcu:Math.PI+.14}[name]
+  let pause=0
+  window.rotatePreview=(dx,dy)=>{object.rotation.y+=dx;object.rotation.x=Math.max(-.42,Math.min(.42,object.rotation.x+dy));pause=performance.now()+1200}
+  let visible=true,drawn=0; if(preview)new IntersectionObserver(([entry])=>visible=entry.isIntersecting).observe(stage);
+  function animate(now){ if(preview&&(!visible||now-drawn<30)){requestAnimationFrame(animate);return}drawn=now; const dt=Math.min((now-last)/1000,.1);last=now; if(!reduced.matches&&now>pause)object.rotation.y-=dt*(preview ? {light:.5,tree:.4,tjcu:.45}[name] : .22); renderer.render(scene,camera);requestAnimationFrame(animate); }
   requestAnimationFrame(animate);
 })();
-
-
 
 
