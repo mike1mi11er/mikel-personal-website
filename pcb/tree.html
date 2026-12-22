@@ -1,3 +1,25 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#8c0024"><link rel="stylesheet" href="/pcb/pcb.css"><title>light — Mikel</title><link rel="stylesheet" href="/transitions.css"><script defer src="/transitions.js"></script></head><body data-board="tree"><main class="shell"><header class="top"><a class="back" href="../works.html?category=pcb"><span>←</span>Back to PCB</a><div class="mark">MIKEL / SELECTED WORKS</div></header><section class="content"><div class="copy"><div class="eyebrow">PCB COLLECTION</div><h1></h1><p class="description"></p><nav class="tabs" aria-label="PCB works"><a data-board="light" href="light.html">light</a><a data-board="tree" href="tree.html">tree</a><a data-board="tjcu" href="tjcu.html">tjcu</a></nav></div><div class="stage" role="img" aria-label="A slowly rotating view of the PCB, showing both sides"><span class="stage-label">A CLOSER LOOK</span><span class="stage-index"></span></div></section></main><script src="https://registry.npmmirror.com/three/0.128.0/files/build/three.min.js" referrerpolicy="no-referrer"></script><script src="/assets/pcb/tree-textures.js"></script><script src="/assets/pcb/tree-relief.js"></script><script src="/pcb/pcb.js"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#8c0024"><link rel="stylesheet" href="/pcb/pcb.css"><title>light — Mikel</title><style>@view-transition { navigation: auto; }
+@keyframes content-arrive {
+  from { opacity: 0; transform: translate3d(0, 12px, 0) scale(.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+/* Keep the background in place and animate only the foreground content. */
+.page > .top, .page > .conversation, .page > .portrait,
+.works-layout > *, .info-shell > *, .diary-shell > *,
+.project-shell > * { animation: content-arrive .55s cubic-bezier(.16, 1, .3, 1) both; }
+.page > .portrait { animation-delay: .04s; }
+@keyframes dialog-enter { from { opacity: 0; transform: translate3d(0, 7px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+.current.dialog-enter { animation: dialog-enter .36s ease-out both; }
+::view-transition-old(root) { animation: .22s ease-out both fade-away; }
+::view-transition-new(root) { animation: .45s ease-out both fade-in; }
+@keyframes fade-away { to { opacity: 0; } }
+@keyframes fade-in { from { opacity: 0; } }
+@media(prefers-reduced-motion:reduce) {
+  .page > .top, .page > .conversation, .page > .portrait,
+  .works-layout > *, .info-shell > *, .diary-shell > *,
+  .project-shell > *, .current.dialog-enter { animation: none !important; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+</style><script defer src="/transitions.js"></script></head><body data-board="tree"><main class="shell"><header class="top"><a class="back" href="../works.html?category=pcb"><span>←</span>Back to PCB</a><div class="mark">MIKEL / SELECTED WORKS</div></header><section class="content"><div class="copy"><div class="eyebrow">PCB COLLECTION</div><h1></h1><p class="description"></p><nav class="tabs" aria-label="PCB works"><a data-board="light" href="light.html">light</a><a data-board="tree" href="tree.html">tree</a><a data-board="tjcu" href="tjcu.html">tjcu</a></nav></div><div class="stage" role="img" aria-label="A slowly rotating view of the PCB, showing both sides"><span class="stage-label">A CLOSER LOOK</span><span class="stage-index"></span></div></section></main><script src="https://registry.npmmirror.com/three/0.128.0/files/build/three.min.js" referrerpolicy="no-referrer"></script><script src="/assets/pcb/tree-textures.js"></script><script src="/assets/pcb/tree-relief.js"></script><script src="/pcb/pcb.js"></script></body></html>
 
 
