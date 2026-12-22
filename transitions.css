@@ -1,0 +1,22 @@
+@view-transition { navigation: auto; }
+@keyframes content-arrive {
+  from { opacity: 0; transform: translate3d(0, 12px, 0) scale(.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+/* Keep the background in place and animate only the foreground content. */
+.page > .top, .page > .conversation, .page > .portrait,
+.works-layout > *, .info-shell > *, .diary-shell > *,
+.project-shell > * { animation: content-arrive .55s cubic-bezier(.16, 1, .3, 1) both; }
+.page > .portrait { animation-delay: .04s; }
+@keyframes dialog-enter { from { opacity: 0; transform: translate3d(0, 7px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+.current.dialog-enter { animation: dialog-enter .36s ease-out both; }
+::view-transition-old(root) { animation: .22s ease-out both fade-away; }
+::view-transition-new(root) { animation: .45s ease-out both fade-in; }
+@keyframes fade-away { to { opacity: 0; } }
+@keyframes fade-in { from { opacity: 0; } }
+@media(prefers-reduced-motion:reduce) {
+  .page > .top, .page > .conversation, .page > .portrait,
+  .works-layout > *, .info-shell > *, .diary-shell > *,
+  .project-shell > *, .current.dialog-enter { animation: none !important; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
