@@ -1,7 +1,8 @@
 (() => {
   if (self !== top) return;
   const root = new URL('/', location.href);
-  const path = decodeURIComponent(location.pathname.slice(root.pathname.length));
+  const raw = decodeURIComponent(location.pathname.slice(root.pathname.length));
+  const path = raw.endsWith('/') ? raw + 'index.html' : /\.html$/.test(raw) ? raw : raw + '.html';
   const home = !path || path === 'index.html';
   function mount() {
     if (document.getElementById('site-return')) return;
