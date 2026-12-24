@@ -20,11 +20,11 @@ function showCategory(id) {
   }
   visible.forEach(work => {
     const card = document.createElement(work.url && !work.embed ? 'a' : 'article'); card.className = 'work-card';
-    if (work.url && !work.embed) card.href = work.url;
+    if (work.url && !work.embed) card.href = work.url.replace('micro/index.html','micro/').replace('.html','');
     const visual = document.createElement('div'); visual.className = 'work-visual'; if (work.url === 'project.html?id=research') visual.hidden = true;
-    if (work.preview) { const frame=document.createElement('iframe'); frame.src=work.preview; frame.title=work.title+'模型预览'; frame.loading='lazy'; frame.setAttribute('tabindex','-1'); frame.setAttribute('aria-hidden','true'); frame.style.cssText='width:100%;height:100%;border:0;pointer-events:none;display:block'; visual.append(frame); }
+    if (work.preview) { const frame=document.createElement('iframe'); frame.src=work.preview.replace('.html',''); frame.title=work.title+'模型预览'; frame.loading='lazy'; frame.setAttribute('tabindex','-1'); frame.setAttribute('aria-hidden','true'); frame.style.cssText='width:100%;height:100%;border:0;pointer-events:none;display:block'; visual.append(frame); }
     else if (work.embed) { const frame = document.createElement('iframe'); frame.src = work.embed; frame.title = work.title + '互动场景'; frame.loading = 'lazy'; visual.classList.add('embedded-visual'); visual.append(frame); }
-    else if (work.image) { const image = document.createElement('img'); if (work.image.startsWith("https://")) image.src = work.image; else if (typeof setAssetImage === "function") setAssetImage(image, work.image); else image.src = work.image; image.alt = work.title; if (work.type === 'portrait') visual.classList.add('portrait-visual'); visual.append(image); }
+    else if (work.image) { const image = document.createElement('img'); image.loading='lazy'; image.decoding='async'; if (work.image.startsWith("https://")) image.src = work.image; else if (typeof setAssetImage === "function") setAssetImage(image, work.image); else image.src = work.image; image.alt = work.title; if (work.type === 'portrait') visual.classList.add('portrait-visual'); visual.append(image); }
     else { const mark = document.createElement('span'); mark.textContent = '✳'; visual.append(mark); }
     const info = document.createElement('div'); info.className = 'work-info';
     const title = document.createElement('h3'); title.textContent = work.title;
@@ -40,7 +40,7 @@ categories.forEach(category => {
     const group = document.createElement('div'); group.className = 'pcb-menu';
     const children = document.createElement('div'); children.className = 'pcb-submenu'; children.id = category.id + '-submenu'; group.dataset.category = category.id;
     button.setAttribute('aria-expanded', 'false'); button.setAttribute('aria-controls', children.id);
-    works.filter(work => work.category === category.id).forEach(work => { const link=document.createElement('a'); link.href=work.url; link.textContent=work.title; children.append(link); });
+    works.filter(work => work.category === category.id).forEach(work => { const link=document.createElement('a'); link.href=work.url.replace(".html",""); link.textContent=work.title; children.append(link); });
     const updateExpanded = () => button.setAttribute('aria-expanded', String(group.classList.contains('is-open') || (window.matchMedia('(hover: hover)').matches && group.matches(':hover'))));
     button.addEventListener('click', () => { group.classList.toggle('is-open'); updateExpanded(); });
     group.addEventListener('mouseenter', updateExpanded);
@@ -49,7 +49,7 @@ categories.forEach(category => {
     group.append(button, children); menu.append(group);
   } else { button.addEventListener('click', () => showCategory(category.id)); menu.append(button); }
 });
-showCategory('digital');
+
 const requestedCategory = new URLSearchParams(location.search).get('category');
 if (requestedCategory && !['pcb','miniature'].includes(requestedCategory) && categories.some(item => item.id === requestedCategory)) showCategory(requestedCategory);
 if (['pcb','miniature'].includes(requestedCategory)) {
@@ -62,4 +62,4 @@ if (['pcb','miniature'].includes(requestedCategory)) {
 
 
 
-if (!requestedCategory) showCategory('design');
+if (!categories.some(item=>item.id===requestedCategory)) showCategory('design');

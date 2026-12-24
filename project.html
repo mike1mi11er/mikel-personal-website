@@ -1,26 +1,390 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#8c0024"><title>Project — Mikel</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/project.css"><style>@view-transition { navigation: auto; }
-@keyframes content-arrive {
-  from { opacity: 0; transform: translate3d(0, 12px, 0) scale(.985); }
-  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#8c0024"><title>Project — Mikel</title><style>*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,"Microsoft YaHei",sans-serif}body{color:#fff;background:#8c0024}.page{position:relative;min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 72% 43%,#ce0037 0%,#ab002c 40%,#72001d 100%)}.top{position:absolute;z-index:5;top:0;left:0;width:100%;display:flex;align-items:center;padding:30px 5.5%;gap:30px;font-size:14px}.top a{color:inherit;text-decoration:none}.brand{font-weight:700;letter-spacing:.02em}.brand span{margin-right:10px;font-size:20px}.top nav{display:flex;gap:38px;margin:auto}.top nav a,.contact{opacity:.88}.top a:hover{opacity:1}.contact{text-decoration:underline!important;text-underline-offset:5px}.portrait{position:absolute;right:0;bottom:0;width:49%;height:100%;transform-origin:65% 90%;animation:breathe 6s ease-in-out infinite;transition:translate .5s ease-out;pointer-events:none}.portrait img{width:100%;height:100%;object-fit:cover;object-position:center bottom;mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 100%);-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 100%)}@keyframes breathe{50%{transform:scale(1.008) translateY(-2px)}}.conversation{position:relative;z-index:2;width:52%;height:100svh;padding:clamp(95px,15vh,150px) 0 35px 5.6%;display:flex;flex-direction:column;justify-content:flex-start}.identity h1{font-size:clamp(58px,7vw,108px);line-height:.9;margin:0;font-weight:700;letter-spacing:-.035em}.identity p{font-size:clamp(23px,2.7vw,40px);margin:15px 0 0}.history{height:clamp(35px,12vh,118px);overflow:hidden;opacity:.23;filter:blur(2px);font-size:clamp(18px,2vw,27px);line-height:1.3;display:flex;align-items:end;mask-image:linear-gradient(transparent,#000)}.current h2{font-size:clamp(27px,3.1vw,49px);font-weight:400;letter-spacing:-.035em;margin:0 0 8px}.current p{font-size:clamp(20px,2.2vw,35px);margin:0}.buttons{display:flex;gap:clamp(9px,1vw,18px);flex-wrap:wrap;margin-top:clamp(22px,5vh,48px);max-width:660px}.buttons button{border:0;background:#fafafa;color:#141414;border-radius:999px;font-size:clamp(14px,1.25vw,20px);padding:14px 22px;min-width:clamp(130px,12vw,196px);cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}.buttons button:last-child{background:#c37888;color:#fff;min-width:0}.buttons button:hover{transform:translateY(-3px);box-shadow:0 8px 22px #51001d55}.buttons button:active{transform:scale(.97)}a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:4px}.feedback{min-height:1.3em;font-size:14px;margin:12px 0 0}.copy-icon{margin-left:10px;font-size:18px}@media(max-width:700px){.page{min-height:100svh;overflow:hidden}.top{position:relative;padding:22px 6%;gap:12px;flex-wrap:wrap}.top nav{order:3;width:100%;justify-content:space-between;gap:8px;margin:8px 0 0;font-size:13px}.contact{margin-left:auto}.portrait{position:relative;order:2;width:100%;height:420px;margin-top:-30px;animation:breathe 6s ease-in-out infinite}.portrait img{object-fit:contain;object-position:center bottom;mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 100%)}.page{display:flex;flex-direction:column}.conversation{order:1;width:100%;height:auto;padding:42px 6% 0}.identity h1{font-size:64px}.identity p{font-size:25px}.history{height:45px}.current h2{font-size:30px}.current p{font-size:21px}.buttons{margin-top:25px;gap:10px}.buttons button{flex:1 1 29%;min-width:100px;padding:12px 13px;font-size:15px}.buttons button:last-child{flex:1 1 100%}.feedback{margin-bottom:0}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* The original portrait remains the fixed body; only a feathered head layer moves. */
+.portrait{animation:none!important;translate:none!important}
+.portrait img{position:absolute;inset:0}
+.portrait .portrait-head{animation:head-idle 6s ease-in-out infinite;transform-origin:50% 70%;mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 100%),linear-gradient(to bottom,#000 0%,#000 61%,transparent 72%);mask-composite:intersect;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 100%),linear-gradient(to bottom,#000 0%,#000 61%,transparent 72%);-webkit-mask-composite:source-in}
+@keyframes head-idle{0%,100%{transform:rotate(0deg)}30%{transform:rotate(-1deg)}65%{transform:rotate(.7deg)}}
+@media(max-width:700px){.portrait .portrait-head{mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 58%,transparent 72%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 58%,transparent 72%);-webkit-mask-composite:source-over;mask-composite:add;transform-origin:50% 70%}}
+@media(prefers-reduced-motion:reduce){.portrait .portrait-head{animation:none}}
+
+/* Works collection */
+.works-page{background:#8c0024}.works-layout{min-height:100svh;display:grid;grid-template-columns:270px 1fr;background:radial-gradient(ellipse at 76% 25%,#ad0634 0%,#8d0025 48%,#74001e 100%)}.works-sidebar{padding:35px 28px 25px 38px;border-right:1px solid #ffffff24;display:flex;flex-direction:column;min-height:100svh}.back-link{display:inline-flex;align-items:center;gap:11px;align-self:flex-start;color:#fff;text-decoration:none;font-size:13px}.back-link span:first-child{display:grid;place-items:center;width:38px;height:38px;border:1px solid #ffffffa8;border-radius:50%;font-size:21px;transition:background .2s,color .2s}.back-link:hover span:first-child{background:#fff;color:#8c0024}.sidebar-heading{margin:70px 0 35px}.sidebar-eyebrow,.section-label,.works-topline,.works-bottom,.sidebar-footer{font-size:10px;letter-spacing:.16em;font-weight:700}.sidebar-eyebrow{color:#f3bbc7}.sidebar-heading h1{font-size:42px;letter-spacing:-.05em;margin:13px 0 10px}.sidebar-heading h1 span,.works-intro h2 span{color:#f2aebe}.sidebar-heading p{font-size:13px;line-height:1.6;color:#f3c6d0;margin:0}.works-menu{display:flex;flex-direction:column;gap:10px}.works-menu button{width:100%;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border:1px solid #ffffff6b;border-radius:999px;background:transparent;color:#fff;text-align:left;font:inherit;font-size:13px;cursor:pointer;transition:background .2s,color .2s}.works-menu button:hover,.works-menu button.active{background:#fff;color:#8c0024;border-color:#fff}.sidebar-footer{display:flex;justify-content:space-between;margin-top:auto;padding-top:60px;color:#e3a7b6}.sidebar-footer span{font-size:18px}.works-content{padding:42px clamp(30px,6vw,100px) 25px;display:flex;flex-direction:column;min-width:0}.works-topline,.works-bottom{display:flex;justify-content:space-between;color:#efb6c4}.works-intro{display:flex;align-items:end;justify-content:space-between;gap:30px;margin:clamp(70px,13vh,140px) 0 38px}.section-label{color:#eeb5c2;margin:0 0 16px}.works-intro h2{font-size:clamp(48px,6vw,88px);line-height:.95;letter-spacing:-.06em;margin:0}.works-intro>p{max-width:250px;line-height:1.6;color:#f2c2ce;font-size:14px;margin:0}.works-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.works-empty{grid-column:1/-1;min-height:330px;border:1px solid #ffffff45;border-radius:6px;background:#ffffff0b;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:35px}.empty-symbol{font-size:49px;color:#f3b0bf;margin-bottom:20px}.works-empty h3{font-size:clamp(24px,3vw,38px);font-weight:400;letter-spacing:-.03em;margin:0}.works-empty p{color:#efbdc9;font-size:14px;margin:13px 0 0}.work-card{color:inherit;text-decoration:none}.work-visual{aspect-ratio:4/3;background:#ffffff18;display:grid;place-items:center;overflow:hidden}.work-visual img{width:100%;height:100%;object-fit:cover}.work-visual span{font-size:52px;color:#efadbd}.work-info{display:flex;justify-content:space-between;gap:20px;align-items:baseline}.work-info h3{font-size:20px}.work-info p{font-size:13px;color:#efbdc9}.works-bottom{border-top:1px solid #ffffff35;margin-top:auto;padding-top:24px}.works-bottom span:last-child{font-size:20px}@media(max-width:700px){.works-layout{display:block}.works-sidebar{min-height:0;padding:24px 6% 0;border:0}.sidebar-heading{margin:35px 0 22px}.sidebar-heading h1{font-size:36px}.works-menu{flex-direction:row;overflow-x:auto;padding-bottom:8px}.works-menu button{width:auto;white-space:nowrap;gap:18px}.sidebar-footer{display:none}.works-content{padding:35px 6% 25px;min-height:60vh}.works-topline span:last-child{display:none}.works-intro{margin:45px 0 28px;display:block}.works-intro>p{margin-top:18px}.works-grid{grid-template-columns:1fr}.works-empty{min-height:270px}.works-bottom{margin-top:50px}}
+
+/* A quieter, glass-like works page. */
+.works-layout{background:radial-gradient(ellipse at 70% 18%,#bd3150 0%,transparent 38%),radial-gradient(ellipse at 88% 86%,#a61439 0%,transparent 42%),linear-gradient(135deg,#78001f,#a4002d 62%,#850023)}
+.works-sidebar{border:0;padding-top:42px}.back-link{gap:0;font-size:0}.back-link span:first-child{width:46px;height:46px;border:0;background:linear-gradient(145deg,#ffffff38,#ffffff0c);box-shadow:inset 0 1px 1px #ffffff55,0 8px 24px #51001624;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font-size:22px}.back-link:hover span:first-child{background:#ffffff55;color:#fff}.sidebar-heading{margin:78px 0 30px}.sidebar-heading h1{font-size:38px;margin:0;letter-spacing:-.04em}.sidebar-heading h1 span{color:inherit}.sidebar-eyebrow,.sidebar-heading p,.sidebar-footer,.works-topline,.section-label,.works-intro>p,.works-bottom{display:none}.works-menu{gap:8px}.works-menu button{border:0;background:transparent;color:#fff9;padding:14px 18px;font-size:14px}.works-menu button span:last-child{display:none}.works-menu button:hover,.works-menu button.active{border:0;background:linear-gradient(135deg,#ffffff46,#ffffff16);color:#fff;box-shadow:inset 0 1px 1px #ffffff52,0 8px 24px #5100161c;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.works-content{justify-content:center;padding-top:55px;padding-bottom:55px}.works-intro{margin:0 0 28px}.works-intro h2{font-size:clamp(42px,5vw,70px);font-weight:500}.works-intro h2 span{color:inherit}.works-grid{gap:24px}.works-empty{min-height:clamp(340px,50vh,540px);border:0;border-radius:36px;background:linear-gradient(135deg,#ffffff2b 0%,#ffffff10 48%,#ffffff1b 100%);box-shadow:inset 0 1px 1px #ffffff5c,inset 0 -1px 1px #ffffff12,0 24px 70px #52001c2e;backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px)}.empty-symbol{display:none}.works-empty h3{font-size:clamp(24px,2.5vw,36px)}.works-empty p{color:#ffffffa8}.work-visual{border-radius:28px;background:linear-gradient(135deg,#ffffff35,#ffffff0e);box-shadow:inset 0 1px 1px #ffffff50;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+@media(max-width:700px){.works-sidebar{padding-top:24px}.sidebar-heading{margin:34px 0 22px}.sidebar-heading h1{font-size:32px}.works-menu button{padding:11px 17px}.works-content{min-height:0;padding-top:45px}.works-intro{margin:0 0 24px}.works-empty{min-height:330px;border-radius:28px}}
+
+/* Keep the portrait at the reference size and animate only the eyelids. */
+@media (min-width:701px){.portrait{width:min(49vw,819px);height:min(100svh,941px)}}
+.portrait{animation:none!important;transform:none!important;translate:none!important}
+.portrait svg.portrait-head{position:absolute;inset:0;width:100%;height:100%;mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 100%);-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 100%)}
+.blink-closed{opacity:0;animation:gentle-blink 7s infinite}
+@keyframes gentle-blink{0%,88%,96%,100%{opacity:0}91%,93%{opacity:1}}
+@media(max-width:700px){.portrait svg.portrait-head{mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 100%)}}
+@media(prefers-reduced-motion:reduce){.blink-closed{animation:none!important;opacity:0!important}}
+
+/* PCB opens in place; visitors choose a work before entering its page. */
+.pcb-menu{position:relative}
+.works-menu .pcb-menu>button span:last-child{display:block;opacity:.7;transition:transform .2s}
+.pcb-submenu{display:flex;flex-direction:column;max-height:0;opacity:0;visibility:hidden;transition:max-height .2s,opacity .2s;overflow:hidden}
+.pcb-submenu a{min-height:0;overflow:hidden;color:#ffffffba;text-decoration:none;font-size:13px;padding:0 0 0 29px;transition:color .2s,padding .2s}
+.pcb-menu.is-open .pcb-submenu{max-height:150px;opacity:1;visibility:visible}
+.pcb-menu.is-open .pcb-submenu a{padding:9px 0 9px 29px}
+.pcb-submenu a:hover,.pcb-submenu a:focus-visible{color:#fff}
+.pcb-menu.is-open>button span:last-child{transform:rotate(180deg)}
+@media(hover:hover){.pcb-menu:hover .pcb-submenu{max-height:150px;opacity:1;visibility:visible}.pcb-menu:hover .pcb-submenu a{padding:9px 0 9px 29px}.pcb-menu:hover>button span:last-child{transform:rotate(180deg)}}
+@media(max-width:700px){.works-menu{overflow:visible;flex-wrap:wrap;align-items:flex-start}.pcb-menu{flex:0 0 auto}.pcb-submenu{position:absolute;z-index:8;top:100%;left:0;min-width:135px;border-radius:16px;background:#8d1234;box-shadow:0 12px 30px #45001666}.pcb-menu.is-open .pcb-submenu a{padding:10px 18px}}
+
+/* The body stays fixed; only the feathered head layer moves. */
+.portrait svg.portrait-head{animation:subtle-head-turn 9s ease-in-out infinite!important;transform-origin:50% 70%;mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 100%),linear-gradient(to bottom,#000 0%,#000 57%,transparent 70%);mask-composite:intersect;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 100%),linear-gradient(to bottom,#000 0%,#000 57%,transparent 70%);-webkit-mask-composite:source-in}
+@keyframes subtle-head-turn{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-.55deg)}70%{transform:rotate(.45deg)}}
+@media(max-width:700px){.portrait svg.portrait-head{mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 57%,transparent 70%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 57%,transparent 70%);-webkit-mask-composite:source-over;mask-composite:add}}
+@media(prefers-reduced-motion:reduce){.portrait svg.portrait-head{animation:none!important}}
+
+/* Subtle cursor response, limited to the head. */
+.portrait svg.portrait-head{rotate:var(--head-follow,0deg);transition:rotate .7s ease-out}
+@media(prefers-reduced-motion:reduce){.portrait svg.portrait-head{rotate:none!important;transition:none!important}}
+.work-visual.portrait-visual{padding:20px}.work-visual.portrait-visual img{object-fit:contain}
+/* Smaller images and centered names in the works collection. */
+.work-visual{width:50%;margin:0 auto}.work-visual.portrait-visual{padding:10px}.work-info{display:block;text-align:center}.work-info h3{margin:18px 0 6px}.work-info p{margin:0 0 20px}.project-link,.project-credits{display:inline-block;color:#fff;text-decoration:none;border-bottom:1px solid #ffffffa0;padding-bottom:5px;margin:-10px 24px 35px 0;font-size:14px}.project-credits{font-size:12px;color:#f1c5cf}
+/* Align headings and cards on the same central axis. */
+.works-intro{justify-content:center;text-align:center}
+.works-grid{justify-items:center;align-items:start}
+.work-card{width:100%;max-width:410px;text-align:center}
+.work-visual{width:min(100%,205px);aspect-ratio:4/3}
+.embedded-visual{position:relative;overflow:hidden}
+.embedded-visual iframe{display:block;width:100%;height:100%;border:0;background:#280e0a}
+@media(max-width:700px){.works-intro{text-align:center}.work-card{max-width:410px}.work-visual{width:min(65%,205px)}}
+
+/* Homepage typography and simplified header. */
+.top-phrase{position:absolute;left:50%;transform:translateX(-50%);margin:0;white-space:nowrap;font-family:Georgia,"Times New Roman",serif;font-size:14px;font-style:italic;letter-spacing:.035em;color:#fff}
+.identity h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.055em}
+.identity p{font-family:"Songti SC","STSong","SimSun",serif;font-weight:400;letter-spacing:.1em}
+.current h2,.current p{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;letter-spacing:-.025em}
+.buttons button{font-family:"Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif;letter-spacing:.01em}
+@media(max-width:700px){.top{flex-wrap:nowrap}.top-phrase{left:auto;right:6%;transform:none;font-size:12px}.identity p{letter-spacing:.08em}}
+
+/* Homepage lettering refinements. */
+.identity h1{font-family:"French Script MT","Segoe Script","Brush Script MT",cursive;font-style:italic;font-weight:400;letter-spacing:0;line-height:1}
+.identity p{font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;font-weight:400;letter-spacing:.06em}
+.current h2{font-size:clamp(31px,3.55vw,54px);font-weight:700}
+@media(max-width:700px){.current h2{font-size:clamp(30px,8vw,40px)}}
+
+/* Readable lettering and translucent controls. */
+.identity h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(72px,8.2vw,120px);font-style:italic;font-weight:600;letter-spacing:-.045em;line-height:.95}
+.current h2,.current p{text-shadow:0 4px 12px rgba(56,0,15,.48),0 10px 28px rgba(56,0,15,.25)}
+.buttons button,.buttons button:last-child{background:rgba(255,255,255,.25);color:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.4),0 8px 20px rgba(65,0,20,.15);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.buttons button:hover,.buttons button:last-child:hover{background:rgba(255,255,255,.38);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 10px 24px rgba(65,0,20,.25)}
+@media(max-width:700px){.identity h1{font-size:clamp(72px,17vw,100px)}}
+
+/* Subtle secondary text and aligned button rows. */
+.current p{color:rgba(255,255,255,.78)}
+@media(min-width:701px){.buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,clamp(430px,38vw,588px))}.buttons button{min-width:0}.buttons button:last-child{grid-column:span 2;white-space:nowrap}}
+
+/* Keep the copy icon inside its email button. */
+.buttons button:last-child{display:flex;align-items:center;justify-content:center;gap:8px;padding-left:12px;padding-right:12px;font-size:clamp(12px,1.1vw,17px)}
+.buttons button:last-child .copy-icon{flex:none;margin-left:0;line-height:1}
+@media(max-width:700px){.buttons button:last-child{font-size:14px}}
+.work-visual[hidden]{display:none}
+.buttons button:last-child .copy-icon{display:inline-block;position:relative;width:19px;height:19px;flex:none}
+.copy-icon::before,.copy-icon::after{content:"";position:absolute;width:11px;height:13px;border:1.5px solid currentColor;border-radius:2px}
+.copy-icon::before{left:1px;top:1px}.copy-icon::after{left:5px;top:5px;background:#b84d66}
+</style><style>.project-page{background:#850021;color:#fff}.project-shell{min-height:100svh;padding:40px 6% 30px;background:radial-gradient(ellipse at 76% 10%,#bc3150 0%,transparent 38%),linear-gradient(135deg,#78001f,#a4002d 62%,#850023)}.project-header,.project-footer{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:auto}.project-header a{color:#fff;text-decoration:none;font-size:14px}.project-header a:first-child{font-size:23px}.project-header a span{font-size:13px;margin-left:8px;vertical-align:3px}.project-content{max-width:1050px;margin:100px auto}.project-label,.project-footer{font-size:10px;font-weight:700;letter-spacing:.16em;color:#f0bac7}.project-content h1{font-size:clamp(42px,6vw,76px);letter-spacing:-.04em;margin:16px 0}.project-subtitle{font-size:18px;color:#f5c3cf;margin:0}.project-description{max-width:700px;line-height:1.9;color:#fbe5e9;font-size:15px;margin:35px 0 45px}.project-gallery{display:grid;grid-template-columns:1fr;gap:24px}.project-gallery figure{margin:0;border-radius:28px;overflow:hidden;background:#ffffff22;box-shadow:inset 0 1px 1px #ffffff55,0 18px 55px #4c001c38}.project-gallery img{display:block;width:100%;height:auto}.portrait-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.portrait-gallery figure{display:flex;justify-content:center;padding:20px}.portrait-gallery img{width:auto;max-width:100%;max-height:700px;object-fit:contain}.project-footer span{font-size:20px}.project-page a:focus-visible{outline:2px solid #fff;outline-offset:5px}@media(max-width:700px){.project-shell{padding:26px 6%}.project-content{margin:75px auto}.project-description{margin:26px 0 32px}.project-gallery{gap:16px}.project-gallery figure{border-radius:20px}.portrait-gallery{grid-template-columns:1fr}.portrait-gallery figure{padding:12px}}
+
+/* Give the project introduction and gallery more room to breathe. */
+.project-content{margin:clamp(100px,14vh,155px) auto 130px}
+.project-label{margin:0 0 26px}
+.project-content h1{max-width:850px;font-size:clamp(38px,5vw,66px);line-height:1.18;margin:0 0 24px;overflow-wrap:anywhere}
+.project-subtitle{line-height:1.7;margin:0}
+.project-description{max-width:650px;line-height:2.15;margin:48px 0 32px}
+.project-link,.project-credits{margin:0 24px 0 0}
+.project-gallery{margin-top:85px;gap:55px}
+.project-gallery figure{max-width:900px;width:100%;margin:0 auto}
+.portrait-gallery{grid-template-columns:1fr;gap:55px}
+.portrait-gallery figure{max-width:680px;padding:28px}
+.portrait-gallery img{max-height:none;width:100%;height:auto}
+@media(max-width:700px){.project-content{margin:85px auto 95px}.project-label{margin-bottom:20px}.project-content h1{font-size:clamp(34px,9vw,48px);margin-bottom:20px}.project-description{margin:36px 0 28px;line-height:2}.project-gallery{margin-top:60px;gap:32px}.portrait-gallery figure{padding:14px}}
+</style><style>@media (prefers-reduced-motion:no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root) {
+    animation-duration:340ms;
+    animation-timing-function:cubic-bezier(.32,0,.22,1);
+  }
+  @supports not selector(::view-transition-new(root)) {
+    @keyframes mikel-arrive { from {opacity:0} to {opacity:1} }
+    html {background-color:#850021}
+    body {animation:mikel-arrive 280ms ease-out}
+  }
 }
-/* Keep the background in place and animate only the foreground content. */
-.page > .top, .page > .conversation, .page > .portrait,
-.works-layout > *, .info-shell > *, .diary-shell > *,
-.project-shell > * { animation: content-arrive .55s cubic-bezier(.16, 1, .3, 1) both; }
-.page > .portrait { animation-delay: .04s; }
-@keyframes dialog-enter { from { opacity: 0; transform: translate3d(0, 7px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
-.current.dialog-enter { animation: dialog-enter .36s ease-out both; }
-::view-transition-old(root) { animation: .22s ease-out both fade-away; }
-::view-transition-new(root) { animation: .45s ease-out both fade-in; }
-@keyframes fade-away { to { opacity: 0; } }
-@keyframes fade-in { from { opacity: 0; } }
-@media(prefers-reduced-motion:reduce) {
-  .page > .top, .page > .conversation, .page > .portrait,
-  .works-layout > *, .info-shell > *, .diary-shell > *,
-  .project-shell > *, .current.dialog-enter { animation: none !important; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+@media (prefers-reduced-motion:reduce) {
+  ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}
 }
-</style><script defer src="/transitions.js"></script></head>
-<body class="project-page"><main class="project-shell"><header class="project-header"><a id="back" href="works.html">← <span>Back to Works</span></a><a href="index.html">Mikel ✳</a></header><article class="project-content" id="project"><p class="project-label" id="category"></p><h1 id="title"></h1><p class="project-subtitle" id="subtitle"></p><p class="project-description" id="description"></p><div class="project-gallery" id="gallery"></div></article><footer class="project-footer">MIKEL / SELECTED WORKS <span>✳</span></footer></main><script src="/embedded-assets.js"></script><script src="/siteConfig.js"></script><script src="/project.js"></script></body></html>
+.current.dialog-enter{animation:dialog-enter .14s ease-out}@keyframes dialog-enter{from{opacity:.8}to{opacity:1}}@media(prefers-reduced-motion:reduce){.current.dialog-enter{animation:none}}</style><script>window.navigateWithTransition = path => location.assign(path.replace(/\.html$/, ''));
+</script></head>
+<body class="project-page"><main class="project-shell"><header class="project-header"><a id="back" href="works">← <span>Back to Works</span></a><a href="./">Mikel ✳</a></header><article class="project-content" id="project"><p class="project-label" id="category"></p><h1 id="title"></h1><p class="project-subtitle" id="subtitle"></p><p class="project-description" id="description"></p><div class="project-gallery" id="gallery"></div></article><footer class="project-footer">MIKEL / SELECTED WORKS <span>✳</span></footer></main><script>window.setAssetImage=(image,path)=>{image.decoding='async';image.src=path};</script><script>const siteConfig = {
+  name: 'Mikel', subtitle: '刘昱珂', star: '✳',
+  nav: [{label:'About',action:'information'},{label:'Works',action:'works'},{label:'Notes',action:'diary'},{label:'Contact',action:'contact'}],
+  contactLabel: 'Get in touch', email: 'mikelmiller113@gmail.com', emailLabel: 'Email me at mikelmiller113@gmail.com', copied: 'Email copied', copyFailed:'Copy failed — please select the email',
+  welcome: {title:'Hello, nice to meet you.', text:'What would you like to know?'},
+  buttons: [{label:'information',action:'information'},{label:'works',action:'works'},{label:'diary',action:'diary'},{label:'message board',action:'board'},{label:'Email me at mikelmiller113@gmail.com',action:'copyEmail'}],
+  dialogs: {information:{title:'A little about me.',text:'Information coming soon.'},works:{title:'Selected works.',text:'Works coming soon.'},diary:{title:'Notes and moments.',text:'Diary coming soon.'},board:{title:'Leave a message.',text:'Message board coming soon.'}},
+  portraitAlt:'A handmade wool character wearing round glasses and a green cardigan'
+};
+
+// Add real projects here: { title, category, description, image, url }.
+siteConfig.workCategories = [
+  {id:'all', label:'All works', description:'A little space for ideas, projects and things in progress.'},
+  {id:'design', label:'Design', description:'Visual ideas, identities and experiments.'},
+  {id:'digital', label:'Digital', description:'Interactive experiences and digital projects.'},
+  {id:'pcb', label:'PCB', description:'A collection of circuit board designs.'},
+  {id:'other', label:'More', description:'Other things I have made along the way.'}
+];
+siteConfig.works = [
+  {title:'light',category:'pcb',description:'A little light to carry',image:'assets/pcb/light-0.jpg',url:'pcb/light.html'},
+  {title:'tree',category:'pcb',description:'A ticket inspired by trees',image:'assets/pcb/tree-front.png',url:'pcb/tree.html'},
+  {title:'tjcu',category:'pcb',description:'A swan for TJCU',image:'assets/pcb/tjcu-back.png',url:'pcb/tjcu.html'}
+];
+
+// Projects from the September–October portfolio document.
+siteConfig.workCategories.splice(3, 0, {id:'research', label:'Research', description:'Research and experiments with data.'});
+siteConfig.works.push(
+  {title:'校园服务小程序',category:'digital',description:'课表、校园地图与快递',image:'assets/doc-projects/image1.png',url:'project.html?id=campus',type:'portrait',detail:'校园服务页面，包含课表导入与周次切换、地点搜索与标注，以及快递取件信息和筛选入口。',images:['image1.png','image2.png','image3.png','image4.jpeg','image5.jpeg']},
+  {title:'污染物排放预测',category:'research',description:'小样本数据与机器学习',image:'assets/doc-projects/image6.png',url:'project.html?id=research',detail:'参与污染物排放预测研究：使用 Python 整理小样本数据，构造历史滞后和滚动统计特征，按时间顺序设计训练与验证，并对比基线方法及多种机器学习模型。',images:['image6.png']},
+  {title:'桌面自习室',category:'digital',description:'专注与学习界面',image:'assets/doc-projects/image7.png',url:'project.html?id=study',detail:'围绕学习场景制作的界面原型，包含待办、专注计时与环境音。',images:['image7.png']},
+  {title:'3D 花朵交互',category:'digital',description:'三维视觉与手势交互',image:'assets/doc-projects/image8.jpg',url:'project.html?id=flower',detail:'以三维花朵为主题的交互界面，探索通过手势控制的视觉体验。',images:['image8.jpg']},
+  {title:'机械结构建模',category:'design',description:'三维建模与展示',image:'assets/doc-projects/image9.png',url:'project.html?id=model',detail:'机械结构三维建模与模型展示实践。',images:['image9.png']},
+  {title:'桌宠设计',category:'digital',description:'角色与动作设计',image:'assets/doc-projects/image10.png',url:'project.html?id=pet',detail:'桌面角色的形象与动作展示。',images:['image10.png']},
+  {title:'PCB 创作',category:'pcb',description:'个人电路板作品',image:'assets/doc-projects/image11.jpg',url:'project.html?id=board',detail:'个人 PCB 制作实践，结合图案与电路板工艺。',images:['image11.jpg']},
+  {title:'个人记账本',category:'digital',description:'收支与账单管理界面',image:'assets/doc-projects/image12.png',url:'project.html?id=budget',type:'portrait',detail:'个人记账网站的页面设计，包含收支明细、统计、预算及账单导入入口。',images:['image12.png']}
+);
+
+// Portfolio refinements and project destinations.
+siteConfig.workCategories = siteConfig.workCategories.filter(category => category.id !== 'all');
+siteConfig.works = siteConfig.works.filter(work => !['机械结构建模', '个人记账本'].includes(work.title));
+Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=campus'), {title:'UbooK 校园服务小程序', detail:'围绕校园生活设计的小程序，包含课表导入与周次切换、校园地点搜索和标注，以及快递取件信息展示与筛选。项目包含本地体验模式；云端和实际设备功能以项目当前状态为准。', externalUrl:'https://github.com/mikelmiller113-oss/UbooK', externalLabel:'查看项目源码'});
+Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=research'), {detail:'参与污染物排放预测研究，使用 Python 整理小样本数据，构造历史滞后与滚动统计特征，并按时间顺序划分训练与验证。工作包括文献调研、实验方案设计、基线与 XGBoost、LightGBM、CatBoost、SVR、TabPFN 等模型的对比，以及预测结果分析。'});
+Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=study'), {detail:'为学习与专注场景设计的桌面界面原型，将待办事项、专注计时和环境音组合在同一空间，探索更沉浸的学习体验。'});
+Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=flower'), {detail:'以三维花朵为视觉中心的交互作品，结合实时手势与三维场景，探索身体动作与数字画面之间的互动。'});
+Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=pet'), {detail:'桌面角色形象及动作设计，以不同表情、姿态和方向组织角色素材，探索角色在桌面场景中的陪伴感。'});
+Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=board'), {detail:'个人 PCB 实物创作，将图案设计与电路板工艺结合，探索电子作品的视觉表达。'});
+siteConfig.works.push(
+ {title:'天商校园导览',category:'digital',description:'校园信息与地图',image:'assets/doc-projects/image2.png',url:'project.html?id=guide',detail:'为校园导览卡设计的移动端网页，整合校园概况、食堂信息和校园地图搜索。地图上的标记依据示意图整理，具体位置仍需进一步核实。',images:['image2.png'],type:'portrait',externalUrl:'https://tjcu-guide.rth1.xyz/',externalLabel:'访问校园导览'},
+ {title:'巴黎圣诞街景',category:'digital',description:'Three.js 互动微缩场景',image:'assets/projects/paris-christmas.png',url:'project.html?id=paris',detail:'以巴黎街角为主题的三维互动场景，包含昼夜切换、雪景、灯光和照片来信。可拖动旋转、缩放视角，点击建筑探索场景。',images:['../projects/paris-christmas.png'],externalUrl:'assets/projects/paris-christmas.html',externalLabel:'打开互动作品',creditUrl:'assets/projects/paris-credits.txt'}
+);
+
+// City miniatures share one category and their own project pages.
+siteConfig.workCategories.splice(siteConfig.workCategories.findIndex(category => category.id === 'research'), 0, {id:'miniature',label:'Miniature',description:'可以探索的城市微缩场景。'});
+Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=paris'), {title:'巴黎 · 圣诞街景', category:'miniature'});
+siteConfig.works.push({title:'天津 · 梧桐来信',category:'miniature',description:'Three.js 天津微缩街景',url:'project.html?id=tianjin',detail:'以天津五大道与海河为灵感的互动微缩街景，包含金黄梧桐、洋楼、摩天轮与流动的河水。可以旋转、缩放，切换昼夜，也可以点击建筑和摩天轮查看照片来信。建筑为艺术化组合，并非实景一比一还原。',images:[],externalUrl:'assets/projects/tianjin.html',externalLabel:'打开互动作品',creditUrl:'assets/projects/tianjin-credits.md'});
+
+// Remove entries excluded from the portfolio and embed the Tianjin scene.
+siteConfig.works = siteConfig.works.filter(work => !['project.html?id=guide','project.html?id=board'].includes(work.url));
+Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=tianjin'), {embed:'assets/projects/tianjin.html?preview=1'});
+
+// Miniature display pages use the original interactive scenes.
+siteConfig.works.find(w => w.url === 'project.html?id=paris').url = 'miniature.html?id=paris';
+siteConfig.works.find(w => w.url === 'project.html?id=tianjin').url = 'miniature.html?id=tianjin';
+
+
+siteConfig.works.push({title:'微纳米',category:'research',description:'微纳米气泡装置 · 三维模型',url:'micro/index.html'});
+
+siteConfig.works = siteConfig.works.filter(work => work.url !== 'project.html?id=research');
+siteConfig.works.find(work => work.url === 'micro/index.html').preview = 'micro/preview.html';
+
+siteConfig.works.push({"title":"小红书健康科普 Skill","category":"digital","description":"从选题到图文的健康科普创作","image":"/media/xiaohongshu-cover.png","url":"project.html?id=xiaohongshu","type":"portrait","detail":"为小红书健康科普内容设计的创作技能：围绕主题查找和核验资料，策划内容，生成统一风格的封面与内容图，并整理标题和正文。作品采用手绘水粉风格，以亲切的角色和清晰的图文传递实用信息。","images":[],"galleryUrls":["/media/xiaohongshu-cover.png","/media/xiaohongshu-content.png"]});
+
+siteConfig.works.unshift({title:'卷耳兔',category:'design',description:'羊毛毡角色设计',url:'https://ubook-d4gh9iup82fa06eae-1522777626.tcloudbaseapp.com/腾讯云静态网站预览/rabbit/index.html?v=2',preview:'https://ubook-d4gh9iup82fa06eae-1522777626.tcloudbaseapp.com/腾讯云静态网站预览/rabbit/index.html?preview=1&v=2'});
+
+Object.assign(siteConfig.works.find(work => work.title === '卷耳兔'), {url:'/rabbit/design.html',preview:'/rabbit/design.html?preview=1'});
+
+siteConfig.works.find(work => work.title === '卷耳兔').preview += '&v=2';
+siteConfig.works.unshift({title:'指尖开花',category:'design',description:'Blender · 樱花枝三维模型',preview:'/sakura.html?preview',url:'project.html?id=sakura',detail:'110 朵浅紫色的花，沿枯木一路开到枝梢。',images:[]});
+</script><script>const projectId = new URLSearchParams(location.search).get('id');
+const work = siteConfig.works.find(item => item.url === `project.html?id=${projectId}`);
+if (work) {
+ document.title = `${work.title} — Mikel`;
+ document.getElementById('title').textContent = work.title;
+ document.getElementById('subtitle').textContent = work.description;
+ document.getElementById('description').textContent = work.detail;
+ document.getElementById('category').textContent = `${work.category.toUpperCase()} / SELECTED WORKS`;
+ document.getElementById('back').href = work.category === 'pcb' ? 'works?category=pcb' : `works?category=${encodeURIComponent(work.category)}`;
+ if (work.externalUrl && projectId !== 'campus') { const link=document.createElement('a'); link.className='project-link'; link.href=work.externalUrl; link.textContent=work.externalLabel + ' ↗'; if (/^https?:/.test(work.externalUrl)) { link.target='_blank'; link.rel='noopener noreferrer'; } document.getElementById('description').after(link); }
+ if (work.creditUrl) { const credits=document.createElement('a'); credits.href=work.creditUrl; credits.className='project-credits'; credits.textContent='图片与素材说明'; document.getElementById('description').after(credits); }
+ const gallery = document.getElementById('gallery');
+ if (work.type === 'portrait') gallery.classList.add('portrait-gallery');
+ work.images.forEach((file, index) => { const figure=document.createElement('figure'); const img=document.createElement('img'); setAssetImage(img,`assets/doc-projects/${file}`); img.alt=`${work.title}，图片 ${index + 1}`; img.loading='lazy'; figure.append(img); gallery.append(figure); });
+} else { document.getElementById('title').textContent = '未找到这个作品'; document.getElementById('description').textContent = '请返回 Works 查看其他作品。'; }
+
+
+
+if (work && work.galleryUrls) {
+  for (const [index, url] of work.galleryUrls.entries()) {
+    const figure = document.createElement('figure');
+    const image = document.createElement('img');
+    image.src = url;
+    image.alt = work.title + (index === 0 ? '，封面' : '，内容图');
+    figure.append(image);
+    document.getElementById('gallery').append(figure);
+  }
+}
+if (projectId === 'sakura') {
+  const button = document.createElement('button');
+  button.className = 'project-link';
+  button.style.cssText = 'cursor:pointer;background:transparent;border:0;padding:0';
+  const label = '下载 Sakura3D.blend ↓  33.8 MB';
+  button.textContent = label;
+  document.getElementById('description').after(button);
+  button.onclick = async () => {
+    button.disabled = true;
+    button.textContent = '正在准备下载…';
+    try {
+      const parts = await Promise.all([1,2].map(async n => {
+        const r = await fetch('/sakura-'+n+'.bin');
+        if (!r.ok) throw Error();
+        return r.blob();
+      }));
+      const file = new Blob(parts,{type:'application/octet-stream'});
+      if (file.size !== 35390962) throw Error();
+      const a = document.createElement('a');
+      a.download = 'Sakura3D.blend';
+      a.href = URL.createObjectURL(file);
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+      button.textContent = label;
+    } catch {button.textContent = '下载失败，点击重试';}
+    finally {button.disabled = false;}
+  };
+}
+if(projectId==='sakura'){
+ const content=document.querySelector('.project-content');
+ const frame=document.createElement('iframe');
+ frame.src='/sakura';
+ frame.title='指尖开花 · 可旋转三维模型';
+ const copy=document.createElement('div');
+ copy.append(...content.children);
+ content.replaceChildren(copy,frame);
+ content.classList.add('sakura');
+ document.querySelector('#gallery').remove();
+ const style=document.createElement('style');
+ style.textContent=`
+ .project-content.sakura{display:grid;grid-template-columns:32% 1fr;align-items:center;gap:4%;max-width:1450px;margin:5vh auto}
+ .sakura iframe{border:0;width:100%;height:72svh;border-radius:32px;background:linear-gradient(140deg,#ffffff29,#ffffff09 60%,#ffffff1c);box-shadow:inset 0 1px 1px #ffffff60}
+ .sakura h1{font-size:clamp(38px,6vw,90px);line-height:1.1;letter-spacing:-.05em;margin:20px 0}
+ .sakura .project-description{margin:16px 0;font-size:15px}
+ .sakura button.project-link{color:white;font-size:13px;margin:14px 0}
+ @media(max-width:800px){.project-content.sakura{display:flex;flex-direction:column;align-items:stretch;margin:24px auto;gap:16px}.sakura iframe{height:52svh}.sakura h1{margin:8px 0}.sakura p,.sakura button.project-link{margin:6px 0}.sakura .project-description{display:none}.project-page:has(.sakura) .project-shell{padding-top:20px}}
+ `;
+ document.head.append(style);
+}
+</script><script>(() => {
+  if (self !== top) return;
+  const page = location.pathname.replace(/^\/|\.html$/g,'') || 'index';
+  const home = page === 'index';
+  const header = document.querySelector('a.info-back,a.back-link,a#back,header a.back,header a:first-child');
+  const style = document.createElement('style');
+  style.textContent = `
+    html body :is(a,button).mikel-arrow.mikel-arrow {
+      box-sizing:border-box!important; display:inline-flex!important; align-items:center!important; justify-content:center!important;
+      width:44px!important; height:44px!important; min-width:44px!important; flex:0 0 auto!important; padding:0!important;
+      color:#fffaf5!important; background:none!important;
+      border:0!important; border-radius:0!important; text-decoration:none!important;
+      box-shadow:none!important;
+      backdrop-filter:none!important; -webkit-backdrop-filter:none!important; cursor:pointer; vertical-align:middle;
+      transition:filter .18s,translate .18s!important;
+    }
+    html body svg.mikel-glyph{position:static!important;display:inline-block!important;width:22px!important;height:22px!important;vertical-align:middle;pointer-events:none;background:none!important;border:0!important;box-shadow:none!important;flex:none}
+    html body .mikel-arrow > svg{position:static!important;display:block;width:22px!important;height:22px!important;transform:none!important;margin:0!important;pointer-events:none;animation:none!important}
+    .mikel-arrow::before,.mikel-arrow::after{content:none!important}
+    .mikel-arrow:focus-visible{outline:2px solid #fff;outline-offset:4px}
+    .mikel-arrow:disabled{opacity:.54;cursor:default!important}
+    @media(hover:hover){.mikel-arrow:not(:disabled):hover{filter:brightness(1.18);translate:0 -2px}}
+    .mikel-arrow:not(:disabled):active{translate:0 2px}
+    #site-return{position:fixed;z-index:9999;bottom:max(20px,env(safe-area-inset-bottom));left:max(18px,env(safe-area-inset-left))}
+    #site-return[hidden]{display:none!important}
+    @media(max-width:700px){#site-return{left:max(12px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom))}}
+    @media(prefers-reduced-motion:reduce){html body :is(a,button).mikel-arrow.mikel-arrow{transition:none!important;translate:none}}
+  `;
+  document.head.append(style);
+  function arrow(el,label,right=false){
+    el.classList.add('mikel-arrow');
+    el.title=label;
+    el.setAttribute('aria-label',label);
+    el.replaceChildren(icon(right?'→':'←'));
+  }
+  const directions={'←':0,'→':180,'↑':90,'↓':-90,'↗':135,'⌄':-90};
+  function icon(symbol){
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('class','mikel-glyph');
+    svg.setAttribute('aria-hidden','true');
+    svg.setAttribute('viewBox','0 0 24 24');
+    svg.innerHTML='<path d="M20 12H4m7-7-7 7 7 7" transform="rotate('+directions[symbol]+' 12 12)" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
+    return svg;
+  }
+  function inlineArrows(root){
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    const nodes=[];
+    while(walker.nextNode()){
+      const node=walker.currentNode;
+      if(/[←→↑↓↗⌄]/.test(node.data)&&!node.parentElement.closest('script,style,textarea,svg,[contenteditable],.mikel-arrow'))nodes.push(node);
+    }
+    for(const node of nodes)node.replaceWith(...node.data.split(/([←→↑↓↗⌄])/).map(part=>Object.hasOwn(directions,part)?icon(part):part));
+  }
+  inlineArrows(document.body);
+  for(const target of document.querySelectorAll('#story span,.sakura button.project-link')){
+    new MutationObserver(()=>inlineArrows(target)).observe(target,{childList:true});
+  }
+/* Warm only public HTML, never API responses, videos or models. */
+if(self===top&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?.effectiveType||'')){
+ const seen=new Set();
+ function warm(path){
+   if(!path)return;
+   const url=new URL(path,location.href);
+   if(url.origin!==location.origin||url.pathname===location.pathname&&url.search===location.search||seen.has(url.href)||!/^\/(information|experience|diary|works|someday|fragments|project|age-1[89]|miniature|rabbit\/design)?$/.test(url.pathname))return;
+   seen.add(url.href);
+   const hint=document.createElement('link');
+   hint.rel='prefetch';hint.href=url;hint.as='document';
+   document.head.append(hint);
+ }
+ function intent(e){
+   const node=e.target.closest?.('a[href],button[data-route]');
+   if(node)warm(node.dataset.route||node.href);
+ }
+ for(const type of ['pointerover','focusin','pointerdown'])document.addEventListener(type,intent,{passive:true});
+ if(home){
+   setTimeout(()=>document.querySelectorAll('button[data-route]').forEach(b=>warm(b.dataset.route)),350);
+ }else setTimeout(()=>warm(header?.href||'/'),250);
+}
+
+  if(home)return;
+
+  if(page==='diary'||page==='fragments'){
+    const diary=page==='diary';
+    arrow(document.querySelector(diary?'#previous':'#prev'),diary?'上一篇':'上一张');
+    arrow(document.querySelector('#next'),diary?'下一篇':'下一张',true);
+  }
+  const host=document.createElement('div');
+  host.id='site-return';
+  const control=document.createElement('a');
+  let label;
+  if(header){
+    label=header.getAttribute('aria-label')||header.textContent.replace('←','').trim()||'返回上一级';
+    arrow(header,label);
+    control.href=header.href;
+    host.hidden=true;
+    new IntersectionObserver(([entry])=>{host.hidden=entry.isIntersecting}).observe(header);
+  } else {
+    const parents={'micro/preview':'/micro/','assets/projects/paris-christmas':'/miniature?id=paris','assets/projects/tianjin':'/miniature?id=tianjin','sakura':'/project?id=sakura'};
+    control.href=parents[page]||'/';
+    label='返回上一级';
+  }
+  arrow(control,label);
+  host.append(control);
+  document.body.append(host);
+})();
+
+</script></body></html>
 

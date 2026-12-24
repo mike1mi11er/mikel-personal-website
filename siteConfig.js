@@ -30,7 +30,7 @@ siteConfig.works.push(
   {title:'桌面自习室',category:'digital',description:'专注与学习界面',image:'assets/doc-projects/image7.png',url:'project.html?id=study',detail:'围绕学习场景制作的界面原型，包含待办、专注计时与环境音。',images:['image7.png']},
   {title:'3D 花朵交互',category:'digital',description:'三维视觉与手势交互',image:'assets/doc-projects/image8.jpg',url:'project.html?id=flower',detail:'以三维花朵为主题的交互界面，探索通过手势控制的视觉体验。',images:['image8.jpg']},
   {title:'机械结构建模',category:'design',description:'三维建模与展示',image:'assets/doc-projects/image9.png',url:'project.html?id=model',detail:'机械结构三维建模与模型展示实践。',images:['image9.png']},
-  {title:'桌宠设计',category:'design',description:'角色与动作设计',image:'assets/doc-projects/image10.png',url:'project.html?id=pet',detail:'桌面角色的形象与动作展示。',images:['image10.png']},
+  {title:'桌宠设计',category:'digital',description:'角色与动作设计',image:'assets/doc-projects/image10.png',url:'project.html?id=pet',detail:'桌面角色的形象与动作展示。',images:['image10.png']},
   {title:'PCB 创作',category:'pcb',description:'个人电路板作品',image:'assets/doc-projects/image11.jpg',url:'project.html?id=board',detail:'个人 PCB 制作实践，结合图案与电路板工艺。',images:['image11.jpg']},
   {title:'个人记账本',category:'digital',description:'收支与账单管理界面',image:'assets/doc-projects/image12.png',url:'project.html?id=budget',type:'portrait',detail:'个人记账网站的页面设计，包含收支明细、统计、预算及账单导入入口。',images:['image12.png']}
 );
@@ -68,10 +68,11 @@ siteConfig.works.push({title:'微纳米',category:'research',description:'微纳
 siteConfig.works = siteConfig.works.filter(work => work.url !== 'project.html?id=research');
 siteConfig.works.find(work => work.url === 'micro/index.html').preview = 'micro/preview.html';
 
-siteConfig.works.push({"title":"小红书健康科普 Skill","category":"design","description":"从选题到图文的健康科普创作","image":"https://ubook-d4gh9iup82fa06eae-1522777626.tcloudbaseapp.com/腾讯云静态网站预览/assets/doc-projects/xiaohongshu-cover.png","url":"project.html?id=xiaohongshu","type":"portrait","detail":"为小红书健康科普内容设计的创作技能：围绕主题查找和核验资料，策划内容，生成统一风格的封面与内容图，并整理标题和正文。作品采用手绘水粉风格，以亲切的角色和清晰的图文传递实用信息。","images":[],"galleryUrls":["https://ubook-d4gh9iup82fa06eae-1522777626.tcloudbaseapp.com/腾讯云静态网站预览/assets/doc-projects/xiaohongshu-cover.png","https://ubook-d4gh9iup82fa06eae-1522777626.tcloudbaseapp.com/腾讯云静态网站预览/assets/doc-projects/xiaohongshu-content.png"]});
+siteConfig.works.push({"title":"小红书健康科普 Skill","category":"digital","description":"从选题到图文的健康科普创作","image":"/media/xiaohongshu-cover.png","url":"project.html?id=xiaohongshu","type":"portrait","detail":"为小红书健康科普内容设计的创作技能：围绕主题查找和核验资料，策划内容，生成统一风格的封面与内容图，并整理标题和正文。作品采用手绘水粉风格，以亲切的角色和清晰的图文传递实用信息。","images":[],"galleryUrls":["/media/xiaohongshu-cover.png","/media/xiaohongshu-content.png"]});
 
 siteConfig.works.unshift({title:'卷耳兔',category:'design',description:'羊毛毡角色设计',url:'https://ubook-d4gh9iup82fa06eae-1522777626.tcloudbaseapp.com/腾讯云静态网站预览/rabbit/index.html?v=2',preview:'https://ubook-d4gh9iup82fa06eae-1522777626.tcloudbaseapp.com/腾讯云静态网站预览/rabbit/index.html?preview=1&v=2'});
 
-Object.assign(siteConfig.works.find(work => work.title === '卷耳兔'), {url:'https://ubook-d4gh9iup82fa06eae-1522777626.tcloudbaseapp.com/腾讯云静态网站预览/rabbit/design.html',preview:'https://ubook-d4gh9iup82fa06eae-1522777626.tcloudbaseapp.com/腾讯云静态网站预览/rabbit/design.html?preview=1'});
+Object.assign(siteConfig.works.find(work => work.title === '卷耳兔'), {url:'/rabbit/design.html',preview:'/rabbit/design.html?preview=1'});
 
 siteConfig.works.find(work => work.title === '卷耳兔').preview += '&v=2';
+siteConfig.works.unshift({title:'指尖开花',category:'design',description:'Blender · 樱花枝三维模型',preview:'/sakura.html?preview',url:'project.html?id=sakura',detail:'110 朵浅紫色的花，沿枯木一路开到枝梢。',images:[]});

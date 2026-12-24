@@ -1,0 +1,24 @@
+/
+  Cache-Control: public, max-age=120
+/works
+  Cache-Control: public, max-age=120
+/information
+  Cache-Control: public, max-age=120
+/experience
+  Cache-Control: public, max-age=120
+/diary
+  Cache-Control: public, max-age=120
+/someday
+  Cache-Control: public, max-age=120
+/fragments
+  Cache-Control: public, max-age=120
+/project
+  Cache-Control: public, max-age=120
+/miniature
+  Cache-Control: public, max-age=120
+/rabbit/design
+  Cache-Control: public, max-age=120
+/media/*
+  Cache-Control: public, max-age=86400
+/assets/doc-projects/*
+  Cache-Control: public, max-age=86400

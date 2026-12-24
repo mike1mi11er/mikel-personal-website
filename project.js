@@ -6,7 +6,7 @@ if (work) {
  document.getElementById('subtitle').textContent = work.description;
  document.getElementById('description').textContent = work.detail;
  document.getElementById('category').textContent = `${work.category.toUpperCase()} / SELECTED WORKS`;
- document.getElementById('back').href = work.category === 'pcb' ? 'works.html?category=pcb' : `works.html?category=${encodeURIComponent(work.category)}`;
+ document.getElementById('back').href = work.category === 'pcb' ? 'works?category=pcb' : `works?category=${encodeURIComponent(work.category)}`;
  if (work.externalUrl && projectId !== 'campus') { const link=document.createElement('a'); link.className='project-link'; link.href=work.externalUrl; link.textContent=work.externalLabel + ' ↗'; if (/^https?:/.test(work.externalUrl)) { link.target='_blank'; link.rel='noopener noreferrer'; } document.getElementById('description').after(link); }
  if (work.creditUrl) { const credits=document.createElement('a'); credits.href=work.creditUrl; credits.className='project-credits'; credits.textContent='图片与素材说明'; document.getElementById('description').after(credits); }
  const gallery = document.getElementById('gallery');
@@ -25,4 +25,55 @@ if (work && work.galleryUrls) {
     figure.append(image);
     document.getElementById('gallery').append(figure);
   }
+}
+if (projectId === 'sakura') {
+  const button = document.createElement('button');
+  button.className = 'project-link';
+  button.style.cssText = 'cursor:pointer;background:transparent;border:0;padding:0';
+  const label = '下载 Sakura3D.blend ↓  33.8 MB';
+  button.textContent = label;
+  document.getElementById('description').after(button);
+  button.onclick = async () => {
+    button.disabled = true;
+    button.textContent = '正在准备下载…';
+    try {
+      const parts = await Promise.all([1,2].map(async n => {
+        const r = await fetch('/sakura-'+n+'.bin');
+        if (!r.ok) throw Error();
+        return r.blob();
+      }));
+      const file = new Blob(parts,{type:'application/octet-stream'});
+      if (file.size !== 35390962) throw Error();
+      const a = document.createElement('a');
+      a.download = 'Sakura3D.blend';
+      a.href = URL.createObjectURL(file);
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+      button.textContent = label;
+    } catch {button.textContent = '下载失败，点击重试';}
+    finally {button.disabled = false;}
+  };
+}
+if(projectId==='sakura'){
+ const content=document.querySelector('.project-content');
+ const frame=document.createElement('iframe');
+ frame.src='/sakura';
+ frame.title='指尖开花 · 可旋转三维模型';
+ const copy=document.createElement('div');
+ copy.append(...content.children);
+ content.replaceChildren(copy,frame);
+ content.classList.add('sakura');
+ document.querySelector('#gallery').remove();
+ const style=document.createElement('style');
+ style.textContent=`
+ .project-content.sakura{display:grid;grid-template-columns:32% 1fr;align-items:center;gap:4%;max-width:1450px;margin:5vh auto}
+ .sakura iframe{border:0;width:100%;height:72svh;border-radius:32px;background:linear-gradient(140deg,#ffffff29,#ffffff09 60%,#ffffff1c);box-shadow:inset 0 1px 1px #ffffff60}
+ .sakura h1{font-size:clamp(38px,6vw,90px);line-height:1.1;letter-spacing:-.05em;margin:20px 0}
+ .sakura .project-description{margin:16px 0;font-size:15px}
+ .sakura button.project-link{color:white;font-size:13px;margin:14px 0}
+ @media(max-width:800px){.project-content.sakura{display:flex;flex-direction:column;align-items:stretch;margin:24px auto;gap:16px}.sakura iframe{height:52svh}.sakura h1{margin:8px 0}.sakura p,.sakura button.project-link{margin:6px 0}.sakura .project-description{display:none}.project-page:has(.sakura) .project-shell{padding-top:20px}}
+ `;
+ document.head.append(style);
 }
