@@ -90,3 +90,10 @@
 .buttons button:last-child .copy-icon{display:inline-block;position:relative;width:19px;height:19px;flex:none}
 .copy-icon::before,.copy-icon::after{content:"";position:absolute;width:11px;height:13px;border:1.5px solid currentColor;border-radius:2px}
 .copy-icon::before{left:1px;top:1px}.copy-icon::after{left:5px;top:5px;background:#b84d66}
+
+.work-main{display:block;color:inherit;text-decoration:none}
+.work-main:hover h3,.work-actions a:hover{text-decoration:underline;text-underline-offset:4px}
+.work-card .work-info p{margin-bottom:4px}
+.work-actions{display:flex;justify-content:center;align-items:center;font-size:14px;font-weight:600}
+.work-actions a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;color:inherit}
+.work-actions a+a:before{content:'';height:13px;border-left:1px solid currentColor;opacity:.45;position:relative;left:-14px}

@@ -77,3 +77,10 @@ if(projectId==='sakura'){
  `;
  document.head.append(style);
 }
+
+if(work?.codebase){
+ const link=sourceLink(work);
+ link.className='project-link';
+ link.style.cssText='display:block;width:fit-content;margin:12px 0';
+ document.getElementById('description').after(link);
+}

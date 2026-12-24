@@ -18,8 +18,8 @@ siteConfig.workCategories = [
 ];
 siteConfig.works = [
   {title:'light',category:'pcb',description:'A little light to carry',image:'assets/pcb/light-0.jpg',url:'pcb/light.html'},
-  {title:'tree',category:'pcb',description:'A ticket inspired by trees',image:'assets/pcb/tree-front.png',url:'pcb/tree.html'},
-  {title:'tjcu',category:'pcb',description:'A swan for TJCU',image:'assets/pcb/tjcu-back.png',url:'pcb/tjcu.html'}
+  {title:'tree',category:'pcb',description:'NTAG213 · Tree-inspired NFC ticket',image:'assets/pcb/tree-front.png',url:'pcb/tree.html'},
+  {title:'tjcu',category:'pcb',description:'NTAG213 · TJCU swan card',image:'assets/pcb/tjcu-back.png',url:'pcb/tjcu.html'}
 ];
 
 // Projects from the September–October portfolio document.
@@ -38,7 +38,7 @@ siteConfig.works.push(
 // Portfolio refinements and project destinations.
 siteConfig.workCategories = siteConfig.workCategories.filter(category => category.id !== 'all');
 siteConfig.works = siteConfig.works.filter(work => !['机械结构建模', '个人记账本'].includes(work.title));
-Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=campus'), {title:'UbooK 校园服务小程序', detail:'围绕校园生活设计的小程序，包含课表导入与周次切换、校园地点搜索和标注，以及快递取件信息展示与筛选。项目包含本地体验模式；云端和实际设备功能以项目当前状态为准。', externalUrl:'https://github.com/mikelmiller113-oss/UbooK', externalLabel:'查看项目源码'});
+Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=campus'), {title:'UbooK 校园服务小程序', detail:'围绕校园生活设计的小程序，包含课表导入与周次切换、校园地点搜索和标注，以及快递取件信息展示与筛选。项目支持本地体验模式，已在微信小程序真机环境中测试。', externalUrl:'https://github.com/mike1mi11er/UbooK', externalLabel:'查看项目源码'});
 Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=research'), {detail:'参与污染物排放预测研究，使用 Python 整理小样本数据，构造历史滞后与滚动统计特征，并按时间顺序划分训练与验证。工作包括文献调研、实验方案设计、基线与 XGBoost、LightGBM、CatBoost、SVR、TabPFN 等模型的对比，以及预测结果分析。'});
 Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=study'), {detail:'为学习与专注场景设计的桌面界面原型，将待办事项、专注计时和环境音组合在同一空间，探索更沉浸的学习体验。'});
 Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=flower'), {detail:'以三维花朵为视觉中心的交互作品，结合实时手势与三维场景，探索身体动作与数字画面之间的互动。'});
@@ -68,7 +68,7 @@ siteConfig.works.push({title:'微纳米',category:'research',description:'微纳
 siteConfig.works = siteConfig.works.filter(work => work.url !== 'project.html?id=research');
 siteConfig.works.find(work => work.url === 'micro/index.html').preview = 'micro/preview.html';
 
-siteConfig.works.push({"title":"小红书健康饮食 Agent","category":"digital","externalUrl":"https://github.com/mike1mi11er/xiaohongshu-health-post","externalLabel":"Codebase","description":"一个饮食主题，五张手绘图和一篇科普文案","image":"/media/xiaohongshu-cover.png","url":"project.html?id=xiaohongshu","type":"portrait","detail":"从“上班带饭怎么搭”这样的一餐出发，Codex Agent 会查阅指南与研究，把饮食建议拆成四页手绘图，配上封面、标题和正文。每页都能追溯资料来源，也可以只改其中一页，保留其他图文。","images":[],"galleryUrls":["/media/xiaohongshu-cover.png","/media/xiaohongshu-content.png"]});
+siteConfig.works.push({"title":"小红书健康饮食 Agent","category":"digital","description":"一个饮食主题，五张手绘图和一篇科普文案","image":"/media/xiaohongshu-cover.png","url":"project.html?id=xiaohongshu","type":"portrait","detail":"从“上班带饭怎么搭”这样的一餐出发，Codex Agent 会查阅指南与研究，把饮食建议拆成四页手绘图，配上封面、标题和正文。每页都能追溯资料来源，也可以只改其中一页，保留其他图文。","images":[],"galleryUrls":["/media/xiaohongshu-cover.png","/media/xiaohongshu-content.png"]});
 
 siteConfig.works.unshift({title:'卷耳兔',category:'design',description:'羊毛毡角色设计',url:'https://ubook-d4gh9iup82fa06eae-1522777626.tcloudbaseapp.com/腾讯云静态网站预览/rabbit/index.html?v=2',preview:'https://ubook-d4gh9iup82fa06eae-1522777626.tcloudbaseapp.com/腾讯云静态网站预览/rabbit/index.html?preview=1&v=2'});
 
@@ -76,3 +76,33 @@ Object.assign(siteConfig.works.find(work => work.title === '卷耳兔'), {url:'/
 
 siteConfig.works.find(work => work.title === '卷耳兔').preview += '&v=2';
 siteConfig.works.unshift({title:'指尖开花',category:'design',description:'Blender · 樱花枝三维模型',preview:'/sakura.html?preview',url:'project.html?id=sakura',detail:'110 朵浅紫色的花，沿枯木一路开到枝梢。',images:[]});
+
+siteConfig.works.unshift({title:'reciteHub',category:'digital',description:'猫咪书桌 · 英语单词闪卡',image:'/media/recitehub.jpg',url:'https://mikel-recitehub.pages.dev/',codebase:'https://github.com/mike1mi11er/reciteHub'});
+
+siteConfig.works.unshift({title:'Relay',category:'digital',description:'中英文邮件 Agent · 跟踪承诺变化，起草双语回复',image:'/media/relay.png',url:'project.html?id=relay',detail:'合作方先确认接待 24 人，两天后又通知暂缓。Relay 按机构和事项整理往来邮件，标出改变安排的那句话，再根据最新进展起草中英文回复，留给你核对后发送。',images:[],galleryUrls:['/media/relay.png'],externalLabel:'在线体验',externalUrl:'https://mikel-agent-lab.pages.dev/',codebase:'https://github.com/mike1mi11er/Relay'});
+
+const workSources = {
+ sakura:'finger-bloom-blender',campus:'UbooK',study:'mikel-study-desk',
+ flower:'bloom',paris:'paris-miniature',tianjin:'tianjin-autumn-miniature',
+ xiaohongshu:'xiaohongshu-health-post',pet:'mira-desktop-pet',
+ design:'curly-ear-rabbit',index:'micro-nano-bubble',
+ light:'/codebase/light.zip',tree:'/codebase/tree.zip',tjcu:'/codebase/tjcu.zip'
+};
+for(const item of siteConfig.works){
+ const page=new URL(item.url,location.origin);
+ const key=page.searchParams.get('id') || page.pathname.split('/').pop().replace('.html','');
+ const source=workSources[key];
+ if(source) item.codebase=source.startsWith('/')?source:'https://github.com/mike1mi11er/'+source;
+}
+function sourceLink(item){
+ const a=document.createElement('a');
+ a.href=item.codebase;
+ a.textContent='Codebase';
+ if(item.codebase.startsWith('/')){
+   a.download='';
+   a.title=item.category==='digital'?'下载桌宠配置与精灵图 ZIP':'下载网页展示源码与模型 ZIP';
+   a.textContent+=' ↓';
+ }else{a.target='_blank';a.rel='noopener noreferrer';a.title='GitHub · '+item.title}
+ a.setAttribute('aria-label',item.title+' · '+a.title);
+ return a;
+}

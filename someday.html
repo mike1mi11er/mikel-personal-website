@@ -113,7 +113,7 @@ h1{font-size:clamp(78px,min(11vw,15vh),150px)}
 </style>
 </head>
 <body class="info-shell">
-<header><a href="./"><span aria-hidden="true">←</span> Back home</a><a href="./">✳ Mikel</a></header>
+<header><a href="/gallery"><span aria-hidden="true">←</span> Back to Gallery</a><a href="./">✳ Mikel</a></header>
 <canvas aria-hidden="true"></canvas><div class="sky-motion" aria-hidden="true"><i></i><i></i></div>
 <main>
 <div class="intro"><h1>Someday<span>.</span></h1>
@@ -379,7 +379,7 @@ if(self===top&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?
  function warm(path){
    if(!path)return;
    const url=new URL(path,location.href);
-   if(url.origin!==location.origin||url.pathname===location.pathname&&url.search===location.search||seen.has(url.href)||!/^\/(information|experience|diary|works|someday|fragments|project|age-1[89]|miniature|rabbit\/design)?$/.test(url.pathname))return;
+   if(url.origin!==location.origin||url.pathname===location.pathname&&url.search===location.search||seen.has(url.href)||!/^\/(information|gallery|experience|diary|works|someday|fragments|project|age-1[89]|miniature|rabbit\/design)?$/.test(url.pathname))return;
    seen.add(url.href);
    const hint=document.createElement('link');
    hint.rel='prefetch';hint.href=url;hint.as='document';

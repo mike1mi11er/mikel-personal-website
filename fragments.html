@@ -153,7 +153,7 @@ body.photo-drag::after{content:'松开即可添加照片';position:fixed;inset:4
 </style>
 </head>
 <body class="info-shell"><div class="starlight" aria-hidden="true"></div>
-<header><a href="./"><span aria-hidden="true">←</span> Back home</a><a href="./">✳ Mikel</a></header>
+<header><a href="/gallery"><span aria-hidden="true">←</span> Back to Gallery</a><a href="./">✳ Mikel</a></header>
 <main>
 <h1>Fragments<span>.</span></h1>
 <div class="reel" aria-label="照片"></div>
@@ -613,7 +613,7 @@ if(self===top&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?
  function warm(path){
    if(!path)return;
    const url=new URL(path,location.href);
-   if(url.origin!==location.origin||url.pathname===location.pathname&&url.search===location.search||seen.has(url.href)||!/^\/(information|experience|diary|works|someday|fragments|project|age-1[89]|miniature|rabbit\/design)?$/.test(url.pathname))return;
+   if(url.origin!==location.origin||url.pathname===location.pathname&&url.search===location.search||seen.has(url.href)||!/^\/(information|gallery|experience|diary|works|someday|fragments|project|age-1[89]|miniature|rabbit\/design)?$/.test(url.pathname))return;
    seen.add(url.href);
    const hint=document.createElement('link');
    hint.rel='prefetch';hint.href=url;hint.as='document';

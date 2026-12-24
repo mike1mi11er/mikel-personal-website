@@ -14,7 +14,7 @@
   ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}
 }
 .current.dialog-enter{animation:dialog-enter .14s ease-out}@keyframes dialog-enter{from{opacity:.8}to{opacity:1}}@media(prefers-reduced-motion:reduce){.current.dialog-enter{animation:none}}</style><script>window.navigateWithTransition = path => location.assign(path.replace(/\.html$/, ''));
-</script></head><body data-board="light"><main class="shell"><header class="top"><a class="back" href="../works?category=pcb"><span>←</span>Back to PCB</a><div class="mark">MIKEL / SELECTED WORKS</div></header><section class="content"><div class="copy"><div class="eyebrow">PCB COLLECTION</div><h1></h1><p class="description"></p><nav class="tabs" aria-label="PCB works"><a data-board="light" href="light">light</a><a data-board="tree" href="tree">tree</a><a data-board="tjcu" href="tjcu">tjcu</a></nav></div><div class="stage" role="img" aria-label="A slowly rotating view of the PCB, showing both sides"><span class="stage-label">A CLOSER LOOK</span><span class="stage-index"></span></div></section></main><script src="https://registry.npmmirror.com/three/0.128.0/files/build/three.min.js" referrerpolicy="no-referrer"></script><script src="/assets/pcb/light-art.js"></script><script src="/pcb/pcb.js"></script><script>(() => {
+</script></head><body data-board="light"><main class="shell"><header class="top"><a class="back" href="../works?category=pcb"><span>←</span>Back to PCB</a><div class="mark">MIKEL / SELECTED WORKS</div></header><section class="content"><div class="copy"><div class="eyebrow">PCB COLLECTION</div><h1></h1><p class="description"></p><nav class="tabs" aria-label="PCB works"><a data-board="light" href="light">light</a><a data-board="tree" href="tree">tree</a><a data-board="tjcu" href="tjcu">tjcu</a></nav></div><div class="stage" role="img" aria-label="A slowly rotating view of the PCB, showing both sides"><span class="stage-label">A CLOSER LOOK</span><span class="stage-index"></span></div></section></main><script src="/pcb/three.min.js" referrerpolicy="no-referrer"></script><script src="/assets/pcb/light-art.js"></script><script src="/pcb/pcb.js"></script><script>(() => {
   if (self !== top) return;
   const page = location.pathname.replace(/^\/|\.html$/g,'') || 'index';
   const home = page === 'index';
@@ -77,7 +77,7 @@ if(self===top&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?
  function warm(path){
    if(!path)return;
    const url=new URL(path,location.href);
-   if(url.origin!==location.origin||url.pathname===location.pathname&&url.search===location.search||seen.has(url.href)||!/^\/(information|experience|diary|works|someday|fragments|project|age-1[89]|miniature|rabbit\/design)?$/.test(url.pathname))return;
+   if(url.origin!==location.origin||url.pathname===location.pathname&&url.search===location.search||seen.has(url.href)||!/^\/(information|gallery|experience|diary|works|someday|fragments|project|age-1[89]|miniature|rabbit\/design)?$/.test(url.pathname))return;
    seen.add(url.href);
    const hint=document.createElement('link');
    hint.rel='prefetch';hint.href=url;hint.as='document';

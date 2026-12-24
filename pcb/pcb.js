@@ -2,8 +2,8 @@
 (() => {
   const boards = {
     light: {description:'A little light to carry, with a drawing on each side.', index:'01'},
-    tree: {description:'A PCB ticket inspired by the shape and shade of trees.', index:'02', width:3.9, height:1.787, front:'tree-front.png', back:'tree-back.png'},
-    tjcu: {description:'A swan card made for Tianjin University of Commerce.', index:'03', width:3.45, height:2.145, front:'tjcu-front.png', back:'tjcu-back.png'}
+    tree: {description:'An NFC ticket inspired by the shade of trees. Chip: NTAG213.', index:'02', width:3.9, height:1.787, front:'tree-front.png', back:'tree-back.png'},
+    tjcu: {description:'A swan NFC card for Tianjin University of Commerce. Chip: NTAG213.', index:'03', width:3.45, height:2.145, front:'tjcu-front.png', back:'tjcu-back.png'}
   };
   const name = document.body.dataset.board, board = boards[name];
   document.title = name + ' — Mikel';

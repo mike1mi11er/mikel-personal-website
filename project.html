@@ -91,6 +91,13 @@
 .buttons button:last-child .copy-icon{display:inline-block;position:relative;width:19px;height:19px;flex:none}
 .copy-icon::before,.copy-icon::after{content:"";position:absolute;width:11px;height:13px;border:1.5px solid currentColor;border-radius:2px}
 .copy-icon::before{left:1px;top:1px}.copy-icon::after{left:5px;top:5px;background:#b84d66}
+
+.work-main{display:block;color:inherit;text-decoration:none}
+.work-main:hover h3,.work-actions a:hover{text-decoration:underline;text-underline-offset:4px}
+.work-card .work-info p{margin-bottom:4px}
+.work-actions{display:flex;justify-content:center;align-items:center;font-size:14px;font-weight:600}
+.work-actions a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;color:inherit}
+.work-actions a+a:before{content:'';height:13px;border-left:1px solid currentColor;opacity:.45;position:relative;left:-14px}
 </style><style>.project-page{background:#850021;color:#fff}.project-shell{min-height:100svh;padding:40px 6% 30px;background:radial-gradient(ellipse at 76% 10%,#bc3150 0%,transparent 38%),linear-gradient(135deg,#78001f,#a4002d 62%,#850023)}.project-header,.project-footer{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:auto}.project-header a{color:#fff;text-decoration:none;font-size:14px}.project-header a:first-child{font-size:23px}.project-header a span{font-size:13px;margin-left:8px;vertical-align:3px}.project-content{max-width:1050px;margin:100px auto}.project-label,.project-footer{font-size:10px;font-weight:700;letter-spacing:.16em;color:#f0bac7}.project-content h1{font-size:clamp(42px,6vw,76px);letter-spacing:-.04em;margin:16px 0}.project-subtitle{font-size:18px;color:#f5c3cf;margin:0}.project-description{max-width:700px;line-height:1.9;color:#fbe5e9;font-size:15px;margin:35px 0 45px}.project-gallery{display:grid;grid-template-columns:1fr;gap:24px}.project-gallery figure{margin:0;border-radius:28px;overflow:hidden;background:#ffffff22;box-shadow:inset 0 1px 1px #ffffff55,0 18px 55px #4c001c38}.project-gallery img{display:block;width:100%;height:auto}.portrait-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.portrait-gallery figure{display:flex;justify-content:center;padding:20px}.portrait-gallery img{width:auto;max-width:100%;max-height:700px;object-fit:contain}.project-footer span{font-size:20px}.project-page a:focus-visible{outline:2px solid #fff;outline-offset:5px}@media(max-width:700px){.project-shell{padding:26px 6%}.project-content{margin:75px auto}.project-description{margin:26px 0 32px}.project-gallery{gap:16px}.project-gallery figure{border-radius:20px}.portrait-gallery{grid-template-columns:1fr}.portrait-gallery figure{padding:12px}}
 
 /* Give the project introduction and gallery more room to breathe. */
@@ -143,8 +150,8 @@ siteConfig.workCategories = [
 ];
 siteConfig.works = [
   {title:'light',category:'pcb',description:'A little light to carry',image:'assets/pcb/light-0.jpg',url:'pcb/light.html'},
-  {title:'tree',category:'pcb',description:'A ticket inspired by trees',image:'assets/pcb/tree-front.png',url:'pcb/tree.html'},
-  {title:'tjcu',category:'pcb',description:'A swan for TJCU',image:'assets/pcb/tjcu-back.png',url:'pcb/tjcu.html'}
+  {title:'tree',category:'pcb',description:'NTAG213 · Tree-inspired NFC ticket',image:'assets/pcb/tree-front.png',url:'pcb/tree.html'},
+  {title:'tjcu',category:'pcb',description:'NTAG213 · TJCU swan card',image:'assets/pcb/tjcu-back.png',url:'pcb/tjcu.html'}
 ];
 
 // Projects from the September–October portfolio document.
@@ -163,7 +170,7 @@ siteConfig.works.push(
 // Portfolio refinements and project destinations.
 siteConfig.workCategories = siteConfig.workCategories.filter(category => category.id !== 'all');
 siteConfig.works = siteConfig.works.filter(work => !['机械结构建模', '个人记账本'].includes(work.title));
-Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=campus'), {title:'UbooK 校园服务小程序', detail:'围绕校园生活设计的小程序，包含课表导入与周次切换、校园地点搜索和标注，以及快递取件信息展示与筛选。项目包含本地体验模式；云端和实际设备功能以项目当前状态为准。', externalUrl:'https://github.com/mikelmiller113-oss/UbooK', externalLabel:'查看项目源码'});
+Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=campus'), {title:'UbooK 校园服务小程序', detail:'围绕校园生活设计的小程序，包含课表导入与周次切换、校园地点搜索和标注，以及快递取件信息展示与筛选。项目支持本地体验模式，已在微信小程序真机环境中测试。', externalUrl:'https://github.com/mike1mi11er/UbooK', externalLabel:'查看项目源码'});
 Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=research'), {detail:'参与污染物排放预测研究，使用 Python 整理小样本数据，构造历史滞后与滚动统计特征，并按时间顺序划分训练与验证。工作包括文献调研、实验方案设计、基线与 XGBoost、LightGBM、CatBoost、SVR、TabPFN 等模型的对比，以及预测结果分析。'});
 Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=study'), {detail:'为学习与专注场景设计的桌面界面原型，将待办事项、专注计时和环境音组合在同一空间，探索更沉浸的学习体验。'});
 Object.assign(siteConfig.works.find(work => work.url === 'project.html?id=flower'), {detail:'以三维花朵为视觉中心的交互作品，结合实时手势与三维场景，探索身体动作与数字画面之间的互动。'});
@@ -193,7 +200,7 @@ siteConfig.works.push({title:'微纳米',category:'research',description:'微纳
 siteConfig.works = siteConfig.works.filter(work => work.url !== 'project.html?id=research');
 siteConfig.works.find(work => work.url === 'micro/index.html').preview = 'micro/preview.html';
 
-siteConfig.works.push({"title":"小红书健康饮食 Agent","category":"digital","externalUrl":"https://github.com/mike1mi11er/xiaohongshu-health-post","externalLabel":"Codebase","description":"一个饮食主题，五张手绘图和一篇科普文案","image":"/media/xiaohongshu-cover.png","url":"project.html?id=xiaohongshu","type":"portrait","detail":"从“上班带饭怎么搭”这样的一餐出发，Codex Agent 会查阅指南与研究，把饮食建议拆成四页手绘图，配上封面、标题和正文。每页都能追溯资料来源，也可以只改其中一页，保留其他图文。","images":[],"galleryUrls":["/media/xiaohongshu-cover.png","/media/xiaohongshu-content.png"]});
+siteConfig.works.push({"title":"小红书健康饮食 Agent","category":"digital","description":"一个饮食主题，五张手绘图和一篇科普文案","image":"/media/xiaohongshu-cover.png","url":"project.html?id=xiaohongshu","type":"portrait","detail":"从“上班带饭怎么搭”这样的一餐出发，Codex Agent 会查阅指南与研究，把饮食建议拆成四页手绘图，配上封面、标题和正文。每页都能追溯资料来源，也可以只改其中一页，保留其他图文。","images":[],"galleryUrls":["/media/xiaohongshu-cover.png","/media/xiaohongshu-content.png"]});
 
 siteConfig.works.unshift({title:'卷耳兔',category:'design',description:'羊毛毡角色设计',url:'https://ubook-d4gh9iup82fa06eae-1522777626.tcloudbaseapp.com/腾讯云静态网站预览/rabbit/index.html?v=2',preview:'https://ubook-d4gh9iup82fa06eae-1522777626.tcloudbaseapp.com/腾讯云静态网站预览/rabbit/index.html?preview=1&v=2'});
 
@@ -201,6 +208,36 @@ Object.assign(siteConfig.works.find(work => work.title === '卷耳兔'), {url:'/
 
 siteConfig.works.find(work => work.title === '卷耳兔').preview += '&v=2';
 siteConfig.works.unshift({title:'指尖开花',category:'design',description:'Blender · 樱花枝三维模型',preview:'/sakura.html?preview',url:'project.html?id=sakura',detail:'110 朵浅紫色的花，沿枯木一路开到枝梢。',images:[]});
+
+siteConfig.works.unshift({title:'reciteHub',category:'digital',description:'猫咪书桌 · 英语单词闪卡',image:'/media/recitehub.jpg',url:'https://mikel-recitehub.pages.dev/',codebase:'https://github.com/mike1mi11er/reciteHub'});
+
+siteConfig.works.unshift({title:'Relay',category:'digital',description:'中英文邮件 Agent · 跟踪承诺变化，起草双语回复',image:'/media/relay.png',url:'project.html?id=relay',detail:'合作方先确认接待 24 人，两天后又通知暂缓。Relay 按机构和事项整理往来邮件，标出改变安排的那句话，再根据最新进展起草中英文回复，留给你核对后发送。',images:[],galleryUrls:['/media/relay.png'],externalLabel:'在线体验',externalUrl:'https://mikel-agent-lab.pages.dev/',codebase:'https://github.com/mike1mi11er/Relay'});
+
+const workSources = {
+ sakura:'finger-bloom-blender',campus:'UbooK',study:'mikel-study-desk',
+ flower:'bloom',paris:'paris-miniature',tianjin:'tianjin-autumn-miniature',
+ xiaohongshu:'xiaohongshu-health-post',pet:'mira-desktop-pet',
+ design:'curly-ear-rabbit',index:'micro-nano-bubble',
+ light:'/codebase/light.zip',tree:'/codebase/tree.zip',tjcu:'/codebase/tjcu.zip'
+};
+for(const item of siteConfig.works){
+ const page=new URL(item.url,location.origin);
+ const key=page.searchParams.get('id') || page.pathname.split('/').pop().replace('.html','');
+ const source=workSources[key];
+ if(source) item.codebase=source.startsWith('/')?source:'https://github.com/mike1mi11er/'+source;
+}
+function sourceLink(item){
+ const a=document.createElement('a');
+ a.href=item.codebase;
+ a.textContent='Codebase';
+ if(item.codebase.startsWith('/')){
+   a.download='';
+   a.title=item.category==='digital'?'下载桌宠配置与精灵图 ZIP':'下载网页展示源码与模型 ZIP';
+   a.textContent+=' ↓';
+ }else{a.target='_blank';a.rel='noopener noreferrer';a.title='GitHub · '+item.title}
+ a.setAttribute('aria-label',item.title+' · '+a.title);
+ return a;
+}
 </script><script>const projectId = new URLSearchParams(location.search).get('id');
 const work = siteConfig.works.find(item => item.url === `project.html?id=${projectId}`);
 if (work) {
@@ -280,6 +317,13 @@ if(projectId==='sakura'){
  `;
  document.head.append(style);
 }
+
+if(work?.codebase){
+ const link=sourceLink(work);
+ link.className='project-link';
+ link.style.cssText='display:block;width:fit-content;margin:12px 0';
+ document.getElementById('description').after(link);
+}
 </script><script>(() => {
   if (self !== top) return;
   const page = location.pathname.replace(/^\/|\.html$/g,'') || 'index';
@@ -343,7 +387,7 @@ if(self===top&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?
  function warm(path){
    if(!path)return;
    const url=new URL(path,location.href);
-   if(url.origin!==location.origin||url.pathname===location.pathname&&url.search===location.search||seen.has(url.href)||!/^\/(information|experience|diary|works|someday|fragments|project|age-1[89]|miniature|rabbit\/design)?$/.test(url.pathname))return;
+   if(url.origin!==location.origin||url.pathname===location.pathname&&url.search===location.search||seen.has(url.href)||!/^\/(information|gallery|experience|diary|works|someday|fragments|project|age-1[89]|miniature|rabbit\/design)?$/.test(url.pathname))return;
    seen.add(url.href);
    const hint=document.createElement('link');
    hint.rel='prefetch';hint.href=url;hint.as='document';

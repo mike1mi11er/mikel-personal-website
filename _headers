@@ -2,6 +2,8 @@
   Cache-Control: public, max-age=120
 /works
   Cache-Control: public, max-age=120
+/gallery
+  Cache-Control: public, max-age=120
 /information
   Cache-Control: public, max-age=120
 /experience
