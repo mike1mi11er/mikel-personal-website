@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -146,9 +146,9 @@ main [hidden]{display:none!important}
 .drop-area img{max-width:100%;max-height:min(15vh,128px);border-radius:9px}
 .drop-area:hover,.drop-area:focus-within,.photo-drag .drop-area{background:#fff2;border-color:#ffe3cd}
 .drop-area:focus-within{outline:2px solid #ffe3cd;outline-offset:3px}
-body.photo-drag::after{content:'松开即可添加照片';position:fixed;inset:4vmin;z-index:9999;display:grid;place-items:center;background:#61001edb;color:#fff5ec;border:2px dashed #ffdbcb;border-radius:28px;font-size:22px;pointer-events:none}
+body.photo-drag::after{content:'Drop to add a photo';position:fixed;inset:4vmin;z-index:9999;display:grid;place-items:center;background:#61001edb;color:#fff5ec;border:2px dashed #ffdbcb;border-radius:28px;font-size:22px;pointer-events:none}
 #viewer [hidden]{display:none}
-.shot[aria-busy]::before,.shot[data-retry]::before{position:absolute;inset:0;display:grid;place-items:center;content:'正在加载照片…';color:#fff1dc}
+.shot[aria-busy]::before,.shot[data-retry]::before{position:absolute;inset:0;display:grid;place-items:center;content:'Loading photos…';color:#fff1dc}
 .shot[data-retry]::before{content:attr(data-retry)}
 </style>
 </head>
@@ -156,23 +156,23 @@ body.photo-drag::after{content:'松开即可添加照片';position:fixed;inset:4
 <header><a href="/gallery"><span aria-hidden="true">←</span> Back to Gallery</a><a href="./">✳ Mikel</a></header>
 <main>
 <h1>Fragments<span>.</span></h1>
-<div class="reel" aria-label="照片"></div>
-<nav aria-label="切换照片">
-<button class="glass" id="prev" aria-label="上一张">←</button>
+<div class="reel" aria-label="Photo"></div>
+<nav aria-label="Browse photos">
+<button class="glass" id="prev" aria-label="Previous photo">←</button>
 <a id="story" aria-live="polite"><small></small><span></span></a>
-<button class="glass" id="next" aria-label="下一张">→</button>
+<button class="glass" id="next" aria-label="Next photo">→</button>
 </nav>
-<div class="extras"><span id="number"></span><span id="tip"></span><button id="zoom">放大 ↗</button><button id="upload" hidden>＋ 上传照片</button><button id="edit" hidden>编辑照片</button></div>
+<div class="extras"><span id="number"></span><span id="tip"></span><button id="zoom">Enlarge ↗</button><button id="upload" hidden>＋ Add photo</button><button id="edit" hidden>Edit photo</button></div>
 </main>
-<dialog id="viewer" aria-label="照片大图"><canvas role="img" hidden></canvas><img alt=""><button class="glass" aria-label="关闭">×</button></dialog>
+<dialog id="viewer" aria-label="Full-size photo"><canvas role="img" hidden></canvas><img alt=""><button class="glass" aria-label="Close">×</button></dialog>
 <script>function initialCollection(){
- const wishes=['靠自己赚到人生的第一桶金','体脂率保持20','拥有健康的社交圈和人际关系','做到每天健康饮食，睡够觉','学会一项新技能']
+ const wishes=['Make my first real money on my own','Keep my body fat at 20%','Build a healthy circle of friends','Eat well and get enough sleep every day','Learn a new skill']
  const photos=[
-  ['8-11','这波还是贪了','我谈恋爱啦哈哈哈哈哈哈！'],
-  ['8-12','杭州，好评！','PS：其实我是棋异博士。'],
-  ['10-3','幸福是淡淡的','好喜欢这样的日子，就这样淡淡的，很幸福呢。'],
-  ['11-21','大一怎么啦！','两天前还在说想做科研，今天居然就混进去了。'],
-  ['12-10','八级焊工来了','以后请叫我八级焊工，谢谢。']
+  ['8-11','So much for “never”','I’m dating someone. HAHAHAHA!'],
+  ['8-12','Five stars for Hangzhou!','P.S. I’m actually Doctor Chess.'],
+  ['10-3','The quiet kind of happy','I love days like this. Nothing much happens and I’m so happy.'],
+  ['11-21','So what if I’m a freshman?','Two days ago I was wishing I could do research. Today I somehow got myself into a lab.'],
+  ['12-10','Level 8 soldering wizard','You may now address me as a Level 8 Soldering Wizard. Thank you.']
  ]
  return {
   wishes:wishes.map((text,i)=>({id:'2027-'+i,text,done:false})),
@@ -191,7 +191,7 @@ $('header').append(manage)
 manage.append(admin,brand)
 const box=document.createElement('dialog')
 box.className='editor'
-box.innerHTML='<h2></h2><form><div class="tools"><button type="button">取消</button><button type="submit">保存</button></div><small role="alert"></small></form>'
+box.innerHTML='<h2></h2><form><div class="tools"><button type="button">Cancel</button><button type="submit">Save</button></div><small role="alert"></small></form>'
 const statusBar=document.createElement('div')
 statusBar.id='status';statusBar.setAttribute('role','status')
 document.body.append(box,statusBar)
@@ -200,16 +200,16 @@ tools.firstElementChild.onclick=()=>box.close()
 box.onclose=()=>form.reset()
 function message(s){statusBar.textContent=s;setTimeout(()=>statusBar.textContent='',4000)}
 const cloud=true
-const endpoint='/api/collections'
+const translations={"690285":"First snow","706528":"Hehe","805896":"Look up","847544":"Untitled","1047467":"Build a healthy circle of friends","25571076":"Rock ’n’ roll?","365252162":"Maybe next time we’ll just pass each other by.","751028571":"The road to happiness","767820040":"The Temple of Earth and I","775328048":"Skipping class, hehe","952286025":"Resolve outweighs karma, and karma outweighs ability.","1123195720":"Where does it lead?","1171447761":"Make my first real money on my own","1296295406":"Death is a festival that’s bound to come.","1829796582":"Time gave me the courage to go it alone long ago.","2013636384":"Learn a new skill","2016520503":"Too long in a cage","2353505309":"Last night in Ningbo","2362576402":"Eat well and get enough sleep every day","2422733335":"Don’t make this goofball study.","2905192042":"Off we go!","3069234892":"So much of what’s made me who I am won’t fit on a résumé.","3242856511":"Hey, don’t keep looking down.","3286847071":"I love being on the road. I feel alive again.","3644776794":"Keep my body fat at 20%","4073563652":"No competing, no grabbing. Just a good night’s sleep."};const localize=data=>JSON.parse(JSON.stringify(data,(_,s)=>typeof s==="string"?translations[(s=>[...s].reduce((v,c)=>(Math.imul(v,31)+c.codePointAt(0))>>>0,0))(s)]??s:s));const endpoint='/api/collections'
 async function request(body){
  if(cloud){
    const token=sessionStorage.getItem(keyName)
    const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,token}),cache:'no-store'})
    if(!res.ok){
      if(res.status===401){sessionStorage.removeItem(keyName);owner=false;draw()}
-     throw Error(({401:body?.action==='login'?'密码不正确':'请重新登录',413:'照片太大，请换一张',429:'尝试过多，请稍后再试',400:'请检查内容和照片格式'})[res.status]||'云端连接失败，请稍后重试')
+     throw Error(({401:body?.action==='login'?'Wrong password':'Sign in again',413:'Photo too large. Pick a smaller one.',429:'Too many attempts. Try again later.',400:'Check the text and photo format.'})[res.status]||'Can’t connect. Try again later.')
    }
-   return res.json()
+   return localize(await res.json())
  }
  const headers={'Content-Type':'application/json'}
  const token=sessionStorage.getItem(keyName)
@@ -217,12 +217,12 @@ async function request(body){
  const res=await fetch('/api/collections',{headers,method:body?'POST':'GET',body:body?JSON.stringify(body):undefined,cache:'no-store'})
  if(!res.ok){
   if(res.status===401){sessionStorage.removeItem(keyName);owner=false;draw()}
-  throw Error(({401:body?.action==='login'?'密码不正确':'请重新登录',413:'图片较大，请换一张更小的照片',429:'尝试过多，请稍后再试',400:'请检查填写的内容和照片格式'})[res.status]||'保存失败，请检查服务连接')
+  throw Error(({401:body?.action==='login'?'Wrong password':'Sign in again',413:'Choose a smaller photo.',429:'Too many attempts. Try again later.',400:'Check the text and photo format.'})[res.status]||'Couldn’t save. Check your connection.')
  }
- return res.json()
+ return localize(await res.json())
 }
 function draw(){
- admin.textContent=owner?'退出管理':'管理'
+ admin.textContent=owner?'Sign out':'Manage'
  render()
 }
 async function loadCollection(){
@@ -237,7 +237,7 @@ async function loadCollection(){
 async function save(body){
  model=await request(body);draw()
 }
-function editor(title,fields,submit,label='保存'){
+function editor(title,fields,submit,label='Save'){
  box.querySelector('h2').textContent=title
  form.replaceChildren(tools,hint)
  hint.textContent=''
@@ -256,7 +256,7 @@ function editor(title,fields,submit,label='保存'){
  form.onsubmit=async e=>{
   e.preventDefault()
   if(btn.disabled)return
-  btn.disabled=true;hint.textContent='处理中…'
+  btn.disabled=true;hint.textContent='Working…'
   try{await submit(Object.fromEntries(new FormData(form)));box.close()}
   catch(err){hint.textContent=err.message}
   finally{btn.disabled=false}
@@ -267,18 +267,18 @@ admin.onclick=async()=>{
  if(!connected){
    if(location.protocol==='file:'){location.href='http://127.0.0.1:31876/'+location.pathname.split('/').pop();return}
    await loadCollection()
-   if(!connected)return message('暂时无法连接管理服务，请稍后再试')
+   if(!connected)return message('Admin tools are offline. Try again later.')
  }
  if(owner){
    try{await request({action:'logout'})}catch(err){message(err.message)}
    sessionStorage.removeItem(keyName);owner=false;draw();return
  }
- editor('站主管理',[['password','日记管理员密码','password','',128]],async values=>{
+ editor('Site admin',[['password','Diary admin password','password','',128]],async values=>{
    const {key}=await request({action:'login',password:values.password})
    sessionStorage.setItem(keyName,key)
    await loadCollection()
-   if(!owner)throw Error("登录未生效，请重试")
- },'登录')
+   if(!owner)throw Error("Sign-in failed. Try again.")
+ },'Sign in')
 }
 window.addEventListener('pageshow',e=>{if(e.persisted)loadCollection()})
 </script><script>const reel=$('.reel'),story=$('#story'),viewer=$('#viewer')
@@ -290,7 +290,7 @@ function render(){
  $('main nav').hidden=$('#zoom').hidden=$('#number').hidden=!photos.length
  if(!photos.length){
    current=0
-   $('#tip').textContent='还没有照片'
+   $('#tip').textContent='No photos yet'
    viewer.close()
    viewer.querySelector('img').removeAttribute('src')
  }
@@ -321,7 +321,7 @@ function render(){
         canvas.dataset.loaded='true'
         button.removeAttribute('data-retry')
       }catch{
-        button.dataset.retry='加载失败，点击重试'
+        button.dataset.retry='Couldn’t load. Tap to retry.'
         button.loadPhoto=load
       }finally{button.removeAttribute('aria-busy')}
     }
@@ -334,7 +334,7 @@ function render(){
    if(i!==current)return select(i)
    button.classList.toggle('turned')
    button.setAttribute('aria-pressed',button.classList.contains('turned'))
-   $('#tip').textContent=button.classList.contains('turned')?'轻点翻回正面':'轻点照片，翻看留言'
+   $('#tip').textContent=button.classList.contains('turned')?'Tap to flip back':'Tap a photo to read the note'
   }
   reel.append(button)
   return button
@@ -360,7 +360,7 @@ function select(i){
  else story.removeAttribute('href')
  story.querySelector('small').textContent=photo.date
  story.querySelector('span').textContent=photo.title+(photo.link?' ↗':'')
- $('#tip').textContent='轻点照片，翻看留言'
+ $('#tip').textContent='Tap a photo to read the note'
  $('#number').textContent=String(current+1).padStart(2,'0')+'   /   '+String(n).padStart(2,'0')
 }
 $('#zoom').onclick=()=>{
@@ -370,7 +370,7 @@ $('#zoom').onclick=()=>{
  const img=viewer.querySelector('img')
  if(canvas&&!canvas.dataset.loaded){
    shots[current].loadPhoto?.()
-   return message('正在加载照片…')
+   return message('Loading photos…')
  }
  img.hidden=!!canvas
  large.hidden=!canvas
@@ -405,7 +405,7 @@ reel.onpointerup=e=>{
 }
 reel.onpointercancel=()=>startX=null
 async function encode(file){
- if(!file||!file.size||file.size>25000000)throw Error('请选择 25 MB 以内的照片')
+ if(!file||!file.size||file.size>25000000)throw Error('Choose a photo up to 25 MB')
  const source=await createImageBitmap(file)
  const ratio=Math.min(1,1800/Math.max(source.width,source.height))
  const canvas=document.createElement('canvas')
@@ -417,13 +417,13 @@ async function encode(file){
    const image=canvas.toDataURL('image/jpeg',quality)
    if(!cloud||image.length<920000)return image
  }
- throw Error('照片过大，请缩小后重新上传')
+ throw Error('Resize the photo and try again')
 }
 function dropArea(){
  const input=form.elements.file
  const area=document.createElement('label')
  area.className='drop-area'
- area.innerHTML='<svg width="28" height="28" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M3 14v5q0 2 2 2h14q2 0 2-2v-5"/></svg><img hidden alt="待上传照片"><span>拖入照片，或点击选择</span><small>JPG · PNG · WebP　最多 25 MB</small>'
+ area.innerHTML='<svg width="28" height="28" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M3 14v5q0 2 2 2h14q2 0 2-2v-5"/></svg><img hidden alt="Photo ready to upload"><span>Drop a photo here or click to choose</span><small>JPG · PNG · WebP up to 25 MB</small>'
  input.before(area)
  area.append(input)
  const preview=area.querySelector('img')
@@ -432,22 +432,22 @@ function dropArea(){
    preview.removeAttribute('src')
    preview.hidden=true
    area.querySelector('svg').removeAttribute('hidden')
-   area.querySelector('span').textContent='拖入照片，或点击选择'
+   area.querySelector('span').textContent='Drop a photo here or click to choose'
  }
  function reject(reason){clear();input.value='';hint.textContent=reason}
- preview.onerror=()=>reject('无法读取这张照片，请重新选择')
+ preview.onerror=()=>reject('Can’t read this photo. Choose another.')
  input.onchange=()=>{
    clear()
    const file=input.files[0]
    if(!file)return
-   if(input.files.length!==1)return reject('一次请拖入一张照片')
-   if(!input.accept.split(',').includes(file.type))return reject('请选择 JPG、PNG 或 WebP 照片')
-   if(!file.size||file.size>25000000)return reject('请选择 25 MB 以内的照片')
+   if(input.files.length!==1)return reject('Drop one photo at a time')
+   if(!input.accept.split(',').includes(file.type))return reject('Choose a JPG, PNG or WebP photo')
+   if(!file.size||file.size>25000000)return reject('Choose a photo up to 25 MB')
    hint.textContent=''
    preview.src=URL.createObjectURL(file)
    preview.hidden=false
    area.querySelector('svg').setAttribute('hidden','')
-   area.querySelector('span').textContent='拖入或点击更换照片'
+   area.querySelector('span').textContent='Drop or click to replace'
  }
  box.addEventListener('close',clear,{once:true})
 }
@@ -475,29 +475,29 @@ window.addEventListener('drop',e=>{
  input.dispatchEvent(new Event('change'))
 })
 function photoForm(photo){
- const fields=[['title','照片标题','text',photo?.title,50],['date','日期','text',photo?.date||new Date().toLocaleDateString('sv-SE'),10],['note','写给这张照片的留言','textarea',photo?.note,500]]
- if(!photo)fields.unshift(['file','选择照片','file'])
- editor(photo?'编辑照片留言':'上传照片',fields,async values=>{
+ const fields=[['title','Photo title','text',photo?.title,50],['date','Date','text',photo?.date||new Date().toLocaleDateString('sv-SE'),10],['note','A note for the back','textarea',photo?.note,500]]
+ if(!photo)fields.unshift(['file','Choose photo','file'])
+ editor(photo?'Edit note':'Upload photo',fields,async values=>{
    const image=photo?undefined:await encode(values.file)
    await save({action:'photo',id:photo?.id,image,title:values.title,date:values.date,note:values.note})
    if(!photo)select(0)
- },'公开保存')
+ },'Save publicly')
  if(!photo)return dropArea()
  const remove=document.createElement('button')
  remove.id='remove-photo'
  remove.type='button'
- remove.textContent='删除照片'
+ remove.textContent='Delete photo'
  remove.onclick=async()=>{
    const submit=tools.lastElementChild
    if(submit.disabled)return
-   const detail=photo.link?'Chapters 中的原图会保留。':'删除后无法恢复。'
-   if(!confirm('确定从 Fragments 删除《'+photo.title+'》和背面留言吗？\n'+detail))return
+   const detail=photo.link?'The original stays in Chapters.':'This can’t be undone.'
+   if(!confirm('Remove “'+photo.title+'” and its note from Fragments?\n'+detail))return
    remove.disabled=submit.disabled=true
    try{
      await save({action:'removePhoto',id:photo.id})
      viewer.querySelector('img').removeAttribute('src')
      box.close()
-     message('照片已删除')
+     message('Photo deleted')
    }catch(err){hint.textContent=err.message}
    finally{remove.disabled=submit.disabled=false}
  }
@@ -633,15 +633,15 @@ if(self===top&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?
 
   if(page==='diary'||page==='fragments'){
     const diary=page==='diary';
-    arrow(document.querySelector(diary?'#previous':'#prev'),diary?'上一篇':'上一张');
-    arrow(document.querySelector('#next'),diary?'下一篇':'下一张',true);
+    arrow(document.querySelector(diary?'#previous':'#prev'),diary?'Previous':'Previous photo');
+    arrow(document.querySelector('#next'),diary?'Next':'Next photo',true);
   }
   const host=document.createElement('div');
   host.id='site-return';
   const control=document.createElement('a');
   let label;
   if(header){
-    label=header.getAttribute('aria-label')||header.textContent.replace('←','').trim()||'返回上一级';
+    label=header.getAttribute('aria-label')||header.textContent.replace('←','').trim()||'Go back';
     arrow(header,label);
     control.href=header.href;
     host.hidden=true;
@@ -649,7 +649,7 @@ if(self===top&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?
   } else {
     const parents={'micro/preview':'/micro/','assets/projects/paris-christmas':'/miniature?id=paris','assets/projects/tianjin':'/miniature?id=tianjin','sakura':'/project?id=sakura'};
     control.href=parents[page]||'/';
-    label='返回上一级';
+    label='Go back';
   }
   arrow(control,label);
   host.append(control);

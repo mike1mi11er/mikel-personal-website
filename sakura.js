@@ -24,7 +24,7 @@ async function init(){
  camera.up.set(0,0,1);
  let angle=-.14,tilt=.23,zoom=1,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,visible=true;
  const spin=document.querySelector('#spin');
- function play(value){auto=value;spin.textContent=auto?'暂停':'自动旋转'}
+ function play(value){auto=value;spin.textContent=auto?'Pause':'Auto-rotate'}
  play(auto);
  function draw(){
    const w=innerWidth,h=innerHeight;
@@ -61,4 +61,4 @@ async function init(){
  };
  canvas.addEventListener('wheel',e=>{e.preventDefault();play(false);scale(Math.exp(-e.deltaY*.0015))},{passive:false});
 }
-init().catch(e=>{console.error(e);message.textContent='无法加载 3D 模型，请启用 WebGL 后刷新'});
+init().catch(e=>{console.error(e);message.textContent='Can’t load the model. Enable WebGL and refresh.'});

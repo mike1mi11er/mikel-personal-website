@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V1 — 微纳米</title><link rel="stylesheet" href="/pcb/pcb.css"><style>@media (prefers-reduced-motion:no-preference) {
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V1 — Bubble Lab</title><link rel="stylesheet" href="/pcb/pcb.css"><style>@media (prefers-reduced-motion:no-preference) {
   @view-transition { navigation: auto; }
   ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root) {
     animation-duration:340ms;
@@ -14,7 +14,7 @@
   ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}
 }
 .current.dialog-enter{animation:dialog-enter .14s ease-out}@keyframes dialog-enter{from{opacity:.8}to{opacity:1}}@media(prefers-reduced-motion:reduce){.current.dialog-enter{animation:none}}</style><script>window.navigateWithTransition = path => location.assign(path.replace(/\.html$/, ''));
-</script><style>body{font-family:Arial,"Microsoft YaHei",sans-serif}.copy h1{font-weight:500;letter-spacing:-.04em}.copy p{font-size:15px;line-height:1.9}.eyebrow,.mark,.stage-label,.stage-index{font-weight:700}.model-links a,.tabs a,.back{font-family:inherit}</style></head><body><main class="shell"><header class="top"><a class="back" href="./"><span>←</span>返回微纳米</a><div class="mark">MIKEL / SELECTED WORKS</div></header><section class="content"><div class="copy"><div class="eyebrow">RESEARCH / MICRO &amp; NANO</div><h1>V1</h1><p class="description">微纳米气泡装置 · V1 三维模型</p><nav class="tabs" aria-label="微纳米模型"><a href="v1" class="active">V1</a><a href="v2" >V2</a><a href="v3" >V3</a></nav></div><div class="stage" role="img" aria-label="自动旋转的 V1 三维模型"><span class="stage-label">A CLOSER LOOK</span><span class="stage-index">01 / 03</span></div></section></main><script src="/pcb/three.min.js"></script><script src="/micro/model.js" data-model="V1"></script><script>(() => {
+</script><style>body{font-family:Arial,"Microsoft YaHei",sans-serif}.copy h1{font-weight:500;letter-spacing:-.04em}.copy p{font-size:15px;line-height:1.9}.eyebrow,.mark,.stage-label,.stage-index{font-weight:700}.model-links a,.tabs a,.back{font-family:inherit}</style></head><body><main class="shell"><header class="top"><a class="back" href="./"><span>←</span>Back to Bubble Lab</a><div class="mark">MIKEL / SELECTED WORKS</div></header><section class="content"><div class="copy"><div class="eyebrow">RESEARCH / MICRO &amp; NANO</div><h1>V1</h1><p class="description">Bubble generator · V1 in 3D</p><nav class="tabs" aria-label="Bubble generator"><a href="v1" class="active">V1</a><a href="v2" >V2</a><a href="v3" >V3</a></nav></div><div class="stage" role="img" aria-label="Rotating V1 model"><span class="stage-label">A CLOSER LOOK</span><span class="stage-index">01 / 03</span></div></section></main><script src="/pcb/three.min.js"></script><script src="/micro/model.js" data-model="V1"></script><script>(() => {
   if (self !== top) return;
   const page = location.pathname.replace(/^\/|\.html$/g,'') || 'index';
   const home = page === 'index';
@@ -97,15 +97,15 @@ if(self===top&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?
 
   if(page==='diary'||page==='fragments'){
     const diary=page==='diary';
-    arrow(document.querySelector(diary?'#previous':'#prev'),diary?'上一篇':'上一张');
-    arrow(document.querySelector('#next'),diary?'下一篇':'下一张',true);
+    arrow(document.querySelector(diary?'#previous':'#prev'),diary?'Previous':'Previous photo');
+    arrow(document.querySelector('#next'),diary?'Next':'Next photo',true);
   }
   const host=document.createElement('div');
   host.id='site-return';
   const control=document.createElement('a');
   let label;
   if(header){
-    label=header.getAttribute('aria-label')||header.textContent.replace('←','').trim()||'返回上一级';
+    label=header.getAttribute('aria-label')||header.textContent.replace('←','').trim()||'Go back';
     arrow(header,label);
     control.href=header.href;
     host.hidden=true;
@@ -113,7 +113,7 @@ if(self===top&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?
   } else {
     const parents={'micro/preview':'/micro/','assets/projects/paris-christmas':'/miniature?id=paris','assets/projects/tianjin':'/miniature?id=tianjin','sakura':'/project?id=sakura'};
     control.href=parents[page]||'/';
-    label='返回上一级';
+    label='Go back';
   }
   arrow(control,label);
   host.append(control);

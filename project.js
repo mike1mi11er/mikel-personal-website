@@ -8,11 +8,11 @@ if (work) {
  document.getElementById('category').textContent = `${work.category.toUpperCase()} / SELECTED WORKS`;
  document.getElementById('back').href = work.category === 'pcb' ? 'works?category=pcb' : `works?category=${encodeURIComponent(work.category)}`;
  if (work.externalUrl && projectId !== 'campus') { const link=document.createElement('a'); link.className='project-link'; link.href=work.externalUrl; link.textContent=work.externalLabel + ' ↗'; if (/^https?:/.test(work.externalUrl)) { link.target='_blank'; link.rel='noopener noreferrer'; } document.getElementById('description').after(link); }
- if (work.creditUrl) { const credits=document.createElement('a'); credits.href=work.creditUrl; credits.className='project-credits'; credits.textContent='图片与素材说明'; document.getElementById('description').after(credits); }
+ if (work.creditUrl) { const credits=document.createElement('a'); credits.href=work.creditUrl; credits.className='project-credits'; credits.textContent='Image credits'; document.getElementById('description').after(credits); }
  const gallery = document.getElementById('gallery');
  if (work.type === 'portrait') gallery.classList.add('portrait-gallery');
- work.images.forEach((file, index) => { const figure=document.createElement('figure'); const img=document.createElement('img'); setAssetImage(img,`assets/doc-projects/${file}`); img.alt=`${work.title}，图片 ${index + 1}`; img.loading='lazy'; figure.append(img); gallery.append(figure); });
-} else { document.getElementById('title').textContent = '未找到这个作品'; document.getElementById('description').textContent = '请返回 Works 查看其他作品。'; }
+ work.images.forEach((file, index) => { const figure=document.createElement('figure'); const img=document.createElement('img'); setAssetImage(img,`assets/doc-projects/${file}`); img.alt=`${work.title}, image ${index + 1}`; img.loading='lazy'; figure.append(img); gallery.append(figure); });
+} else { document.getElementById('title').textContent = 'Project not found'; document.getElementById('description').textContent = 'Head back to Works to see the other projects.'; }
 
 
 
@@ -21,7 +21,7 @@ if (work && work.galleryUrls) {
     const figure = document.createElement('figure');
     const image = document.createElement('img');
     image.src = url;
-    image.alt = work.title + (index === 0 ? '，封面' : '，内容图');
+    image.alt = work.title + (index === 0 ? ' cover' : ' gallery image');
     figure.append(image);
     document.getElementById('gallery').append(figure);
   }
@@ -30,12 +30,12 @@ if (projectId === 'sakura') {
   const button = document.createElement('button');
   button.className = 'project-link';
   button.style.cssText = 'cursor:pointer;background:transparent;border:0;padding:0';
-  const label = '下载 Sakura3D.blend ↓  33.8 MB';
+  const label = 'Download Sakura3D.blend ↓  33.8 MB';
   button.textContent = label;
   document.getElementById('description').after(button);
   button.onclick = async () => {
     button.disabled = true;
-    button.textContent = '正在准备下载…';
+    button.textContent = 'Preparing download…';
     try {
       const parts = await Promise.all([1,2].map(async n => {
         const r = await fetch('/sakura-'+n+'.bin');
@@ -52,19 +52,19 @@ if (projectId === 'sakura') {
       a.remove();
       setTimeout(()=>URL.revokeObjectURL(a.href),60000);
       button.textContent = label;
-    } catch {button.textContent = '下载失败，点击重试';}
+    } catch {button.textContent = 'Download failed. Tap to retry.';}
     finally {button.disabled = false;}
   };
 }
 if(projectId==='talisman'){
- for(const [file,title] of [['Double','静态模型'],['Double_Rig','飘动模型']]){
+ for(const [file,title] of [['Double','Static model'],['Double_Rig','Animated model']]){
  const a=document.createElement('a');a.className='project-link';a.href='/talismans/'+file+'.blend';a.download=file+'.blend';a.textContent=title+' .blend ↓';a.style.marginRight='16px';document.querySelector('#description').parentElement.append(a)
  }}
 if(projectId==='sakura'||projectId==='talisman'){
  const content=document.querySelector('.project-content');
  const frame=document.createElement('iframe');
  frame.src='/'+projectId;
- frame.title=work.title+' · 可旋转三维模型';
+ frame.title=work.title+' · Interactive 3D model';
  const copy=document.createElement('div');
  copy.append(...content.children);
  content.replaceChildren(copy,frame);

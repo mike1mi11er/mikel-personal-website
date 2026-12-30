@@ -22,6 +22,6 @@ fetch('rabbit-color.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json
   const hg=new THREE.BufferGeometry();hg.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));hg.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));turn.add(new THREE.LineSegments(hg,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.65})));
   const box=new THREE.Box3().setFromObject(turn),center=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3());turn.children.forEach(child=>child.position.sub(center));
   const radius=Math.max(size.x,size.y,size.z);camera.position.set(0,-radius*2.65,radius*.17);camera.lookAt(0,0,0);camera.near=radius/100;camera.far=radius*100;camera.updateProjectionMatrix();loading.remove();
-}).catch(()=>{loading.textContent='模型暂时无法加载，请稍后重试';});
+}).catch(()=>{loading.textContent='Can’t load the model. Try again later.';});
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=0;
 function render(time){if(last&&!reduced)turn.rotation.z+=Math.min((time-last)/1000,.05)*.28;last=time;renderer.render(scene,camera);requestAnimationFrame(render)}requestAnimationFrame(render);

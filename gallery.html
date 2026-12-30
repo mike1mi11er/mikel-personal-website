@@ -124,15 +124,15 @@ if(self===top&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?
 
   if(page==='diary'||page==='fragments'){
     const diary=page==='diary';
-    arrow(document.querySelector(diary?'#previous':'#prev'),diary?'上一篇':'上一张');
-    arrow(document.querySelector('#next'),diary?'下一篇':'下一张',true);
+    arrow(document.querySelector(diary?'#previous':'#prev'),diary?'Previous':'Previous photo');
+    arrow(document.querySelector('#next'),diary?'Next':'Next photo',true);
   }
   const host=document.createElement('div');
   host.id='site-return';
   const control=document.createElement('a');
   let label;
   if(header){
-    label=header.getAttribute('aria-label')||header.textContent.replace('←','').trim()||'返回上一级';
+    label=header.getAttribute('aria-label')||header.textContent.replace('←','').trim()||'Go back';
     arrow(header,label);
     control.href=header.href;
     host.hidden=true;
@@ -140,7 +140,7 @@ if(self===top&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?
   } else {
     const parents={'micro/preview':'/micro/','assets/projects/paris-christmas':'/miniature?id=paris','assets/projects/tianjin':'/miniature?id=tianjin','sakura':'/project?id=sakura'};
     control.href=parents[page]||'/';
-    label='返回上一级';
+    label='Go back';
   }
   arrow(control,label);
   host.append(control);

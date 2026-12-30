@@ -25,8 +25,8 @@ function showCategory(id) {
     if(!work.embed) main.href=url;
     main.className='work-main';
     const visual = document.createElement('div'); visual.className = 'work-visual'; if (work.url === 'project.html?id=research') visual.hidden = true;
-    if (work.preview) { const frame=document.createElement('iframe'); frame.src=work.preview.replace('.html',''); frame.title=work.title+'模型预览'; frame.loading='lazy'; frame.setAttribute('tabindex','-1'); frame.setAttribute('aria-hidden','true'); frame.style.cssText='width:100%;height:100%;border:0;pointer-events:none;display:block'; visual.append(frame); }
-    else if (work.embed) { const frame = document.createElement('iframe'); frame.src = work.embed; frame.title = work.title + '互动场景'; frame.loading = 'lazy'; visual.classList.add('embedded-visual'); visual.append(frame); }
+    if (work.preview) { const frame=document.createElement('iframe'); frame.src=work.preview.replace('.html',''); frame.title=work.title+'Model preview'; frame.loading='lazy'; frame.setAttribute('tabindex','-1'); frame.setAttribute('aria-hidden','true'); frame.style.cssText='width:100%;height:100%;border:0;pointer-events:none;display:block'; visual.append(frame); }
+    else if (work.embed) { const frame = document.createElement('iframe'); frame.src = work.embed; frame.title = work.title + 'Interactive scene'; frame.loading = 'lazy'; visual.classList.add('embedded-visual'); visual.append(frame); }
     else if (work.image) { const image = document.createElement('img'); image.loading='lazy'; image.decoding='async'; if (work.image.startsWith("https://")) image.src = work.image; else if (typeof setAssetImage === "function") setAssetImage(image, work.image); else image.src = work.image; image.alt = work.title; if (work.type === 'portrait') visual.classList.add('portrait-visual'); visual.append(image); }
     else { const mark = document.createElement('span'); mark.textContent = '✳'; visual.append(mark); }
     const info = document.createElement('div'); info.className = 'work-info';
@@ -34,8 +34,8 @@ function showCategory(id) {
     const description = document.createElement('p'); description.textContent = work.description || '';
     info.append(title, description); main.append(visual, info);
     const actions=document.createElement('div'); actions.className='work-actions';
-    const page=document.createElement('a'); page.href=url; page.textContent='项目页';
-    page.setAttribute('aria-label',work.title+' · 项目页');
+    const page=document.createElement('a'); page.href=url; page.textContent='Project';
+    page.setAttribute('aria-label',work.title+' · Project');
     if(work.codebase) actions.append(sourceLink(work));
     actions.append(page);
     card.append(main,actions); grid.append(card);

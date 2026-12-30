@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -88,7 +88,7 @@ h1{font-size:clamp(78px,min(11vw,15vh),150px)}
 @media(max-width:700px){
  .intro{width:88%;margin:2vh auto 0}
  h1{font-size:17vw}
- #stars{inset:0 0 auto auto;height:75px;width:25%;pointer-events:none;z-index:-1}
+ #stars{inset:0 16px auto auto;height:75px;width:25%;pointer-events:none;z-index:-1}
  #stars .star{scale:.52}
  .wish{font-size:16px;gap:12px;padding-block:11px}
  .year{margin-top:24px;gap:12px}
@@ -117,9 +117,9 @@ h1{font-size:clamp(78px,min(11vw,15vh),150px)}
 <canvas aria-hidden="true"></canvas><div class="sky-motion" aria-hidden="true"><i></i><i></i></div>
 <main>
 <div class="intro"><h1>Someday<span>.</span></h1>
-<div class="year"><b>2027</b><span id="count"></span><button class="glass" hidden id="add">＋ 心愿</button></div>
+<div class="year"><b>2027</b><span id="count"></span><button class="glass" hidden id="add">＋ Wish</button></div>
 <div id="wishes"></div></div>
-<div id="stars" aria-label="心愿星空"></div>
+<div id="stars" aria-label="A sky full of wishes"></div>
 </main>
 <script>
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
@@ -153,13 +153,13 @@ function landscape(){
 new ResizeObserver(landscape).observe(canvas)
 </script>
 <script>function initialCollection(){
- const wishes=['靠自己赚到人生的第一桶金','体脂率保持20','拥有健康的社交圈和人际关系','做到每天健康饮食，睡够觉','学会一项新技能']
+ const wishes=['Make my first real money on my own','Keep my body fat at 20%','Build a healthy circle of friends','Eat well and get enough sleep every day','Learn a new skill']
  const photos=[
-  ['8-11','这波还是贪了','我谈恋爱啦哈哈哈哈哈哈！'],
-  ['8-12','杭州，好评！','PS：其实我是棋异博士。'],
-  ['10-3','幸福是淡淡的','好喜欢这样的日子，就这样淡淡的，很幸福呢。'],
-  ['11-21','大一怎么啦！','两天前还在说想做科研，今天居然就混进去了。'],
-  ['12-10','八级焊工来了','以后请叫我八级焊工，谢谢。']
+  ['8-11','So much for “never”','I’m dating someone. HAHAHAHA!'],
+  ['8-12','Five stars for Hangzhou!','P.S. I’m actually Doctor Chess.'],
+  ['10-3','The quiet kind of happy','I love days like this. Nothing much happens and I’m so happy.'],
+  ['11-21','So what if I’m a freshman?','Two days ago I was wishing I could do research. Today I somehow got myself into a lab.'],
+  ['12-10','Level 8 soldering wizard','You may now address me as a Level 8 Soldering Wizard. Thank you.']
  ]
  return {
   wishes:wishes.map((text,i)=>({id:'2027-'+i,text,done:false})),
@@ -178,7 +178,7 @@ $('header').append(manage)
 manage.append(admin,brand)
 const box=document.createElement('dialog')
 box.className='editor'
-box.innerHTML='<h2></h2><form><div class="tools"><button type="button">取消</button><button type="submit">保存</button></div><small role="alert"></small></form>'
+box.innerHTML='<h2></h2><form><div class="tools"><button type="button">Cancel</button><button type="submit">Save</button></div><small role="alert"></small></form>'
 const statusBar=document.createElement('div')
 statusBar.id='status';statusBar.setAttribute('role','status')
 document.body.append(box,statusBar)
@@ -187,16 +187,16 @@ tools.firstElementChild.onclick=()=>box.close()
 box.onclose=()=>form.reset()
 function message(s){statusBar.textContent=s;setTimeout(()=>statusBar.textContent='',4000)}
 const cloud=true
-const endpoint='/api/collections'
+const translations={"690285":"First snow","706528":"Hehe","805896":"Look up","847544":"Untitled","1047467":"Build a healthy circle of friends","25571076":"Rock ’n’ roll?","365252162":"Maybe next time we’ll just pass each other by.","751028571":"The road to happiness","767820040":"The Temple of Earth and I","775328048":"Skipping class, hehe","952286025":"Resolve outweighs karma, and karma outweighs ability.","1123195720":"Where does it lead?","1171447761":"Make my first real money on my own","1296295406":"Death is a festival that’s bound to come.","1829796582":"Time gave me the courage to go it alone long ago.","2013636384":"Learn a new skill","2016520503":"Too long in a cage","2353505309":"Last night in Ningbo","2362576402":"Eat well and get enough sleep every day","2422733335":"Don’t make this goofball study.","2905192042":"Off we go!","3069234892":"So much of what’s made me who I am won’t fit on a résumé.","3242856511":"Hey, don’t keep looking down.","3286847071":"I love being on the road. I feel alive again.","3644776794":"Keep my body fat at 20%","4073563652":"No competing, no grabbing. Just a good night’s sleep."};const localize=data=>JSON.parse(JSON.stringify(data,(_,s)=>typeof s==="string"?translations[(s=>[...s].reduce((v,c)=>(Math.imul(v,31)+c.codePointAt(0))>>>0,0))(s)]??s:s));const endpoint='/api/collections'
 async function request(body){
  if(cloud){
    const token=sessionStorage.getItem(keyName)
    const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,token}),cache:'no-store'})
    if(!res.ok){
      if(res.status===401){sessionStorage.removeItem(keyName);owner=false;draw()}
-     throw Error(({401:body?.action==='login'?'密码不正确':'请重新登录',413:'照片太大，请换一张',429:'尝试过多，请稍后再试',400:'请检查内容和照片格式'})[res.status]||'云端连接失败，请稍后重试')
+     throw Error(({401:body?.action==='login'?'Wrong password':'Sign in again',413:'Photo too large. Pick a smaller one.',429:'Too many attempts. Try again later.',400:'Check the text and photo format.'})[res.status]||'Can’t connect. Try again later.')
    }
-   return res.json()
+   return localize(await res.json())
  }
  const headers={'Content-Type':'application/json'}
  const token=sessionStorage.getItem(keyName)
@@ -204,12 +204,12 @@ async function request(body){
  const res=await fetch('/api/collections',{headers,method:body?'POST':'GET',body:body?JSON.stringify(body):undefined,cache:'no-store'})
  if(!res.ok){
   if(res.status===401){sessionStorage.removeItem(keyName);owner=false;draw()}
-  throw Error(({401:body?.action==='login'?'密码不正确':'请重新登录',413:'图片较大，请换一张更小的照片',429:'尝试过多，请稍后再试',400:'请检查填写的内容和照片格式'})[res.status]||'保存失败，请检查服务连接')
+  throw Error(({401:body?.action==='login'?'Wrong password':'Sign in again',413:'Choose a smaller photo.',429:'Too many attempts. Try again later.',400:'Check the text and photo format.'})[res.status]||'Couldn’t save. Check your connection.')
  }
- return res.json()
+ return localize(await res.json())
 }
 function draw(){
- admin.textContent=owner?'退出管理':'管理'
+ admin.textContent=owner?'Sign out':'Manage'
  render()
 }
 async function loadCollection(){
@@ -224,7 +224,7 @@ async function loadCollection(){
 async function save(body){
  model=await request(body);draw()
 }
-function editor(title,fields,submit,label='保存'){
+function editor(title,fields,submit,label='Save'){
  box.querySelector('h2').textContent=title
  form.replaceChildren(tools,hint)
  hint.textContent=''
@@ -243,7 +243,7 @@ function editor(title,fields,submit,label='保存'){
  form.onsubmit=async e=>{
   e.preventDefault()
   if(btn.disabled)return
-  btn.disabled=true;hint.textContent='处理中…'
+  btn.disabled=true;hint.textContent='Working…'
   try{await submit(Object.fromEntries(new FormData(form)));box.close()}
   catch(err){hint.textContent=err.message}
   finally{btn.disabled=false}
@@ -254,31 +254,31 @@ admin.onclick=async()=>{
  if(!connected){
    if(location.protocol==='file:'){location.href='http://127.0.0.1:31876/'+location.pathname.split('/').pop();return}
    await loadCollection()
-   if(!connected)return message('暂时无法连接管理服务，请稍后再试')
+   if(!connected)return message('Admin tools are offline. Try again later.')
  }
  if(owner){
    try{await request({action:'logout'})}catch(err){message(err.message)}
    sessionStorage.removeItem(keyName);owner=false;draw();return
  }
- editor('站主管理',[['password','日记管理员密码','password','',128]],async values=>{
+ editor('Site admin',[['password','Diary admin password','password','',128]],async values=>{
    const {key}=await request({action:'login',password:values.password})
    sessionStorage.setItem(keyName,key)
    await loadCollection()
-   if(!owner)throw Error("登录未生效，请重试")
- },'登录')
+   if(!owner)throw Error("Sign-in failed. Try again.")
+ },'Sign in')
 }
 window.addEventListener('pageshow',e=>{if(e.persisted)loadCollection()})
 </script><script>const list=$('#wishes')
 function edit(wish){
- editor(wish?'编辑心愿':'写下心愿',[['text','总有一天，我想……','textarea',wish?.text,120]],async values=>{
+ editor(wish?'Edit wish':'Make a wish',[['text','Someday, I’d like to…','textarea',wish?.text,120]],async values=>{
   await save({action:'wish',id:wish?.id,text:values.text})
   if(!wish)list.scrollTop=list.scrollHeight
  })
  if(wish){
    const del=document.createElement('button')
-   del.type='button';del.textContent='删除心愿'
+   del.type='button';del.textContent='Delete wish'
    del.onclick=async()=>{
-     if(!confirm('确定删除这条心愿？'))return
+     if(!confirm('Delete this wish?'))return
      try{await save({action:'removeWish',id:wish.id});box.close()}catch(err){hint.textContent=err.message}
    }
    form.append(del)
@@ -291,13 +291,13 @@ function render(){
  list.replaceChildren()
  $('#stars').replaceChildren()
  const count=wishes.filter(w=>w.done).length
- $('#count').textContent=count+' / '+wishes.length+' 已实现'
+ $('#count').textContent=count+' / '+wishes.length+' Came true'
  const spots=[[58,32],[25,51],[79,59],[36,11],[12,82],[56,80],[90,17],[8,23],[36,71],[72,9],[70,43],[93,88]]
  wishes.forEach((wish,i)=>{
    const row=document.createElement('div'),check=document.createElement('input'),text=document.createElement(owner?'button':'span')
    row.className='wish'
    text.textContent=wish.text
-   if(owner){text.title='编辑心愿';text.onclick=()=>edit(wish)}
+   if(owner){text.title='Edit wish';text.onclick=()=>edit(wish)}
    check.type='checkbox';check.checked=wish.done;check.disabled=!owner;check.setAttribute('aria-label',wish.text)
    check.onchange=async()=>{
      check.disabled=true
@@ -399,15 +399,15 @@ if(self===top&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?
 
   if(page==='diary'||page==='fragments'){
     const diary=page==='diary';
-    arrow(document.querySelector(diary?'#previous':'#prev'),diary?'上一篇':'上一张');
-    arrow(document.querySelector('#next'),diary?'下一篇':'下一张',true);
+    arrow(document.querySelector(diary?'#previous':'#prev'),diary?'Previous':'Previous photo');
+    arrow(document.querySelector('#next'),diary?'Next':'Next photo',true);
   }
   const host=document.createElement('div');
   host.id='site-return';
   const control=document.createElement('a');
   let label;
   if(header){
-    label=header.getAttribute('aria-label')||header.textContent.replace('←','').trim()||'返回上一级';
+    label=header.getAttribute('aria-label')||header.textContent.replace('←','').trim()||'Go back';
     arrow(header,label);
     control.href=header.href;
     host.hidden=true;
@@ -415,7 +415,7 @@ if(self===top&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?
   } else {
     const parents={'micro/preview':'/micro/','assets/projects/paris-christmas':'/miniature?id=paris','assets/projects/tianjin':'/miniature?id=tianjin','sakura':'/project?id=sakura'};
     control.href=parents[page]||'/';
-    label='返回上一级';
+    label='Go back';
   }
   arrow(control,label);
   host.append(control);

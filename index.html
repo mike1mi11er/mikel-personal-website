@@ -263,17 +263,17 @@ body:has(#tribute[open]){overflow:hidden}
   ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none!important}
 }
 .current.dialog-enter{animation:dialog-enter .14s ease-out}@keyframes dialog-enter{from{opacity:.8}to{opacity:1}}@media(prefers-reduced-motion:reduce){.current.dialog-enter{animation:none}}</style><script>window.navigateWithTransition = path => location.assign(path.replace(/\.html$/, ''));
-</script></head><body><main class="page"><header class="top"><a class="brand" href="#" id="brand"></a><button type="button" class="top-phrase">attention is all you need</button></header><div class="portrait"><img class="portrait-base" src="/media/portrait.jpg" alt=""><img class="portrait-head" src="/media/portrait.jpg" alt=""><button class="say-hi" type="button" aria-label="Say hi to Mikel"></button></div><section class="conversation" aria-live="polite"><div class="identity"><h1 id="name"></h1><p id="subtitle"></p></div><div class="history" id="history" aria-hidden="true"></div><div class="current"><h2 id="title"></h2><p id="text"></p></div><div class="buttons" id="buttons"></div><p class="feedback" id="feedback" role="status"></p></section></main><dialog id="tribute" aria-labelledby="tribute-title" lang="zh-CN">
-<button class="dismiss" aria-label="关闭致敬页" autofocus>×</button>
-<a class="paper" href="https://arxiv.org/pdf/1706.03762" target="_blank" rel="noopener"><img id="original-paper" alt="Attention Is All You Need 论文首页，打开完整 PDF" style="display:block;width:100%;height:auto;filter:sepia(.16)" width="1082" height="1400"></a>
+</script></head><body><main class="page"><header class="top"><a class="brand" href="#" id="brand"></a><button type="button" class="top-phrase">attention is all you need</button></header><div class="portrait"><img class="portrait-base" src="/media/portrait.jpg" alt=""><img class="portrait-head" src="/media/portrait.jpg" alt=""><button class="say-hi" type="button" aria-label="Say hi to Mikel"></button></div><section class="conversation" aria-live="polite"><div class="identity"><h1 id="name"></h1><p id="subtitle"></p></div><div class="history" id="history" aria-hidden="true"></div><div class="current"><h2 id="title"></h2><p id="text"></p></div><div class="buttons" id="buttons"></div><p class="feedback" id="feedback" role="status"></p></section></main><dialog id="tribute" aria-labelledby="tribute-title" lang="en">
+<button class="dismiss" aria-label="Close tribute" autofocus>×</button>
+<a class="paper" href="https://arxiv.org/pdf/1706.03762" target="_blank" rel="noopener"><img id="original-paper" alt="First page of Attention Is All You Need. Open the full PDF." style="display:block;width:100%;height:auto;filter:sepia(.16)" width="1082" height="1400"></a>
 <section>
 <small>12 JUN 2017　 /　 arXiv:1706.03762</small>
 <h2 id="tribute-title">Attention Is<br>All You <em>Need.</em></h2>
 <svg viewBox="0 0 320 60" aria-hidden="true"></svg>
-<p>2017 年，八个人把这句话写在了论文的第一页。后来，我把它放在了自己网站的最上面。</p>
-<p>谢谢你们提出 Transformer，让我今天能用几句平常话，把脑子里的小想法做成眼前这个网页。</p>
-<p>也谢谢你，注意到了这行小字。</p>
-<footer><a href="https://arxiv.org/pdf/1706.03762" target="_blank" rel="noopener">读原文 ↗</a><i>With gratitude, Mikel</i></footer>
+<p>In 2017, eight people put these words on the first page of a paper. Years later, I put them at the top of my website.</p>
+<p>Thanks for introducing the Transformer. Now I can describe a little idea in everyday words and turn it into the page you’re looking at.</p>
+<p>And thanks to you for noticing the fine print.</p>
+<footer><a href="https://arxiv.org/pdf/1706.03762" target="_blank" rel="noopener">Read the paper ↗</a><i>With gratitude, Mikel</i></footer>
 </section>
 </dialog><script>const portraitHead = document.querySelector('.portrait-head');
 const portraitSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -515,15 +515,15 @@ if(self===top&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?
 
   if(page==='diary'||page==='fragments'){
     const diary=page==='diary';
-    arrow(document.querySelector(diary?'#previous':'#prev'),diary?'上一篇':'上一张');
-    arrow(document.querySelector('#next'),diary?'下一篇':'下一张',true);
+    arrow(document.querySelector(diary?'#previous':'#prev'),diary?'Previous':'Previous photo');
+    arrow(document.querySelector('#next'),diary?'Next':'Next photo',true);
   }
   const host=document.createElement('div');
   host.id='site-return';
   const control=document.createElement('a');
   let label;
   if(header){
-    label=header.getAttribute('aria-label')||header.textContent.replace('←','').trim()||'返回上一级';
+    label=header.getAttribute('aria-label')||header.textContent.replace('←','').trim()||'Go back';
     arrow(header,label);
     control.href=header.href;
     host.hidden=true;
@@ -531,7 +531,7 @@ if(self===top&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?
   } else {
     const parents={'micro/preview':'/micro/','assets/projects/paris-christmas':'/miniature?id=paris','assets/projects/tianjin':'/miniature?id=tianjin','sakura':'/project?id=sakura'};
     control.href=parents[page]||'/';
-    label='返回上一级';
+    label='Go back';
   }
   arrow(control,label);
   host.append(control);

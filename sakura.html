@@ -1,11 +1,11 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>指尖开花 · 3D</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bloom at Your Fingertips · 3D</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:white;font:13px system-ui;overflow:hidden}canvas{display:block;width:100vw;height:100svh;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
 #status,nav{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap}
 nav{top:auto;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;font-size:12px}span{opacity:.8;margin-right:5px}button{background:#ffffff19;border:1px solid #ffffff42;border-radius:30px;color:white;padding:8px 13px;cursor:pointer}button:hover{background:#ffffff38}.preview nav{display:none}.preview{background:linear-gradient(135deg,#b32d50,#870022)}
 </style>
-<body><div id="status">正在载入花枝…</div><nav><span>拖动旋转 · 滚轮或双指缩放</span><button id="spin">暂停</button><button id="reset">复位</button></nav>
+<body><div id="status">Loading blossoms…</div><nav><span>Drag to rotate · Scroll or pinch to zoom</span><button id="spin">Pause</button><button id="reset">Reset</button></nav>
 <script src="/pcb/three.min.js"></script><script src="/sakura.js"></script><script>(() => {
   if (self !== top) return;
   const page = location.pathname.replace(/^\/|\.html$/g,'') || 'index';
@@ -89,15 +89,15 @@ if(self===top&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?
 
   if(page==='diary'||page==='fragments'){
     const diary=page==='diary';
-    arrow(document.querySelector(diary?'#previous':'#prev'),diary?'上一篇':'上一张');
-    arrow(document.querySelector('#next'),diary?'下一篇':'下一张',true);
+    arrow(document.querySelector(diary?'#previous':'#prev'),diary?'Previous':'Previous photo');
+    arrow(document.querySelector('#next'),diary?'Next':'Next photo',true);
   }
   const host=document.createElement('div');
   host.id='site-return';
   const control=document.createElement('a');
   let label;
   if(header){
-    label=header.getAttribute('aria-label')||header.textContent.replace('←','').trim()||'返回上一级';
+    label=header.getAttribute('aria-label')||header.textContent.replace('←','').trim()||'Go back';
     arrow(header,label);
     control.href=header.href;
     host.hidden=true;
@@ -105,7 +105,7 @@ if(self===top&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?
   } else {
     const parents={'micro/preview':'/micro/','assets/projects/paris-christmas':'/miniature?id=paris','assets/projects/tianjin':'/miniature?id=tianjin','sakura':'/project?id=sakura'};
     control.href=parents[page]||'/';
-    label='返回上一级';
+    label='Go back';
   }
   arrow(control,label);
   host.append(control);

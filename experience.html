@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -63,7 +63,7 @@ dialog p{font-size:clamp(17px,4.6vw,22px);line-height:1.7;white-space:pre-line;t
 @media(max-width:650px){.moment{font-size:24px;min-width:48px}.moment small{font-size:12px;margin-left:2px}}
 </style>
 </head>
-<body><dialog aria-labelledby="future"><button aria-label="关闭">×</button><strong></strong><p id="future"></p></dialog>
+<body><dialog aria-labelledby="future"><button aria-label="Close">×</button><strong></strong><p id="future"></p></dialog>
 <div class="info-shell">
 <header>
   <a href="/gallery"><span aria-hidden="true">←</span> Back to Gallery</a>
@@ -101,10 +101,10 @@ for(let i=0;i<=48;i++){
 }
 trail.setAttribute('d',curve(.12))
 const lengthOfTrail=trail.getTotalLength()
-// 按时间顺序添加年龄和沿曲线的位置（0 到 1）。
+// Ages and positions along the curve (0 to 1).
 const replies={
-  20:'谁偷偷把我的年龄四舍五入了？',
-  21:'来都来了，帮我看看\n这时候我还用上早八吗？'
+  20:'Who rounded up my age?',
+  21:'While you’re here, can you check\nif I still have 8 a.m. classes?'
 }
 const notice=document.querySelector('dialog')
 notice.onclick=e=>{if(e.target===notice || e.target.closest('button'))notice.close()}
@@ -120,12 +120,12 @@ for(const {age,position} of moments){
     node.setAttribute('aria-haspopup','dialog')
     node.onclick=e=>{
       e.preventDefault()
-      notice.querySelector('strong').textContent=age+'岁'
+      notice.querySelector('strong').textContent='Age '+age
       notice.querySelector('#future').textContent=replies[age]
       notice.showModal()
     }
   }
-  node.innerHTML = age+'<small>岁</small>'
+  node.innerHTML = '<small>Age </small>'+age
   node.style.left = point.x/1440*100+'%'
   node.style.top = point.y/900*100+'%'
   document.querySelector('.moments').append(node)
@@ -214,15 +214,15 @@ if(self===top&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?
 
   if(page==='diary'||page==='fragments'){
     const diary=page==='diary';
-    arrow(document.querySelector(diary?'#previous':'#prev'),diary?'上一篇':'上一张');
-    arrow(document.querySelector('#next'),diary?'下一篇':'下一张',true);
+    arrow(document.querySelector(diary?'#previous':'#prev'),diary?'Previous':'Previous photo');
+    arrow(document.querySelector('#next'),diary?'Next':'Next photo',true);
   }
   const host=document.createElement('div');
   host.id='site-return';
   const control=document.createElement('a');
   let label;
   if(header){
-    label=header.getAttribute('aria-label')||header.textContent.replace('←','').trim()||'返回上一级';
+    label=header.getAttribute('aria-label')||header.textContent.replace('←','').trim()||'Go back';
     arrow(header,label);
     control.href=header.href;
     host.hidden=true;
@@ -230,7 +230,7 @@ if(self===top&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?
   } else {
     const parents={'micro/preview':'/micro/','assets/projects/paris-christmas':'/miniature?id=paris','assets/projects/tianjin':'/miniature?id=tianjin','sakura':'/project?id=sakura'};
     control.href=parents[page]||'/';
-    label='返回上一级';
+    label='Go back';
   }
   arrow(control,label);
   host.append(control);
