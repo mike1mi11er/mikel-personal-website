@@ -8,7 +8,8 @@ async function init(){
  document.body.append(canvas);
  renderer.setPixelRatio(Math.min(devicePixelRatio,preview?1.25:2));
  const load=new THREE.TextureLoader();
- const [data,fu,trio]=await Promise.all([fetch('/talismans/motion.bin').then(r=>r.arrayBuffer()),load.loadAsync('/talismans/Fu.png'),load.loadAsync('/talismans/Trio.png')]);
+ const texture=name=>load.loadAsync('/talismans/'+name+'.webp').catch(()=>load.loadAsync('/talismans/'+name+'.png'));
+ const [data,fu,trio]=await Promise.all([fetch('/talismans/motion.bin').then(r=>r.arrayBuffer()),texture('Fu'),texture('Trio')]);
  const dv=new DataView(data),parts=[];
  let ptr=0,clock=0;
  for(let f=0;f<30;f++)for(let i=0;i<4;i++){
@@ -79,3 +80,5 @@ async function init(){
  canvas.addEventListener('wheel',e=>{e.preventDefault();play(false);scale(Math.exp(-e.deltaY*.0015))},{passive:false});
 }
 init().catch(e=>{console.error(e);message.textContent='无法加载 3D 模型，请启用 WebGL 后刷新'});
+
+
