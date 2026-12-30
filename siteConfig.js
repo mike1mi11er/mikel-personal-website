@@ -75,6 +75,7 @@ siteConfig.works.unshift({title:'卷耳兔',category:'design',description:'羊�
 Object.assign(siteConfig.works.find(work => work.title === '卷耳兔'), {url:'/rabbit/design.html',preview:'/rabbit/design.html?preview=1'});
 
 siteConfig.works.find(work => work.title === '卷耳兔').preview += '&v=2';
+siteConfig.works.unshift({title:'四象符',category:'design',description:'Blender · 双面符纸三维模型',preview:'/talisman.html?preview',url:'project.html?id=talisman',detail:'朱砂、金雷、墨鹤、焰剑。四张符纸随风起伏，翻到背面，符文依然亮着。',images:[]});
 siteConfig.works.unshift({title:'指尖开花',category:'design',description:'Blender · 樱花枝三维模型',preview:'/sakura.html?preview',url:'project.html?id=sakura',detail:'110 朵浅紫色的花，沿枯木一路开到枝梢。',images:[]});
 
 siteConfig.works.unshift({title:'reciteHub',category:'digital',description:'猫咪书桌 · 英语单词闪卡',image:'/media/recitehub.jpg',url:'https://mikel-recitehub.pages.dev/',codebase:'https://github.com/mike1mi11er/reciteHub'});
@@ -82,7 +83,7 @@ siteConfig.works.unshift({title:'reciteHub',category:'digital',description:'猫�
 siteConfig.works.unshift({title:'Relay',category:'digital',description:'中英文邮件 Agent · 跟踪承诺变化，起草双语回复',image:'/media/relay.png',url:'project.html?id=relay',detail:'合作方先确认接待 24 人，两天后又通知暂缓。Relay 按机构和事项整理往来邮件，标出改变安排的那句话，再根据最新进展起草中英文回复，留给你核对后发送。',images:[],galleryUrls:['/media/relay.png'],externalLabel:'在线体验',externalUrl:'https://mikel-agent-lab.pages.dev/',codebase:'https://github.com/mike1mi11er/Relay'});
 
 const workSources = {
- sakura:'finger-bloom-blender',campus:'UbooK',study:'mikel-study-desk',
+ talisman:'mikel-personal-website/tree/sites/mikel-mimi.pages.dev/talismans',sakura:'finger-bloom-blender',campus:'UbooK',study:'mikel-study-desk',
  flower:'bloom',paris:'paris-miniature',tianjin:'tianjin-autumn-miniature',
  xiaohongshu:'xiaohongshu-health-post',pet:'mira-desktop-pet',
  design:'curly-ear-rabbit',index:'micro-nano-bubble',

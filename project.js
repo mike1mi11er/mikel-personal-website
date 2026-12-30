@@ -56,11 +56,15 @@ if (projectId === 'sakura') {
     finally {button.disabled = false;}
   };
 }
-if(projectId==='sakura'){
+if(projectId==='talisman'){
+ for(const [file,title] of [['Double','静态模型'],['Double_Rig','飘动模型']]){
+ const a=document.createElement('a');a.className='project-link';a.href='/talismans/'+file+'.blend';a.download=file+'.blend';a.textContent=title+' .blend ↓';a.style.marginRight='16px';document.querySelector('#description').parentElement.append(a)
+ }}
+if(projectId==='sakura'||projectId==='talisman'){
  const content=document.querySelector('.project-content');
  const frame=document.createElement('iframe');
- frame.src='/sakura';
- frame.title='指尖开花 · 可旋转三维模型';
+ frame.src='/'+projectId;
+ frame.title=work.title+' · 可旋转三维模型';
  const copy=document.createElement('div');
  copy.append(...content.children);
  content.replaceChildren(copy,frame);
